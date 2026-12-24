@@ -104,7 +104,7 @@ func restOfDay(hours []hourlyForecast) []hourlyForecast {
 	var out []hourlyForecast
 	out = append(out, start)
 	for _, hour := range hours {
-		if sameDate(start.StartTime, hour.StartTime) {
+		if !sameDate(start.StartTime, hour.StartTime) {
 			return out
 		}
 		out = append(out, hour)
