@@ -46,6 +46,16 @@ func main() {
 
 	}
 
-	log.Println(forecasts)
+	// log.Println(forecasts)
+	for _, forecast := range forecasts {
+		for _, hourlyForecast := range forecast.Hours {
+			cond, err := hourlyForecast.conditions()
+			if err != nil {
+				log.Fatalf("convert temperatures to F: %v", err)
+			}
+			log.Printf("time: %s, %+v", hourlyForecast.StartTime, cond)
+
+		}
+	}
 
 }

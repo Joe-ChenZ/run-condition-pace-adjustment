@@ -13,7 +13,7 @@ type PaceRange struct {
 type Conditions struct {
 	TempF     float64
 	DewPointF float64
-	WBGTF     float64
+	// WBGTF     float64
 	// maybe add more fields later
 }
 

@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"net/http"
 	"time"
@@ -27,6 +28,24 @@ type hourlyForecast struct {
 		Value float64 `json:"value"`
 		Unit  string  `json:"unitCode"`
 	} `json:"dewpoint"`
+}
+
+var errBadTempUnit = errors.New("Invalid Temperature Unit")
+var errBadDewPointUnit = errors.New("Invalid Dew Point Unit")
+
+func cToF(c float64) float64 {
+    return c * 9 / 5 + 32
+}
+
+
+func (h hourlyForecast) conditions() (Conditions, error) {
+    if h.TempUnit != "F" {
+        return Conditions{}, errBadTempUnit
+    }
+    if h.Dewpoint.Unit != "wmoUnit:degC" {
+        return Conditions{}, errBadDewPointUnit
+    }
+    return Conditions{h.Temp, cToF(h.Dewpoint.Value)}, nil
 }
 
 type locationForecast struct {
