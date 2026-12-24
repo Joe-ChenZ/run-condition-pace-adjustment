@@ -49,6 +49,7 @@ func main() {
 	// log.Println(forecasts)
 	var dummyPaceRange = PaceRange{7*time.Minute, 8*time.Minute}
 	for _, forecast := range forecasts {
+		fmt.Println(forecast.Location.Name)
 		blocks, err := groupByPace(dummyPaceRange, restOfDay(forecast.Hours))
 		if err != nil {
 			log.Fatalf("convert temperatures to F: %v", err)
