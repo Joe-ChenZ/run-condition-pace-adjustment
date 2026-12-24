@@ -47,13 +47,18 @@ func main() {
 	}
 
 	// log.Println(forecasts)
+	var dummyPaceRange = PaceRange{7*time.Minute, 8*time.Minute}
 	for _, forecast := range forecasts {
 		for _, hourlyForecast := range forecast.Hours {
 			cond, err := hourlyForecast.conditions()
 			if err != nil {
 				log.Fatalf("convert temperatures to F: %v", err)
 			}
-			log.Printf("time: %s, %+v", hourlyForecast.StartTime, cond)
+			outPaceRange, err2 := adjustPace(dummyPaceRange, cond)
+			if err2 != nil {
+				log.Fatalf("convert pace range: %v", err2)
+			}
+			log.Printf("time: %s, %+v", hourlyForecast.StartTime, cond, outPaceRange)
 
 		}
 	}
