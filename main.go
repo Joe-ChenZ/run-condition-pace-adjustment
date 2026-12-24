@@ -47,21 +47,25 @@ func main() {
 	}
 
 	// log.Println(forecasts)
-	var dummyPaceRange = PaceRange{7*time.Minute, 8*time.Minute}
+	var dummyPaceRange = PaceRange{7 * time.Minute, 8 * time.Minute}
 	for _, forecast := range forecasts {
 		fmt.Println(forecast.Location.Name)
 		blocks, err := groupByPace(dummyPaceRange, restOfDay(forecast.Hours))
 		if err != nil {
 			log.Fatalf("convert temperatures to F: %v", err)
 		}
-		
+
 		for _, block := range blocks {
+			when := block.Start.Format("3 PM")
+			if !block.End.Equal(block.Start) {
+				when += "-" + block.End.Format("3 PM")
+			}
 			pace := formatPace(block.pace.Fast) + "-" + formatPace(block.pace.Slow)
 			if block.tooHot {
 				pace = "too hot outside"
 			}
 
-			fmt.Printf("%s, %s %s\n", block.Start, block.End, pace)
+			fmt.Printf("%-12s %s\n", when, pace)
 		}
 
 	}
