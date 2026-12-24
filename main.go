@@ -29,11 +29,23 @@ func main() {
 	}
 
 	points := make([]pointsResponse, len(locations.Data))
+	var forecasts []locationForecast
+
 	for idx, location := range locations.Data {
 		url := fmt.Sprintf("%s/points/%.4f,%.4f", client.baseURL, location.Lat, location.Lon)
 		if err := client.getJSON(ctx, url, &points[idx]); err != nil {
-			log.Fatalf("fetching weather data from %s (%.4f, %.4f)", location.Name, location.Lat, location.Lon)
+			log.Fatalf("fetching weather data from %s (%.4f, %.4f): %v", location.Name, location.Lat, location.Lon, err)
+			continue
 		}
+		hourly, err := client.getHourlyForecast(ctx, points[idx].Properties.HourlyUrl)
+		if err != nil {
+			log.Fatalf("fetching hourly data from %s: %v", points[idx].Properties.HourlyUrl, err)
+			continue
+		}
+		forecasts = append(forecasts, locationForecast{Location: location, Hours: hourly})
+
 	}
-	log.Println(points)
+
+	log.Println(forecasts)
+
 }

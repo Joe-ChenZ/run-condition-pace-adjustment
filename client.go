@@ -15,16 +15,29 @@ type nwsClient struct {
 
 type pointsResponse struct {
 	Properties struct {
-		ForecastHourly string `json:"forecastHourly"`
+		HourlyUrl string `json:"forecastHourly"`
 	} `json:"properties"`
 }
 
-type period struct {
+type hourlyForecast struct {
 	StartTime time.Time `json:"startTime"`
 	Temp      float64   `json:"temperature"`
+	TempUnit  string    `json:"temperatureUnit"`
 	Dewpoint  struct {
 		Value float64 `json:"value"`
+		Unit  string  `json:"unitCode"`
 	} `json:"dewpoint"`
+}
+
+type locationForecast struct {
+	Location Location
+	Hours    []hourlyForecast
+}
+
+type hourlyResponse struct {
+	Properties struct {
+		Peroids []hourlyForecast `json:"periods"`
+	} `json:"properties"`
 }
 
 func (c *nwsClient) getJSON(ctx context.Context, url string, dst any) error {
@@ -50,4 +63,13 @@ func (c *nwsClient) getJSON(ctx context.Context, url string, dst any) error {
 	}
 
 	return nil
+}
+
+func (c *nwsClient) getHourlyForecast(ctx context.Context, url string) ([]hourlyForecast, error) {
+	var resp hourlyResponse
+	err := c.getJSON(ctx, url, &resp)
+	if err != nil {
+		return nil, err
+	}
+	return resp.Properties.Peroids, err
 }
