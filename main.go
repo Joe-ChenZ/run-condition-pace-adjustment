@@ -58,7 +58,7 @@ func main() {
 			if err2 != nil {
 				log.Fatalf("convert pace range: %v", err2)
 			}
-			log.Printf("time: %s, %+v", hourlyForecast.StartTime, cond, outPaceRange)
+			log.Printf("time: %s, %+v, %+v", hourlyForecast.StartTime, cond, outPaceRange)
 
 		}
 	}
