@@ -63,3 +63,31 @@ func TestGroupByPaceBadUnit(t *testing.T) {
 		t.Errorf("error = %v, want %v", err, errBadTempUnit)
 	}
 }
+
+func TestRestOfDay(t *testing.T) {
+	// testHours starts at 5 AM, so 19 hours reach 11 PM and the 20th is the next day.
+	tests := []struct {
+		name  string
+		hours []hourlyForecast
+		want  int
+	}{
+		{"no hours", nil, 0},
+		{"one hour", testHours(make([]float64, 1)...), 1},
+		{"all on the same day", testHours(make([]float64, 4)...), 4},
+		{"stops at midnight", testHours(make([]float64, 20)...), 19},
+		{"same hours a day later are left out", testHours(make([]float64, 48)...), 19},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			got := restOfDay(tt.hours)
+			if len(got) != tt.want {
+				t.Fatalf("got %d hours, want %d", len(got), tt.want)
+			}
+			for i := range got {
+				if !got[i].StartTime.Equal(tt.hours[i].StartTime) {
+					t.Errorf("hour %d = %s, want %s", i, got[i].StartTime, tt.hours[i].StartTime)
+				}
+			}
+		})
+	}
+}

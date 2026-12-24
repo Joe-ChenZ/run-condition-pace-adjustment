@@ -100,16 +100,14 @@ func sameDate(a, b time.Time) bool {
 
 func restOfDay(hours []hourlyForecast) []hourlyForecast {
 	// drop forecasts that are not in the same hour
-	start := hours[0]
 	var out []hourlyForecast
-	out = append(out, start)
 	for _, hour := range hours {
-		if !sameDate(start.StartTime, hour.StartTime) {
+		if !sameDate(hours[0].StartTime, hour.StartTime) {
 			return out
 		}
 		out = append(out, hour)
 	}
-	return nil
+	return out
 }
 
 type paceBlock struct {
