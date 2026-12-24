@@ -1,0 +1,39 @@
+package main
+
+import (
+	"context"
+	"encoding/json"
+	"fmt"
+	"log"
+	"net/http"
+	"os"
+	"time"
+)
+
+const nwsBaseURL = "https://api.weather.gov"
+
+func main() {
+	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+	defer cancel()
+
+	client := &nwsClient{nwsBaseURL, &http.Client{Timeout: 10 * time.Second}}
+	data, err := os.ReadFile("locations.json")
+	if err != nil {
+		log.Fatal("Failed to read file: %w", err)
+	}
+
+	var locations Locations
+	err = json.Unmarshal(data, &locations)
+	if err != nil {
+		log.Fatal("Unable to parse json: %w", err)
+	}
+
+	points := make([]pointsResponse, len(locations.Data))
+	for idx, location := range locations.Data {
+		url := fmt.Sprintf("%s/points/%.4f,%.4f", client.baseURL, location.Lat, location.Lon)
+		if err := client.getJSON(ctx, url, &points[idx]); err != nil {
+			log.Fatalf("fetching weather data from %s (%.4f, %.4f)", location.Name, location.Lat, location.Lon)
+		}
+	}
+	log.Println(points)
+}
