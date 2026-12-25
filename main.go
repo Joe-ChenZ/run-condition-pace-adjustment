@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"log"
+	"log/slog"
 	"net/http"
 	"os"
 	"os/signal"
@@ -81,6 +82,7 @@ func main() {
 		_ = srv.Shutdown(shutdownCtx) // let requests in progress finish
 	}()
 
+	slog.Info("server starting", "addr", srv.Addr)
 	if err := srv.ListenAndServe(); !errors.Is(err, http.ErrServerClosed) {
 		log.Fatal(err)
 	}
