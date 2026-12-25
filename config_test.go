@@ -41,6 +41,6 @@ func TestReadConfig(t *testing.T) {
 }
 
 func TestReadConfigMissingFile(t *testing.T) {
-        _, err := readConfig(filepath.Join(t.TempDir(), "nope.json"))
-        assert.ErrorIs(t, err, os.ErrNotExist)
+	_, err := readConfig(filepath.Join(t.TempDir(), "nope.json"))
+	assert.ErrorIs(t, err, os.ErrNotExist)
 }
