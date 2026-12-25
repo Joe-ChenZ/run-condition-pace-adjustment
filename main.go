@@ -54,12 +54,12 @@ func main() {
 	for idx, location := range cfg.Locations {
 		url := fmt.Sprintf("%s/points/%.4f,%.4f", client.baseURL, location.Lat, location.Lon)
 		if err := client.getJSON(ctx, url, &points[idx]); err != nil {
-			log.Fatalf("fetching weather data from %s (%.4f, %.4f): %v", location.Name, location.Lat, location.Lon, err)
+			log.Printf("fetching weather data from %s (%.4f, %.4f): %v", location.Name, location.Lat, location.Lon, err)
 			continue
 		}
 		hourly, err := client.getHourlyForecast(ctx, points[idx].Properties.HourlyUrl)
 		if err != nil {
-			log.Fatalf("fetching hourly data from %s: %v", points[idx].Properties.HourlyUrl, err)
+			log.Printf("fetching hourly data from %s: %v", points[idx].Properties.HourlyUrl, err)
 			continue
 		}
 		forecasts = append(forecasts, locationForecast{Location: location, Hours: hourly})
@@ -73,7 +73,7 @@ func main() {
 		fmt.Println(forecast.Location.Name)
 		blocks, err := groupByPace(dummyPaceRange, restOfDay(forecast.Hours))
 		if err != nil {
-			log.Fatalf("convert temperatures to F: %v", err)
+			log.Printf("convert temperatures to F: %v", err)
 		}
 
 		msg := formatMessage(forecast.Location.Name, blocks)
@@ -87,10 +87,14 @@ func main() {
 	}
 
 	dummyTopic := "runs-2e04cd16f826ae0ed716f507"
-	dummyTitle := "Houston Run"
+	dummyTitle := "Run Pace Adjustment"
 
 	ntfy := ntfyClient{ntfyBaseURL, dummyTopic, &http.Client{Timeout: 10 * time.Second}}
 
-	ntfy.Notify(ctx, dummyTitle, messages[0])
+	err = ntfy.Notify(ctx, dummyTitle, strings.Join(messages, "\n"))
+
+	if err != nil {
+		log.Fatalf("Sent NTFY Topic: %v", err)
+	}
 
 }

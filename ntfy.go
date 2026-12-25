@@ -24,13 +24,13 @@ func (n *ntfyClient) Notify(ctx context.Context, title, msg string) error {
 	req.Header.Set("Title", title)
 	resp, err := n.http.Do(req)
 	if err != nil {
-		return fmt.Errorf("get request %s: %w", full_url, err)
+		return fmt.Errorf("get request: %w", err)
 	}
 
 	defer resp.Body.Close()
 
 	if resp.StatusCode != http.StatusOK {
-		return fmt.Errorf("get %s: status %s", full_url, resp.Status)
+		return fmt.Errorf("status %s", resp.Status)
 	}
 
 	return nil

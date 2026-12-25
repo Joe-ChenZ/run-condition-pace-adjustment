@@ -30,8 +30,8 @@ type hourlyForecast struct {
 	} `json:"dewpoint"`
 }
 
-var errBadTempUnit = errors.New("Invalid Temperature Unit")
-var errBadDewPointUnit = errors.New("Invalid Dew Point Unit")
+var errBadTempUnit = errors.New("invalid temperature unit")
+var errBadDewPointUnit = errors.New("invalid dew point unit")
 
 func cToF(c float64) float64 {
 	return c*9/5 + 32
@@ -54,7 +54,7 @@ type locationForecast struct {
 
 type hourlyResponse struct {
 	Properties struct {
-		Peroids []hourlyForecast `json:"periods"`
+		Periods []hourlyForecast `json:"periods"`
 	} `json:"properties"`
 }
 
@@ -89,7 +89,7 @@ func (c *nwsClient) getHourlyForecast(ctx context.Context, url string) ([]hourly
 	if err != nil {
 		return nil, err
 	}
-	return resp.Properties.Peroids, err
+	return resp.Properties.Periods, err
 }
 
 func sameDate(a, b time.Time) bool {
@@ -99,7 +99,7 @@ func sameDate(a, b time.Time) bool {
 }
 
 func restOfDay(hours []hourlyForecast) []hourlyForecast {
-	// drop forecasts that are not in the same hour
+	// drop forecasts that are not in the same day
 	var out []hourlyForecast
 	for _, hour := range hours {
 		if !sameDate(hours[0].StartTime, hour.StartTime) {
