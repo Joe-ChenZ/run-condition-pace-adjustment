@@ -7,5 +7,6 @@ type Location struct {
 }
 
 type config struct {
+	Title     string     `json:"title"`
 	Locations []Location `json:"locations"`
 }
