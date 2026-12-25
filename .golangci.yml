@@ -1,0 +1,9 @@
+version: "2"
+
+linters:
+  # default set: errcheck, govet, ineffassign, staticcheck, unused
+  settings:
+    errcheck:
+      # A failed Close after reading a response has nothing useful to do.
+      exclude-functions:
+        - (io.ReadCloser).Close

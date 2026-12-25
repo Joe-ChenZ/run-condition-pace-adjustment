@@ -38,7 +38,7 @@ func tempDewSlowdown(c Conditions) (slowdown, error) {
 	return slowdown{}, errTooHot
 }
 
-var maxWBGTF = 85.0
+// var maxWBGTF = 85.0
 
 // func wbgtSlowdown(c Conditions) (slowdown, error) {
 // 	if c.WBGTF > maxWBGTF {
