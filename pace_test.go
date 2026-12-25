@@ -53,3 +53,21 @@ func TestFormatPace(t *testing.T) {
 		assert.Equal(t, tt.want, formatPace(tt.in), "formatPace(%v)", tt.in)
 	}
 }
+
+func TestNeedsAlert(t *testing.T) {
+	tests := []struct {
+		name string
+		c    Conditions
+		want bool
+	}{
+		{"cold", Conditions{TempF: 44, DewPointF: 23}, false},
+		{"exactly at the limit", Conditions{TempF: 65, DewPointF: 55}, false},
+		{"just above the limit", Conditions{TempF: 65.5, DewPointF: 55}, true},
+		{"warm December morning", Conditions{TempF: 71, DewPointF: 71}, true},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			assert.Equal(t, tt.want, needsAlert(tt.c))
+		})
+	}
+}
