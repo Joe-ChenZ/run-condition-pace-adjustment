@@ -16,7 +16,10 @@ func main() {
 	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
 	defer cancel()
 
-	cfg := readConfig()
+	cfg, err := readConfig()
+	if err != nil {
+		log.Fatal(err)
+	}
 	client := &nwsClient{nwsBaseURL, &http.Client{Timeout: 10 * time.Second}}
 
 	var dummyPaceRange = PaceRange{7 * time.Minute, 8 * time.Minute}
@@ -48,7 +51,7 @@ func main() {
 
 	ntfy := ntfyClient{ntfyBaseURL, dummyTopic, &http.Client{Timeout: 10 * time.Second}}
 
-	err := ntfy.Notify(ctx, dummyTitle, strings.Join(messages, "\n"))
+	err = ntfy.Notify(ctx, dummyTitle, strings.Join(messages, "\n"))
 
 	if err != nil {
 		log.Fatalf("Sent NTFY Topic: %v", err)
