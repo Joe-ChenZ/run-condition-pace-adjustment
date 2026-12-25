@@ -23,9 +23,12 @@ func runForecastJob(ctx context.Context, pool *pgxpool.Pool, client *nwsClient) 
 	ticker := time.NewTicker(time.Hour)
 	defer ticker.Stop()
 	for {
+		start := time.Now()
 		if err := updateForecasts(ctx, pool, client); err != nil {
-			log.Printf("update forecasts: %v", err)
+			slog.Error("update forecasts", "error", err)
 		}
+		slog.Info("update finished", "took", time.Since(start), "next", start.Add(time.Hour).Format("3:04 PM"))
+
 		select {
 		case <-ticker.C: // an hour passed, go around again
 		case <-ctx.Done(): // asked to stop
