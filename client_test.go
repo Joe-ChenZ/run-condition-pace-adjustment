@@ -3,9 +3,10 @@ package main
 import (
 	"errors"
 	"fmt"
-	"slices"
 	"testing"
 	"time"
+
+	"github.com/stretchr/testify/assert"
 )
 
 // testHours makes one forecast per temperature, starting at 5 AM, all with a
@@ -49,9 +50,7 @@ func TestGroupByPace(t *testing.T) {
 				}
 				got = append(got, fmt.Sprintf("%d-%d %s", b.Start.Hour(), b.End.Hour(), pace))
 			}
-			if !slices.Equal(got, tt.want) {
-				t.Errorf("got %q, want %q", got, tt.want)
-			}
+			assert.Equal(t, tt.want, got)
 		})
 	}
 }
@@ -88,6 +87,33 @@ func TestRestOfDay(t *testing.T) {
 					t.Errorf("hour %d = %s, want %s", i, got[i].StartTime, tt.hours[i].StartTime)
 				}
 			}
+		})
+	}
+}
+
+func TestConditionConversion(t *testing.T) {
+
+	tests := []struct {
+		name     string
+		tempUnit string
+		dewUnit  string
+		want     Conditions
+		wantErr  error
+	}{
+		{"converts dew point", "F", "wmoUnit:degC", Conditions{TempF: 44, DewPointF: 23}, nil},
+		{"bad temp unit", "C", "wmoUnit:degC", Conditions{}, errBadTempUnit},
+		{"bad dew point unit", "F", "wmoUnit:degF", Conditions{}, errBadDewPointUnit},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			h := hourlyForecast{Temp: 44, TempUnit: tt.tempUnit}
+			h.Dewpoint.Value = -5
+			h.Dewpoint.Unit = tt.dewUnit
+
+			out, err := h.conditions()
+			assert.ErrorIs(t, err, tt.wantErr)
+			assert.Equal(t, tt.want, out)
 		})
 	}
 }
