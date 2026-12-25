@@ -17,6 +17,18 @@ type Conditions struct {
 	// maybe add more fields later
 }
 
+// alertAbove is the temp + dew point sum (°F) above which a notification is
+// worth sending. Below it, the slowdown is only a few seconds per mile.
+const alertAbove = 120
+
+func (c Conditions) heatSum() float64 {
+	return c.TempF + c.DewPointF
+}
+
+func needsAlert(c Conditions) bool {
+	return c.heatSum() > alertAbove
+}
+
 func adjustPace(base PaceRange, condition Conditions) (PaceRange, error) {
 	slow, err := tempDewSlowdown(condition)
 	if err != nil {
