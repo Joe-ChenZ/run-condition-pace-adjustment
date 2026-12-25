@@ -6,6 +6,6 @@ type Location struct {
 	Lon  float64 `json:"lon"`
 }
 
-type Locations struct {
-	Data []Location `json:"locations"`
+type config struct {
+	Locations []Location `json:"locations"`
 }
