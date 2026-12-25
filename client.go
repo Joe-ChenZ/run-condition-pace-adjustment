@@ -47,15 +47,25 @@ func (h hourlyForecast) conditions() (Conditions, error) {
 	return Conditions{h.Temp, cToF(h.Dewpoint.Value)}, nil
 }
 
-type locationForecast struct {
-	Location Location
-	Hours    []hourlyForecast
-}
-
 type hourlyResponse struct {
 	Properties struct {
 		Periods []hourlyForecast `json:"periods"`
 	} `json:"properties"`
+}
+
+// getForecast returns the hourly forecast for one location. NWS needs two
+// requests: /points gives the forecast URL for the coordinates, and that URL
+// gives the hours.
+func (c *nwsClient) getForecast(ctx context.Context, loc Location) ([]hourlyForecast, error) {
+	var points pointsResponse
+	url := fmt.Sprintf("%s/points/%.4f,%.4f", c.baseURL, loc.Lat, loc.Lon)
+	if err := c.getJSON(ctx, url, &points); err != nil {
+		return nil, err
+	}
+	if points.Properties.HourlyUrl == "" {
+		return nil, fmt.Errorf("get %s: no hourly forecast URL in response", url)
+	}
+	return c.getHourlyForecast(ctx, points.Properties.HourlyUrl)
 }
 
 func (c *nwsClient) getJSON(ctx context.Context, url string, dst any) error {
