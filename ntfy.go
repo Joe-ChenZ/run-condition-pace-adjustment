@@ -8,9 +8,9 @@ import (
 )
 
 type ntfyClient struct {
-	baseURL	string
-	topic string
-	http *http.Client
+	baseURL string
+	topic   string
+	http    *http.Client
 }
 
 func (n *ntfyClient) Notify(ctx context.Context, title, msg string) error {
@@ -31,7 +31,7 @@ func (n *ntfyClient) Notify(ctx context.Context, title, msg string) error {
 
 	if resp.StatusCode != http.StatusOK {
 		return fmt.Errorf("get %s: status %s", full_url, resp.Status)
-	} 
+	}
 
 	return nil
 }
