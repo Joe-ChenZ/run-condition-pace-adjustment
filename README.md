@@ -68,32 +68,49 @@ env (cat .env) go run .
 - [x] Settings in `config.json`, ntfy topic in an env var
 - [x] CI: formatting, lint, tests
 
-### Version 1: one page per city, no server
+### 1. Database
 
-Goal: get it in front of a few Houston runners by the next warm morning, and see if they come back to it.
+- [ ] Postgres running locally with Docker Compose
+- [ ] Tables: `cities`, `hourly_forecasts`, `profiles`
+- [ ] Save and read forecasts: upsert by city and hour, read from the current hour onward
+- [ ] Save, read, update, and delete profiles
+- [ ] Database tests, locally and in CI
 
-- [ ] Pace chart: common target paces by time of day, replacing the hardcoded range
-- [ ] Write the chart to an HTML page for each city
-- [ ] One ntfy topic per city, with a link to the page in the notification
-- [ ] Replace the old ntfy topic, then make the repo public (needed for free GitHub Pages)
-- [ ] GitHub Actions schedule: rebuild the pages, notify on warm mornings
-- [ ] Remember a visitor's pace in their browser and highlight its row
-- [ ] Share it with testers and ask whether they used the number
+### 2. Weather job
 
-### Version 2: personal profiles, with a running service
+- [ ] Fetch the forecast every hour for each city that has a profile
+- [ ] Delete forecasts older than 30 days
+- [ ] Graceful shutdown
 
-Start this when people want their own pace or location, or as a server-side learning project.
+### 3. API
 
-- [ ] SQLite `profiles` table: random ID, location, target pace, ntfy topic
-- [ ] Form to create a profile, and a private page (`/p/{id}`) to check today's pace, edit, or delete
+- [ ] `POST /profiles`: city, paces to track, notification time
+- [ ] `GET /profiles/{id}/paces`: today's adjusted paces
+- [ ] `PUT /profiles/{id}/paces`: replace the tracked paces
+- [ ] `PATCH /profiles/{id}`: change the city or notification time
+- [ ] `DELETE /profiles/{id}`
+
+### 4. Notifications
+
+- [ ] Check every minute whose notification time has come, in their city's time zone
+- [ ] Send through ntfy only when it's warm, at most once a day per profile
+
+### 5. Web page
+
+- [ ] Sign-up form with a city dropdown
+- [ ] Private page to see today's paces, edit, or delete
 - [ ] Cookie so returning visitors land on their own page
-- [ ] Cache forecasts per location
-- [ ] Daily send inside the program, with graceful shutdown
-- [ ] Docker and deployment to a small VPS, with HTTPS
-- [ ] Web push, so people don't need the ntfy app
+
+### 6. Deployment
+
+- [ ] Replace the old ntfy topic before making the repo public or sharing it
+- [ ] Docker image for the app
+- [ ] Host it with HTTPS
+- [ ] Share it with testers and ask whether they used the numbers
 
 ### Later
 
+- [ ] Web push, so people don't need the ntfy app
 - [ ] Alert on sudden warm-ups compared with the last few days, instead of every hot day
 - [ ] WBGT from the NWS grid data, to account for sun and wind
 - [ ] Check the slowdown against real runs, and adjust it per person from feedback
