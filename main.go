@@ -26,6 +26,13 @@ func main() {
 	if err != nil {
 		log.Fatal(err)
 	}
+
+	pool, err := openDB(ctx, os.Getenv("DATABASE_URL"))
+	if err != nil {
+		log.Fatal(err)
+	}
+	defer pool.Close()
+
 	topic := os.Getenv("NTFY_TOPIC")
 	if topic == "" {
 		log.Fatal("NTFY_TOPIC is not set")
