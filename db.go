@@ -39,7 +39,6 @@ type city struct {
 	Name     string
 	Lat, Lon float64
 	Timezone string
-
 }
 
 func listCities(ctx context.Context, pool *pgxpool.Pool) ([]city, error) {
