@@ -5,6 +5,7 @@ import (
 	_ "embed"
 	"errors"
 	"fmt"
+	"log/slog"
 	"time"
 
 	"github.com/jackc/pgx/v5"
@@ -88,6 +89,8 @@ func updateForecasts(ctx context.Context, pool *pgxpool.Pool, client *nwsClient)
 		if err := saveForecasts(ctx, pool, c.ID, hours); err != nil {
 			errs = append(errs, fmt.Errorf("%s: %w", c.Name, err))
 		}
+
+		slog.Info("forecast saved", "city", c.Name, "hours", len(hours))
 	}
 	return errors.Join(errs...)
 }
