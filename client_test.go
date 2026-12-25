@@ -188,3 +188,18 @@ func TestGetForecastErrors(t *testing.T) {
 		})
 	}
 }
+
+func TestGetForecastCanceled(t *testing.T) {
+	ctx, cancel := context.WithCancel(t.Context())
+	cancel() // canceled before the request starts
+
+	client := &nwsClient{"http://localhost", http.DefaultClient}
+	_, err := client.getForecast(ctx, Location{})
+	assert.ErrorIs(t, err, context.Canceled)
+}
+
+func TestGetForecastBadURL(t *testing.T) {
+	client := &nwsClient{"://bad", http.DefaultClient}
+	_, err := client.getForecast(t.Context(), Location{})
+	assert.ErrorContains(t, err, "build request")
+}
