@@ -32,6 +32,9 @@ func main() {
 		log.Fatal(err)
 	}
 	defer pool.Close()
+	if err := createTables(ctx, pool); err != nil {
+		log.Fatal(err)
+	}
 
 	topic := os.Getenv("NTFY_TOPIC")
 	if topic == "" {
