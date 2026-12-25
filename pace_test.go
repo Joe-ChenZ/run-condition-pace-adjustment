@@ -1,9 +1,11 @@
 package main
 
 import (
-	"errors"
 	"testing"
 	"time"
+
+	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 )
 
 func TestAdjustPace(t *testing.T) {
@@ -28,18 +30,12 @@ func TestAdjustPace(t *testing.T) {
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			got, err := adjustPace(base, Conditions{TempF: tt.temp, DewPointF: tt.dewPoint})
-			if !errors.Is(err, tt.wantErr) {
-				t.Fatalf("error = %v, want %v", err, tt.wantErr)
-			}
+			require.ErrorIs(t, err, tt.wantErr)
 			if tt.wantErr != nil {
 				return
 			}
-			if fast := formatPace(got.Fast); fast != tt.wantFast {
-				t.Errorf("fast = %s, want %s", fast, tt.wantFast)
-			}
-			if slow := formatPace(got.Slow); slow != tt.wantSlow {
-				t.Errorf("slow = %s, want %s", slow, tt.wantSlow)
-			}
+			assert.Equal(t, tt.wantFast, formatPace(got.Fast))
+			assert.Equal(t, tt.wantSlow, formatPace(got.Slow))
 		})
 	}
 }
@@ -54,8 +50,6 @@ func TestFormatPace(t *testing.T) {
 		{9*time.Minute + 59*time.Second + 600*time.Millisecond, "10:00"},
 	}
 	for _, tt := range tests {
-		if got := formatPace(tt.in); got != tt.want {
-			t.Errorf("formatPace(%v) = %s, want %s", tt.in, got, tt.want)
-		}
+		assert.Equal(t, tt.want, formatPace(tt.in), "formatPace(%v)", tt.in)
 	}
 }

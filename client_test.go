@@ -1,12 +1,12 @@
 package main
 
 import (
-	"errors"
 	"fmt"
 	"testing"
 	"time"
 
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 )
 
 // testHours makes one forecast per temperature, starting at 5 AM, all with a
@@ -39,9 +39,7 @@ func TestGroupByPace(t *testing.T) {
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			blocks, err := groupByPace(base, tt.hours)
-			if err != nil {
-				t.Fatal(err)
-			}
+			require.NoError(t, err)
 			var got []string
 			for _, b := range blocks {
 				pace := formatPace(b.pace.Fast) + "-" + formatPace(b.pace.Slow)
@@ -58,9 +56,8 @@ func TestGroupByPace(t *testing.T) {
 func TestGroupByPaceBadUnit(t *testing.T) {
 	hours := testHours(75)
 	hours[0].TempUnit = "C"
-	if _, err := groupByPace(PaceRange{}, hours); !errors.Is(err, errBadTempUnit) {
-		t.Errorf("error = %v, want %v", err, errBadTempUnit)
-	}
+	_, err := groupByPace(PaceRange{}, hours)
+	assert.ErrorIs(t, err, errBadTempUnit)
 }
 
 func TestRestOfDay(t *testing.T) {
@@ -79,13 +76,9 @@ func TestRestOfDay(t *testing.T) {
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			got := restOfDay(tt.hours)
-			if len(got) != tt.want {
-				t.Fatalf("got %d hours, want %d", len(got), tt.want)
-			}
+			require.Len(t, got, tt.want)
 			for i := range got {
-				if !got[i].StartTime.Equal(tt.hours[i].StartTime) {
-					t.Errorf("hour %d = %s, want %s", i, got[i].StartTime, tt.hours[i].StartTime)
-				}
+				assert.Equal(t, tt.hours[i].StartTime, got[i].StartTime)
 			}
 		})
 	}
