@@ -69,7 +69,7 @@ func (c *nwsClient) getForecast(ctx context.Context, loc Location) ([]hourlyFore
 }
 
 func (c *nwsClient) getJSON(ctx context.Context, url string, dst any) error {
-	req, err := http.NewRequestWithContext(ctx, "GET", url, nil)
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, url, nil)
 	if err != nil {
 		return fmt.Errorf("build request: %w", err)
 	}

@@ -1,7 +1,10 @@
 package main
 
 import (
+	"context"
 	"fmt"
+	"net/http"
+	"net/http/httptest"
 	"testing"
 	"time"
 
@@ -109,4 +112,37 @@ func TestConditionConversion(t *testing.T) {
 			assert.Equal(t, tt.want, out)
 		})
 	}
+}
+
+func TestGetForecast(t *testing.T) {
+	fakeLocation := Location{"fake", 30, -30}
+
+	mux := http.NewServeMux()
+	srv := httptest.NewServer(mux)
+	t.Cleanup(srv.Close)
+
+	mux.HandleFunc("GET /points/{coords}", func(w http.ResponseWriter, r *http.Request) {
+		_, err := fmt.Fprintf(w, `{"properties": {"forecastHourly": "%s/hourly"}}`, srv.URL)
+		require.NoError(t, err)
+	})
+	mux.HandleFunc("GET /hourly", func(w http.ResponseWriter, r *http.Request) {
+		_, err := fmt.Fprint(w, `{"properties": {"periods": [{
+                        "startTime": "2026-07-01T06:00:00-05:00",
+                        "temperature": 78,
+                        "temperatureUnit": "F",
+                        "dewpoint": {"unitCode": "wmoUnit:degC", "value": 20}
+                }]}}`)
+		require.NoError(t, err)
+	})
+
+	c := &nwsClient{srv.URL, srv.Client()}
+
+	hourly, err := c.getForecast(context.Background(), fakeLocation)
+	require.NoError(t, err)
+	require.Len(t, hourly, 1)
+	assert.Equal(t, 78.0, hourly[0].Temp)
+	assert.Equal(t, "F", hourly[0].TempUnit)
+	assert.Equal(t, "wmoUnit:degC", hourly[0].Dewpoint.Unit)
+	assert.Equal(t, 20.0, hourly[0].Dewpoint.Value)
+
 }
