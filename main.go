@@ -11,12 +11,13 @@ import (
 
 const nwsBaseURL = "https://api.weather.gov"
 const ntfyBaseURL = "https://ntfy.sh"
+const configFile = "config.json"
 
 func main() {
 	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
 	defer cancel()
 
-	cfg, err := readConfig()
+	cfg, err := readConfig(configFile)
 	if err != nil {
 		log.Fatal(err)
 	}

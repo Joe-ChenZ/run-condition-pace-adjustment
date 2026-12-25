@@ -6,8 +6,8 @@ import (
 	"os"
 )
 
-func readConfig() (config, error) {
-	data, err := os.ReadFile("config.json")
+func readConfig(path string) (config, error) {
+	data, err := os.ReadFile(path)
 	if err != nil {
 		return config{}, fmt.Errorf("read file: %w", err)
 	}
