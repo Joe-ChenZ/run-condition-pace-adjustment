@@ -29,7 +29,7 @@ var tempDewBands = []struct {
 // tempDewSlowdown is the default method: temperature plus dew point.
 // It returns errTooHot when the sum is above the last band.
 func tempDewSlowdown(c Conditions) (slowdown, error) {
-	sum := c.TempF + c.DewPointF
+	sum := c.heatSum()
 	for _, b := range tempDewBands {
 		if sum <= b.maxSum {
 			return b.slow, nil
