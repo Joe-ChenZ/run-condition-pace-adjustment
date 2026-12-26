@@ -1,4 +1,4 @@
-package main
+package pace
 
 import (
 	"testing"
@@ -9,7 +9,7 @@ import (
 )
 
 func TestAdjustPace(t *testing.T) {
-	base := PaceRange{Fast: 9 * time.Minute, Slow: 10 * time.Minute}
+	base := Range{Fast: 9 * time.Minute, Slow: 10 * time.Minute}
 
 	tests := []struct {
 		name     string

@@ -1,11 +1,11 @@
-package main
+package pace
 
 import (
 	"fmt"
 	"strings"
 )
 
-func formatMessage(name string, blocks []paceBlock) string {
+func formatMessage(name string, blocks []Block) string {
 	var sb strings.Builder
 	fmt.Fprintln(&sb, name)
 	for _, block := range blocks {
@@ -13,8 +13,8 @@ func formatMessage(name string, blocks []paceBlock) string {
 		if !block.End.Equal(block.Start) {
 			when += "-" + block.End.Format("3 PM")
 		}
-		pace := formatPace(block.pace.Fast) + "-" + formatPace(block.pace.Slow)
-		if block.tooHot {
+		pace := formatPace(block.Pace.Fast) + "-" + formatPace(block.Pace.Slow)
+		if block.TooHot {
 			pace = "too hot outside"
 		}
 

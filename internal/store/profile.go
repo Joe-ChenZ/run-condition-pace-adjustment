@@ -1,4 +1,4 @@
-package main
+package store
 
 import (
 	"context"
@@ -10,7 +10,7 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 )
 
-type profile struct {
+type Profile struct {
 	ID        string
 	CityID    int
 	Topic     string
@@ -18,10 +18,10 @@ type profile struct {
 	PacesSecs []int  // target paces, seconds per mile
 }
 
-var errProfileNotFound = errors.New("profile not found")
+var ErrProfileNotFound = errors.New("profile not found")
 
-func createProfile(ctx context.Context, pool *pgxpool.Pool, cityID int, notifyAt string, pacesSecs []int) (profile, error) {
-	p := profile{
+func CreateProfile(ctx context.Context, pool *pgxpool.Pool, cityID int, notifyAt string, pacesSecs []int) (Profile, error) {
+	p := Profile{
 		ID:        rand.Text(), // crypto/rand, not math/rand
 		CityID:    cityID,
 		Topic:     "runs-" + rand.Text(),
@@ -33,24 +33,24 @@ func createProfile(ctx context.Context, pool *pgxpool.Pool, cityID int, notifyAt
                 VALUES ($1, $2, $3, $4, $5)`,
 		p.ID, p.CityID, p.Topic, p.NotifyAt, p.PacesSecs)
 	if err != nil {
-		return profile{}, fmt.Errorf("create profile: %w", err)
+		return Profile{}, fmt.Errorf("create profile: %w", err)
 	}
 	return p, nil
 }
 
-func getProfile(ctx context.Context, pool *pgxpool.Pool, profileID string) (profile, error) {
+func GetProfile(ctx context.Context, pool *pgxpool.Pool, profileID string) (Profile, error) {
 	query := `
 		SELECT id, city_id, topic, to_char(notify_at, 'HH24:MI'), paces_secs
 		FROM profiles
 		WHERE id = $1`
 
-	var p profile
+	var p Profile
 	err := pool.QueryRow(ctx, query, profileID).Scan(&p.ID, &p.CityID, &p.Topic, &p.NotifyAt, &p.PacesSecs)
 	if errors.Is(err, pgx.ErrNoRows) {
-		return profile{}, errProfileNotFound
+		return Profile{}, ErrProfileNotFound
 	}
 	if err != nil {
-		return profile{}, fmt.Errorf("get profile: %w", err)
+		return Profile{}, fmt.Errorf("get profile: %w", err)
 	}
 	return p, nil
 }

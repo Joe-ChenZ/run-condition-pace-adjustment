@@ -12,11 +12,14 @@ import (
 	"time"
 
 	"github.com/jackc/pgx/v5/pgxpool"
+
+	"github.com/Joe-ChenZ/run-condition-pace-adjustment/internal/nws"
+	"github.com/Joe-ChenZ/run-condition-pace-adjustment/internal/store"
 )
 
 const nwsBaseURL = "https://api.weather.gov"
 
-func runForecastJob(ctx context.Context, pool *pgxpool.Pool, client *nwsClient) {
+func runForecastJob(ctx context.Context, pool *pgxpool.Pool, client *nws.Client) {
 
 	// open the database, create tables, build the NWS client
 
@@ -24,7 +27,7 @@ func runForecastJob(ctx context.Context, pool *pgxpool.Pool, client *nwsClient) 
 	defer ticker.Stop()
 	for {
 		start := time.Now()
-		if err := updateForecasts(ctx, pool, client); err != nil {
+		if err := store.UpdateForecasts(ctx, pool, client); err != nil {
 			slog.Error("update forecasts", "error", err)
 		}
 		slog.Info("update finished", "took", time.Since(start), "next", start.Add(time.Hour).Format("3:04 PM"))
@@ -55,12 +58,12 @@ func main() {
 	defer cancel()
 
 	// open and connect to DB
-	pool, err := openDB(ctx, os.Getenv("DATABASE_URL"))
+	pool, err := store.Open(ctx, os.Getenv("DATABASE_URL"))
 	if err != nil {
 		log.Fatal(err)
 	}
 	defer pool.Close()
-	if err := createTables(ctx, pool); err != nil {
+	if err := store.CreateTables(ctx, pool); err != nil {
 		log.Fatal(err)
 	}
 
@@ -70,7 +73,7 @@ func main() {
 	// }
 
 	httpClient := &http.Client{Timeout: 10 * time.Second}
-	client := &nwsClient{nwsBaseURL, httpClient}
+	client := nws.NewClient(nwsBaseURL, httpClient)
 	go runForecastJob(app_ctx, pool, client)
 
 	mux := http.NewServeMux()

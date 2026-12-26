@@ -66,7 +66,7 @@ You need Go and Docker.
    go run .
    ```
 
-The server creates its tables, adds the cities from `schema.sql`, and fetches the forecasts right away, then every hour. It listens on port 8080. To add a city, add it to `schema.sql` and restart.
+The server creates its tables, adds the cities from `internal/store/schema.sql`, and fetches the forecasts right away, then every hour. It listens on port 8080. To add a city, add it to that file and restart.
 
 To look at the saved forecasts:
 

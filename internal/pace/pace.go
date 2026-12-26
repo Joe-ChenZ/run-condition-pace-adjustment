@@ -1,11 +1,12 @@
-package main
+// Package pace adjusts a running pace for heat.
+package pace
 
 import (
 	"fmt"
 	"time"
 )
 
-type PaceRange struct {
+type Range struct {
 	Fast time.Duration
 	Slow time.Duration
 }
@@ -29,12 +30,12 @@ func needsAlert(c Conditions) bool {
 	return c.heatSum() > alertAbove
 }
 
-func adjustPace(base PaceRange, condition Conditions) (PaceRange, error) {
+func adjustPace(base Range, condition Conditions) (Range, error) {
 	slow, err := tempDewSlowdown(condition)
 	if err != nil {
-		return PaceRange{}, err
+		return Range{}, err
 	}
-	return PaceRange{
+	return Range{
 		Fast: time.Duration(float64(base.Fast) * (1 + slow.Low)),
 		Slow: time.Duration(float64(base.Slow) * (1 + slow.High)),
 	}, nil

@@ -1,0 +1,79 @@
+package pace
+
+import (
+	"fmt"
+	"testing"
+	"time"
+
+	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
+)
+
+// fakeTime is the first hour that testHours returns.
+var fakeTime = time.Date(2026, 7, 1, 5, 0, 0, 0, time.UTC)
+
+// testHours makes one forecast per temperature, starting at fakeTime (5 AM),
+// all with a dew point of 68°F.
+func testHours(temps ...float64) []ForecastHour {
+	var hours []ForecastHour
+	for i, temp := range temps {
+		cond := Conditions{TempF: temp, DewPointF: 68}
+		h := ForecastHour{fakeTime.Add(time.Duration(i) * time.Hour), cond}
+		hours = append(hours, h)
+	}
+	return hours
+}
+
+func TestGroup(t *testing.T) {
+	base := Range{Fast: 9 * time.Minute, Slow: 10 * time.Minute}
+
+	tests := []struct {
+		name  string
+		hours []ForecastHour
+		want  []string
+	}{
+		{"no hours", nil, nil},
+		{"all the same", testHours(75, 76, 77), []string{"5-7 9:16-10:27"}},
+		{"changes and comes back", testHours(75, 85, 75), []string{"5-5 9:16-10:27", "6-6 9:24-10:36", "7-7 9:16-10:27"}},
+		{"too hot in the middle", testHours(75, 113, 114, 75), []string{"5-5 9:16-10:27", "6-7 too hot", "8-8 9:16-10:27"}},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			blocks, err := Group(base, tt.hours)
+			require.NoError(t, err)
+			var got []string
+			for _, b := range blocks {
+				pace := formatPace(b.Pace.Fast) + "-" + formatPace(b.Pace.Slow)
+				if b.TooHot {
+					pace = "too hot"
+				}
+				got = append(got, fmt.Sprintf("%d-%d %s", b.Start.Hour(), b.End.Hour(), pace))
+			}
+			assert.Equal(t, tt.want, got)
+		})
+	}
+}
+
+func TestRestOfDay(t *testing.T) {
+	// testHours starts at 5 AM, so 19 hours reach 11 PM and the 20th is the next day.
+	tests := []struct {
+		name  string
+		hours []ForecastHour
+		want  int
+	}{
+		{"no hours", nil, 0},
+		{"one hour", testHours(make([]float64, 1)...), 1},
+		{"all on the same day", testHours(make([]float64, 4)...), 4},
+		{"stops at midnight", testHours(make([]float64, 20)...), 19},
+		{"same hours a day later are left out", testHours(make([]float64, 48)...), 19},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			got := restOfDay(tt.hours)
+			require.Len(t, got, tt.want)
+			for i := range got {
+				assert.Equal(t, tt.hours[i].Start, got[i].Start)
+			}
+		})
+	}
+}

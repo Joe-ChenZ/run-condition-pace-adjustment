@@ -1,21 +1,22 @@
-package main
+// Package store saves and loads data in Postgres.
+package store
 
 import (
 	"context"
 	_ "embed"
-	"errors"
 	"fmt"
-	"log/slog"
 	"time"
 
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
+
+	"github.com/Joe-ChenZ/run-condition-pace-adjustment/internal/pace"
 )
 
 //go:embed schema.sql
 var schema string
 
-func openDB(ctx context.Context, url string) (*pgxpool.Pool, error) {
+func Open(ctx context.Context, url string) (*pgxpool.Pool, error) {
 	pool, err := pgxpool.New(ctx, url)
 	if err != nil {
 		return nil, fmt.Errorf("create pool: %w", err)
@@ -27,8 +28,8 @@ func openDB(ctx context.Context, url string) (*pgxpool.Pool, error) {
 	return pool, nil
 }
 
-// createTables creates any missing tables. It doesn't change existing ones.
-func createTables(ctx context.Context, pool *pgxpool.Pool) error {
+// CreateTables creates any missing tables. It doesn't change existing ones.
+func CreateTables(ctx context.Context, pool *pgxpool.Pool) error {
 	if _, err := pool.Exec(ctx, schema); err != nil {
 		return fmt.Errorf("create tables: %w", err)
 	}
@@ -56,7 +57,7 @@ const upsertForecast = `
         ON CONFLICT (city_id, start_time) DO UPDATE
         SET temp_f = excluded.temp_f, dew_point_f = excluded.dew_point_f`
 
-func saveForecasts(ctx context.Context, pool *pgxpool.Pool, cityID int, hours []forecastHour) error {
+func saveForecasts(ctx context.Context, pool *pgxpool.Pool, cityID int, hours []pace.ForecastHour) error {
 	batch := &pgx.Batch{}
 	for _, h := range hours {
 		batch.Queue(upsertForecast, cityID, h.Start, h.TempF, h.DewPointF)
@@ -66,38 +67,10 @@ func saveForecasts(ctx context.Context, pool *pgxpool.Pool, cityID int, hours []
 	}
 	return nil
 }
-func updateForecasts(ctx context.Context, pool *pgxpool.Pool, client *nwsClient) error {
-	ctx, cancel := context.WithTimeout(ctx, 30*time.Second)
-	defer cancel()
 
-	cities, err := listCities(ctx, pool)
-	if err != nil {
-		return fmt.Errorf("list cities: %w", err)
-	}
-
-	var errs []error
-	for _, c := range cities {
-		hours, err := client.getForecast(ctx, Location{c.Name, c.Lat, c.Lon})
-		if err != nil {
-			errs = append(errs, fmt.Errorf("get forecast for %s: %w", c.Name, err))
-			continue
-		}
-		if err := saveForecasts(ctx, pool, c.ID, hours); err != nil {
-			errs = append(errs, fmt.Errorf("%s: %w", c.Name, err))
-		}
-
-		slog.Info("forecast saved", "city", c.Name, "hours", len(hours))
-	}
-	return errors.Join(errs...)
-}
-
-type forecastHour struct {
-	Start      time.Time
-	Conditions // direct embeddings, f.Conditions and f.TempF both work
-}
-
-func loadForecasts(ctx context.Context, pool *pgxpool.Pool, cityID int, from time.Time, to time.Time) ([]forecastHour, error) {
-	// load forecast hours for a city
+// LoadForecasts returns a city's hours in order, starting at from and stopping
+// before to.
+func LoadForecasts(ctx context.Context, pool *pgxpool.Pool, cityID int, from time.Time, to time.Time) ([]pace.ForecastHour, error) {
 	query := `
 	SELECT start_time, temp_f, dew_point_f
 	FROM hourly_forecasts
@@ -110,7 +83,7 @@ func loadForecasts(ctx context.Context, pool *pgxpool.Pool, cityID int, from tim
 		return nil, fmt.Errorf("load forecast of city_id: %d from %s to %s: %w", cityID, from, to, err)
 	}
 
-	hours, err := pgx.CollectRows(rows, pgx.RowToStructByPos[forecastHour])
+	hours, err := pgx.CollectRows(rows, pgx.RowToStructByPos[pace.ForecastHour])
 	if err != nil {
 		return nil, fmt.Errorf("read forecasts for city %d: %w", cityID, err)
 	}

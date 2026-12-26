@@ -1,4 +1,4 @@
-package main
+package store
 
 import (
 	"testing"
@@ -8,10 +8,10 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-func addFakeProfile(t *testing.T, db *pgxpool.Pool, cityID int, notifyAt string, pacesSecs []int) (profile, error) {
+func addFakeProfile(t *testing.T, db *pgxpool.Pool, cityID int, notifyAt string, pacesSecs []int) (Profile, error) {
 	t.Helper()
 
-	return createProfile(t.Context(), db, cityID, notifyAt, pacesSecs)
+	return CreateProfile(t.Context(), db, cityID, notifyAt, pacesSecs)
 
 }
 
@@ -28,7 +28,7 @@ func TestCreateProfileErrors(t *testing.T) {
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			_, err := createProfile(t.Context(), testDB(t), tt.cityID, tt.notifyAt, tt.paces)
+			_, err := CreateProfile(t.Context(), testDB(t), tt.cityID, tt.notifyAt, tt.paces)
 			assert.ErrorContains(t, err, "create profile")
 		})
 	}
@@ -49,10 +49,10 @@ func TestCreateGetProfile(t *testing.T) {
 		t.Run(tt.name, func(t *testing.T) {
 			db := testDB(t)
 			p, err := addFakeProfile(t, db, tt.cityID, tt.notifyAt, tt.paces)
-			_, err2 := createProfile(t.Context(), db, 2, "18:30", []int{700}) // someone else's
+			_, err2 := CreateProfile(t.Context(), db, 2, "18:30", []int{700}) // someone else's
 			require.NoError(t, err)
 			require.NoError(t, err2)
-			gotP, err := getProfile(t.Context(), db, p.ID)
+			gotP, err := GetProfile(t.Context(), db, p.ID)
 			require.NoError(t, err)
 			assert.Equal(t, p, gotP)
 
@@ -62,9 +62,9 @@ func TestCreateGetProfile(t *testing.T) {
 }
 func TestGetEmptyProfile(t *testing.T) {
 	db := testDB(t)
-	_, err := getProfile(t.Context(), db, "dadada")
+	_, err := GetProfile(t.Context(), db, "dadada")
 	require.Error(t, err)
-	assert.ErrorIs(t, err, errProfileNotFound)
+	assert.ErrorIs(t, err, ErrProfileNotFound)
 }
 
 func TestGetProfileError(t *testing.T) {
@@ -72,7 +72,7 @@ func TestGetProfileError(t *testing.T) {
 	_, err := db.Exec(t.Context(), "DROP TABLE profiles")
 	require.NoError(t, err)
 
-	_, err2 := getProfile(t.Context(), db, "dadada")
+	_, err2 := GetProfile(t.Context(), db, "dadada")
 	require.Error(t, err2)
-	assert.NotErrorIs(t, err2, errProfileNotFound)
+	assert.NotErrorIs(t, err2, ErrProfileNotFound)
 }

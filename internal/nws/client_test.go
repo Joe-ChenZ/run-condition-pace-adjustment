@@ -1,4 +1,4 @@
-package main
+package nws
 
 import (
 	"context"
@@ -11,26 +11,16 @@ import (
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
+
+	"github.com/Joe-ChenZ/run-condition-pace-adjustment/internal/pace"
 )
 
-// fakeTime is the first hour that testHours and fakeNWS return.
+// fakeTime is the first hour that fakeNWS returns.
 var fakeTime = time.Date(2026, 7, 1, 5, 0, 0, 0, time.UTC)
-
-// testHours makes one forecast per temperature, starting at fakeTime (5 AM),
-// all with a dew point of 68°F.
-func testHours(temps ...float64) []forecastHour {
-	var hours []forecastHour
-	for i, temp := range temps {
-		cond := Conditions{TempF: temp, DewPointF: 68}
-		h := forecastHour{fakeTime.Add(time.Duration(i) * time.Hour), cond}
-		hours = append(hours, h)
-	}
-	return hours
-}
 
 // fakeNWS starts a fake NWS server that returns one good hour for any
 // location, and returns a client that talks to it.
-func fakeNWS(t *testing.T) *nwsClient {
+func fakeNWS(t *testing.T) *Client {
 	t.Helper()
 	mux := http.NewServeMux()
 	srv := httptest.NewServer(mux)
@@ -49,61 +39,7 @@ func fakeNWS(t *testing.T) *nwsClient {
 		}]}}`)
 		assert.NoError(t, err)
 	})
-	return &nwsClient{srv.URL, srv.Client()}
-}
-
-func TestGroupByPace(t *testing.T) {
-	base := PaceRange{Fast: 9 * time.Minute, Slow: 10 * time.Minute}
-
-	tests := []struct {
-		name  string
-		hours []forecastHour
-		want  []string
-	}{
-		{"no hours", nil, nil},
-		{"all the same", testHours(75, 76, 77), []string{"5-7 9:16-10:27"}},
-		{"changes and comes back", testHours(75, 85, 75), []string{"5-5 9:16-10:27", "6-6 9:24-10:36", "7-7 9:16-10:27"}},
-		{"too hot in the middle", testHours(75, 113, 114, 75), []string{"5-5 9:16-10:27", "6-7 too hot", "8-8 9:16-10:27"}},
-	}
-	for _, tt := range tests {
-		t.Run(tt.name, func(t *testing.T) {
-			blocks, err := groupByPace(base, tt.hours)
-			require.NoError(t, err)
-			var got []string
-			for _, b := range blocks {
-				pace := formatPace(b.pace.Fast) + "-" + formatPace(b.pace.Slow)
-				if b.tooHot {
-					pace = "too hot"
-				}
-				got = append(got, fmt.Sprintf("%d-%d %s", b.Start.Hour(), b.End.Hour(), pace))
-			}
-			assert.Equal(t, tt.want, got)
-		})
-	}
-}
-
-func TestRestOfDay(t *testing.T) {
-	// testHours starts at 5 AM, so 19 hours reach 11 PM and the 20th is the next day.
-	tests := []struct {
-		name  string
-		hours []forecastHour
-		want  int
-	}{
-		{"no hours", nil, 0},
-		{"one hour", testHours(make([]float64, 1)...), 1},
-		{"all on the same day", testHours(make([]float64, 4)...), 4},
-		{"stops at midnight", testHours(make([]float64, 20)...), 19},
-		{"same hours a day later are left out", testHours(make([]float64, 48)...), 19},
-	}
-	for _, tt := range tests {
-		t.Run(tt.name, func(t *testing.T) {
-			got := restOfDay(tt.hours)
-			require.Len(t, got, tt.want)
-			for i := range got {
-				assert.Equal(t, tt.hours[i].Start, got[i].Start)
-			}
-		})
-	}
+	return NewClient(srv.URL, srv.Client())
 }
 
 func TestConditionConversion(t *testing.T) {
@@ -112,17 +48,17 @@ func TestConditionConversion(t *testing.T) {
 		name     string
 		tempUnit string
 		dewUnit  string
-		want     Conditions
+		want     pace.Conditions
 		wantErr  error
 	}{
-		{"converts dew point", "F", "wmoUnit:degC", Conditions{TempF: 44, DewPointF: 23}, nil},
-		{"bad temp unit", "C", "wmoUnit:degC", Conditions{}, errBadTempUnit},
-		{"bad dew point unit", "F", "wmoUnit:degF", Conditions{}, errBadDewPointUnit},
+		{"converts dew point", "F", "wmoUnit:degC", pace.Conditions{TempF: 44, DewPointF: 23}, nil},
+		{"bad temp unit", "C", "wmoUnit:degC", pace.Conditions{}, errBadTempUnit},
+		{"bad dew point unit", "F", "wmoUnit:degF", pace.Conditions{}, errBadDewPointUnit},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			h := nwsPeriod{Temp: 44, TempUnit: tt.tempUnit}
+			h := period{Temp: 44, TempUnit: tt.tempUnit}
 			h.Dewpoint.Value = -5
 			h.Dewpoint.Unit = tt.dewUnit
 
@@ -134,18 +70,16 @@ func TestConditionConversion(t *testing.T) {
 }
 
 func TestGetForecast(t *testing.T) {
-	fakeLocation := Location{"fake", 30, -30}
-
 	c := fakeNWS(t)
 
-	hourly, err := c.getForecast(context.Background(), fakeLocation)
+	hourly, err := c.GetForecast(context.Background(), 30, -30)
 	require.NoError(t, err)
 	require.Len(t, hourly, 1)
 
 	// A wrong JSON tag gives no error, only a zero time. WithinDuration compares
 	// the moment and ignores the time zone, which assert.Equal would not.
 	assert.WithinDuration(t, fakeTime, hourly[0].Start, 0)
-	assert.Equal(t, Conditions{TempF: 78, DewPointF: 68}, hourly[0].Conditions) // 20°C is 68°F
+	assert.Equal(t, pace.Conditions{TempF: 78, DewPointF: 68}, hourly[0].Conditions) // 20°C is 68°F
 }
 
 func TestGetForecastErrors(t *testing.T) {
@@ -184,8 +118,8 @@ func TestGetForecastErrors(t *testing.T) {
 				assert.NoError(t, err)
 			})
 
-			client := &nwsClient{srv.URL, srv.Client()}
-			_, err := client.getForecast(t.Context(), Location{Lat: 29.76, Lon: -95.37})
+			client := NewClient(srv.URL, srv.Client())
+			_, err := client.GetForecast(t.Context(), 29.76, -95.37)
 			assert.ErrorContains(t, err, tt.wantErr)
 		})
 	}
@@ -195,13 +129,13 @@ func TestGetForecastCanceled(t *testing.T) {
 	ctx, cancel := context.WithCancel(t.Context())
 	cancel() // canceled before the request starts
 
-	client := &nwsClient{"http://localhost", http.DefaultClient}
-	_, err := client.getForecast(ctx, Location{})
+	client := NewClient("http://localhost", http.DefaultClient)
+	_, err := client.GetForecast(ctx, 0, 0)
 	assert.ErrorIs(t, err, context.Canceled)
 }
 
 func TestGetForecastBadURL(t *testing.T) {
-	client := &nwsClient{"://bad", http.DefaultClient}
-	_, err := client.getForecast(t.Context(), Location{})
+	client := NewClient("://bad", http.DefaultClient)
+	_, err := client.GetForecast(t.Context(), 0, 0)
 	assert.ErrorContains(t, err, "build request")
 }
