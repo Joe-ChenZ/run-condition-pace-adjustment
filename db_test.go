@@ -57,8 +57,8 @@ func savedTemps(t *testing.T, db *pgxpool.Pool) []float64 {
 func TestSaveForecasts(t *testing.T) {
 	tests := []struct {
 		name   string
-		first  []hourlyForecast
-		second []hourlyForecast
+		first  []forecastHour
+		second []forecastHour
 		want   []float64
 	}{
 		{"overwrites the same hour", testHours(75), testHours(80), []float64{80}},
@@ -77,16 +77,12 @@ func TestSaveForecasts(t *testing.T) {
 }
 
 func TestSaveForecastsErrors(t *testing.T) {
-	badUnit := testHours(75, 76)
-	badUnit[1].TempUnit = "C"
-
 	tests := []struct {
 		name    string
 		cityID  int
-		hours   []hourlyForecast
+		hours   []forecastHour
 		wantErr string
 	}{
-		{"bad unit in the second hour", 1, badUnit, "conditions at"},
 		{"city doesn't exist", 999, testHours(75), "save forecasts"},
 	}
 	for _, tt := range tests {
@@ -133,10 +129,11 @@ func TestUpdateForecastsOneCityFails(t *testing.T) {
 		name          string
 		houstonStatus int
 		houstonBody   string
+		breakDB       string
 		wantErr       string
 	}{
-		{"forecast request fails", 500, ``, "get forecast for houston"},
-		{"forecast can't be saved", 200, fmt.Sprintf(hourly, "C"), "houston: conditions at"},
+		{"forecast request fails", 500, ``, ``, "get forecast for houston"},
+		{"forecast can't be saved", 200, fmt.Sprintf(hourly, "F"), `ALTER TABLE hourly_forecasts ADD CHECK (city_id <> 1)`, "houston: save forecasts"},
 	}
 
 	for _, tt := range tests {
@@ -168,7 +165,10 @@ func TestUpdateForecastsOneCityFails(t *testing.T) {
 				assert.NoError(t, err)
 			})
 
-			err := updateForecasts(t.Context(), db, &nwsClient{srv.URL, srv.Client()})
+			_, err := db.Exec(t.Context(), tt.breakDB)
+			require.NoError(t, err)
+
+			err = updateForecasts(t.Context(), db, &nwsClient{srv.URL, srv.Client()})
 			require.ErrorContains(t, err, tt.wantErr)
 
 			var saved []string

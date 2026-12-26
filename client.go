@@ -20,7 +20,8 @@ type pointsResponse struct {
 	} `json:"properties"`
 }
 
-type hourlyForecast struct {
+// nwsPeriod is one hour as NWS sends it. Use forecastHour outside the client.
+type nwsPeriod struct {
 	StartTime time.Time `json:"startTime"`
 	Temp      float64   `json:"temperature"`
 	TempUnit  string    `json:"temperatureUnit"`
@@ -37,19 +38,19 @@ func cToF(c float64) float64 {
 	return c*9/5 + 32
 }
 
-func (h hourlyForecast) conditions() (Conditions, error) {
-	if h.TempUnit != "F" {
+func (p nwsPeriod) conditions() (Conditions, error) {
+	if p.TempUnit != "F" {
 		return Conditions{}, errBadTempUnit
 	}
-	if h.Dewpoint.Unit != "wmoUnit:degC" {
+	if p.Dewpoint.Unit != "wmoUnit:degC" {
 		return Conditions{}, errBadDewPointUnit
 	}
-	return Conditions{h.Temp, cToF(h.Dewpoint.Value)}, nil
+	return Conditions{p.Temp, cToF(p.Dewpoint.Value)}, nil
 }
 
 type hourlyResponse struct {
 	Properties struct {
-		Periods []hourlyForecast `json:"periods"`
+		Periods []nwsPeriod `json:"periods"`
 	} `json:"properties"`
 }
 
@@ -62,7 +63,7 @@ type Location struct {
 // getForecast returns the hourly forecast for one location. NWS needs two
 // requests: /points gives the forecast URL for the coordinates, and that URL
 // gives the hours.
-func (c *nwsClient) getForecast(ctx context.Context, loc Location) ([]hourlyForecast, error) {
+func (c *nwsClient) getForecast(ctx context.Context, loc Location) ([]forecastHour, error) {
 	var points pointsResponse
 	url := fmt.Sprintf("%s/points/%.4f,%.4f", c.baseURL, loc.Lat, loc.Lon)
 	if err := c.getJSON(ctx, url, &points); err != nil {
@@ -99,13 +100,21 @@ func (c *nwsClient) getJSON(ctx context.Context, url string, dst any) error {
 	return nil
 }
 
-func (c *nwsClient) getHourlyForecast(ctx context.Context, url string) ([]hourlyForecast, error) {
+func (c *nwsClient) getHourlyForecast(ctx context.Context, url string) ([]forecastHour, error) {
 	var resp hourlyResponse
 	err := c.getJSON(ctx, url, &resp)
 	if err != nil {
 		return nil, err
 	}
-	return resp.Properties.Periods, err
+	var forecasts []forecastHour
+	for _, p := range resp.Properties.Periods {
+		cond, err := p.conditions()
+		if err != nil {
+			return nil, fmt.Errorf("conditions at %s: %w", p.StartTime, err)
+		}
+		forecasts = append(forecasts, forecastHour{p.StartTime, cond})
+	}
+	return forecasts, nil
 }
 
 func sameDate(a, b time.Time) bool {
@@ -114,11 +123,11 @@ func sameDate(a, b time.Time) bool {
 	return ay == by && am == bm && ad == bd
 }
 
-func restOfDay(hours []hourlyForecast) []hourlyForecast {
+func restOfDay(hours []forecastHour) []forecastHour {
 	// drop forecasts that are not in the same day
-	var out []hourlyForecast
+	var out []forecastHour
 	for _, hour := range hours {
-		if !sameDate(hours[0].StartTime, hour.StartTime) {
+		if !sameDate(hours[0].Start, hour.Start) {
 			return out
 		}
 		out = append(out, hour)
@@ -133,26 +142,21 @@ type paceBlock struct {
 }
 
 // merges consecutive hours with the same pace
-func groupByPace(base PaceRange, hours []hourlyForecast) ([]paceBlock, error) {
+func groupByPace(base PaceRange, hours []forecastHour) ([]paceBlock, error) {
 	var blocks []paceBlock
 	for _, h := range hours {
-		cond, err := h.conditions()
-		if err != nil {
-			return nil, fmt.Errorf("conditions at %s: %w", h.StartTime, err)
-		}
-
-		pace, err := adjustPace(base, cond)
+		pace, err := adjustPace(base, h.Conditions)
 		tooHot := errors.Is(err, errTooHot)
 		if err != nil && !tooHot {
-			return nil, fmt.Errorf("adjust pace at %s: %w", h.StartTime, err)
+			return nil, fmt.Errorf("adjust pace at %s: %w", h.Start, err)
 		}
 
 		// Same pace as the previous hour: extend that block.
 		if n := len(blocks); n > 0 && blocks[n-1].pace == pace && blocks[n-1].tooHot == tooHot {
-			blocks[n-1].End = h.StartTime
+			blocks[n-1].End = h.Start
 			continue
 		}
-		blocks = append(blocks, paceBlock{Start: h.StartTime, End: h.StartTime, pace: pace, tooHot: tooHot})
+		blocks = append(blocks, paceBlock{Start: h.Start, End: h.Start, pace: pace, tooHot: tooHot})
 	}
 	return blocks, nil
 }

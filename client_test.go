@@ -13,16 +13,16 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-// testHours makes one forecast per temperature, starting at 5 AM, all with a
-// dew point of 20°C (68°F).
+// fakeTime is the first hour that testHours and fakeNWS return.
 var fakeTime = time.Date(2026, 7, 1, 5, 0, 0, 0, time.UTC)
 
-func testHours(temps ...float64) []hourlyForecast {
-	var hours []hourlyForecast
+// testHours makes one forecast per temperature, starting at fakeTime (5 AM),
+// all with a dew point of 68°F.
+func testHours(temps ...float64) []forecastHour {
+	var hours []forecastHour
 	for i, temp := range temps {
-		h := hourlyForecast{StartTime: fakeTime.Add(time.Duration(i) * time.Hour), Temp: temp, TempUnit: "F"}
-		h.Dewpoint.Value = 20
-		h.Dewpoint.Unit = "wmoUnit:degC"
+		cond := Conditions{TempF: temp, DewPointF: 68}
+		h := forecastHour{fakeTime.Add(time.Duration(i) * time.Hour), cond}
 		hours = append(hours, h)
 	}
 	return hours
@@ -57,7 +57,7 @@ func TestGroupByPace(t *testing.T) {
 
 	tests := []struct {
 		name  string
-		hours []hourlyForecast
+		hours []forecastHour
 		want  []string
 	}{
 		{"no hours", nil, nil},
@@ -82,18 +82,11 @@ func TestGroupByPace(t *testing.T) {
 	}
 }
 
-func TestGroupByPaceBadUnit(t *testing.T) {
-	hours := testHours(75)
-	hours[0].TempUnit = "C"
-	_, err := groupByPace(PaceRange{}, hours)
-	assert.ErrorIs(t, err, errBadTempUnit)
-}
-
 func TestRestOfDay(t *testing.T) {
 	// testHours starts at 5 AM, so 19 hours reach 11 PM and the 20th is the next day.
 	tests := []struct {
 		name  string
-		hours []hourlyForecast
+		hours []forecastHour
 		want  int
 	}{
 		{"no hours", nil, 0},
@@ -107,7 +100,7 @@ func TestRestOfDay(t *testing.T) {
 			got := restOfDay(tt.hours)
 			require.Len(t, got, tt.want)
 			for i := range got {
-				assert.Equal(t, tt.hours[i].StartTime, got[i].StartTime)
+				assert.Equal(t, tt.hours[i].Start, got[i].Start)
 			}
 		})
 	}
@@ -129,7 +122,7 @@ func TestConditionConversion(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			h := hourlyForecast{Temp: 44, TempUnit: tt.tempUnit}
+			h := nwsPeriod{Temp: 44, TempUnit: tt.tempUnit}
 			h.Dewpoint.Value = -5
 			h.Dewpoint.Unit = tt.dewUnit
 
@@ -151,11 +144,8 @@ func TestGetForecast(t *testing.T) {
 
 	// A wrong JSON tag gives no error, only a zero time. WithinDuration compares
 	// the moment and ignores the time zone, which assert.Equal would not.
-	assert.WithinDuration(t, fakeTime, hourly[0].StartTime, 0)
-	assert.Equal(t, 78.0, hourly[0].Temp)
-	assert.Equal(t, "F", hourly[0].TempUnit)
-	assert.Equal(t, "wmoUnit:degC", hourly[0].Dewpoint.Unit)
-	assert.Equal(t, 20.0, hourly[0].Dewpoint.Value)
+	assert.WithinDuration(t, fakeTime, hourly[0].Start, 0)
+	assert.Equal(t, Conditions{TempF: 78, DewPointF: 68}, hourly[0].Conditions) // 20°C is 68°F
 }
 
 func TestGetForecastErrors(t *testing.T) {
@@ -174,6 +164,7 @@ func TestGetForecastErrors(t *testing.T) {
 		{"points without url", 200, `{}`, 200, ``, "no hourly forecast URL"},
 		{"hourly server error", 200, goodPoints, 500, ``, "/hourly: status 500"},
 		{"hourly broken json", 200, goodPoints, 200, `{`, "/hourly: unexpected EOF"},
+		{"hourly bad unit", 200, goodPoints, 200, `{"properties": {"periods": [{"temperatureUnit": "C"}]}}`, "invalid temperature unit"},
 	}
 
 	for _, tt := range tests {
