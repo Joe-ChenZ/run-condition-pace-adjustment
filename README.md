@@ -112,7 +112,7 @@ git config core.hooksPath .githooks
 - [x] Fetch the forecast every hour for every city
 - [ ] Skip cities that have no profile
 - [ ] Delete forecasts older than 30 days
-- [ ] Graceful shutdown: wait for requests in progress before exiting
+- [X] Graceful shutdown: wait for requests in progress before exiting
 - [ ] Remove `config.json` and its code, now that cities come from the database
 
 ### 3. API
