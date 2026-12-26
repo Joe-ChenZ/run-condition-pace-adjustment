@@ -235,6 +235,25 @@ func addFakeProfile(t *testing.T, db *pgxpool.Pool, cityID int, notifyAt string,
 
 }
 
+func TestCreateProfileErrors(t *testing.T) {
+	tests := []struct {
+		name     string
+		cityID   int
+		notifyAt string
+		paces    []int
+	}{
+		{"unknown city", 999, "06:00", []int{500}},
+		{"bad time", 1, "25:99", []int{500}},
+		{"no paces", 1, "06:00", nil},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			_, err := createProfile(t.Context(), testDB(t), tt.cityID, tt.notifyAt, tt.paces)
+			assert.ErrorContains(t, err, "create profile")
+		})
+	}
+}
+
 func TestCreateGetProfile(t *testing.T) {
 	tests := []struct {
 		name     string
