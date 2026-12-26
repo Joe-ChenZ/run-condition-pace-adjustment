@@ -13,6 +13,7 @@ import (
 
 	"github.com/jackc/pgx/v5/pgxpool"
 
+	"github.com/Joe-ChenZ/run-condition-pace-adjustment/internal/api"
 	"github.com/Joe-ChenZ/run-condition-pace-adjustment/internal/nws"
 	"github.com/Joe-ChenZ/run-condition-pace-adjustment/internal/store"
 )
@@ -41,15 +42,6 @@ func runForecastJob(ctx context.Context, pool *pgxpool.Pool, client *nws.Client)
 	}
 }
 
-// type app struct {
-// 	pool *pgxpool.Pool
-// }
-
-// func (a *app) getPaces(w http.ResponseWriter, r *http.Request) {
-// 	id := r.PathValue("id")
-// 	// use a.pool and r.Context() to load the profile and its forecast
-// }
-
 func main() {
 	app_ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
@@ -76,11 +68,7 @@ func main() {
 	client := nws.NewClient(nwsBaseURL, httpClient)
 	go runForecastJob(app_ctx, pool, client)
 
-	mux := http.NewServeMux()
-	// mux.HandleFunc("POST /profiles", app.createProfile)
-	// mux.HandleFunc("GET /profiles/{id}/paces", app.getPaces)
-
-	srv := &http.Server{Addr: ":8080", Handler: mux}
+	srv := &http.Server{Addr: ":8080", Handler: api.Handler(pool)}
 	// ListenAndServe blocks, so it runs in its own goroutine while main waits below.
 	go func() {
 		slog.Info("server starting", "addr", srv.Addr)

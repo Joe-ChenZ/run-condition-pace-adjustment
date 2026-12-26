@@ -1,0 +1,73 @@
+// Package api serves the HTTP routes.
+package api
+
+import (
+	"encoding/json"
+	"errors"
+	"log/slog"
+	"net/http"
+
+	"github.com/jackc/pgx/v5/pgxpool"
+
+	"github.com/Joe-ChenZ/run-condition-pace-adjustment/internal/store"
+)
+
+type app struct {
+	pool *pgxpool.Pool
+}
+
+// Handler returns every route of the program.
+func Handler(pool *pgxpool.Pool) http.Handler {
+	a := &app{pool: pool}
+	mux := http.NewServeMux()
+	mux.HandleFunc("POST /profiles", a.createProfile)
+	return mux
+}
+
+const defaultNotifyAt = "06:00" // not used until notifications exist
+
+type profileRequest struct {
+	CityID    int   `json:"city_id"`
+	PacesSecs []int `json:"paces_secs"`
+}
+
+func (r profileRequest) validate() error {
+	if r.CityID <= 0 {
+		return errors.New("city_id is missing")
+	}
+	if len(r.PacesSecs) == 0 || len(r.PacesSecs) > 5 {
+		return errors.New("paces_secs needs 1 to 5 paces")
+	}
+	for _, p := range r.PacesSecs {
+		if p < 180 || p > 1800 {
+			return errors.New("each pace must be between 3:00 and 30:00 per mile")
+		}
+	}
+	return nil
+}
+
+func (a *app) createProfile(w http.ResponseWriter, r *http.Request) {
+	var req profileRequest
+	body := http.MaxBytesReader(w, r.Body, 10_000) // at most 10 KB
+	if err := json.NewDecoder(body).Decode(&req); err != nil {
+		http.Error(w, "invalid JSON", http.StatusBadRequest)
+		return
+	}
+	if err := req.validate(); err != nil {
+		http.Error(w, err.Error(), http.StatusBadRequest)
+		return
+	}
+
+	p, err := store.CreateProfile(r.Context(), a.pool, req.CityID, defaultNotifyAt, req.PacesSecs)
+	if err != nil {
+		slog.Error("create profile", "error", err)
+		http.Error(w, "something went wrong", http.StatusInternalServerError)
+		return
+	}
+
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(http.StatusCreated)
+	if err := json.NewEncoder(w).Encode(map[string]string{"id": p.ID}); err != nil {
+		slog.Error("write response", "error", err)
+	}
+}
