@@ -94,3 +94,29 @@ func updateForecasts(ctx context.Context, pool *pgxpool.Pool, client *nwsClient)
 	}
 	return errors.Join(errs...)
 }
+
+type forecastHour struct {
+	Start      time.Time
+	Conditions // direct embeddings, f.Conditions and f.TempF both work
+}
+
+func loadForecasts(ctx context.Context, pool *pgxpool.Pool, cityID int, from time.Time, to time.Time) ([]forecastHour, error) {
+	// load forecast hours for a city
+	query := `
+	SELECT start_time, temp_f, dew_point_f
+	FROM hourly_forecasts
+	WHERE city_id = $1 AND start_time >= $2 AND start_time < $3
+	ORDER BY start_time`
+
+	rows, err := pool.Query(ctx, query, cityID, from, to)
+
+	if err != nil {
+		return nil, fmt.Errorf("load forecast of city_id: %d from %s to %s: %w", cityID, from, to, err)
+	}
+
+	hours, err := pgx.CollectRows(rows, pgx.RowToStructByPos[forecastHour])
+	if err != nil {
+		return nil, fmt.Errorf("read forecasts for city %d: %w", cityID, err)
+	}
+	return hours, nil
+}

@@ -9,6 +9,7 @@ import (
 	"os"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
@@ -187,4 +188,20 @@ func TestUpdateForecastsListCitiesFails(t *testing.T) {
 
 	err = updateForecasts(t.Context(), db, fakeNWS(t))
 	assert.ErrorContains(t, err, "list cities")
+}
+
+func TestLoadForecasts(t *testing.T) {
+	db := testDB(t)
+	require.NoError(t, saveForecasts(t.Context(), db, 1, testHours(75, 76, 77, 78))) // houston, 5-8 AM
+	require.NoError(t, saveForecasts(t.Context(), db, 2, testHours(90, 91, 92, 93))) // austin, same hours
+
+	from := fakeTime.Add(time.Hour) // 6 AM
+	to := from.Add(2 * time.Hour)   // 8 AM, not included
+	hours, err := loadForecasts(t.Context(), db, 1, from, to)
+	require.NoError(t, err)
+
+	require.Len(t, hours, 2) // 6-7, 7-8, two forecasts
+	assert.Equal(t, Conditions{TempF: 76, DewPointF: 68}, hours[0].Conditions)
+	assert.Equal(t, Conditions{TempF: 77, DewPointF: 68}, hours[1].Conditions)
+	assert.WithinDuration(t, from, hours[0].Start, 0)
 }
