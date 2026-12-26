@@ -15,11 +15,12 @@ import (
 
 // testHours makes one forecast per temperature, starting at 5 AM, all with a
 // dew point of 20°C (68°F).
+var fakeTime = time.Date(2026, 7, 1, 5, 0, 0, 0, time.UTC)
+
 func testHours(temps ...float64) []hourlyForecast {
-	start := time.Date(2026, 7, 1, 5, 0, 0, 0, time.UTC)
 	var hours []hourlyForecast
 	for i, temp := range temps {
-		h := hourlyForecast{StartTime: start.Add(time.Duration(i) * time.Hour), Temp: temp, TempUnit: "F"}
+		h := hourlyForecast{StartTime: fakeTime.Add(time.Duration(i) * time.Hour), Temp: temp, TempUnit: "F"}
 		h.Dewpoint.Value = 20
 		h.Dewpoint.Unit = "wmoUnit:degC"
 		hours = append(hours, h)
