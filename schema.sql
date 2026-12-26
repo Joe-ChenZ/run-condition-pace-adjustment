@@ -25,6 +25,8 @@ CREATE TABLE IF NOT EXISTS profiles (
 	paces_secs    INTEGER[] NOT NULL -- target paces, seconds per mile
 );
 
+
+-- default cities 
 INSERT INTO cities (name, lat, lon, timezone) VALUES
 	('houston', 29.76, -95.37, 'America/Chicago'),
 	('austin', 30.27, -97.74, 'America/Chicago')
