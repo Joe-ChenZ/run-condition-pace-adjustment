@@ -3,17 +3,9 @@ package store
 import (
 	"testing"
 
-	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
-
-func addFakeProfile(t *testing.T, db *pgxpool.Pool, cityID int, notifyAt string, pacesSecs []int) (Profile, error) {
-	t.Helper()
-
-	return CreateProfile(t.Context(), db, cityID, notifyAt, pacesSecs)
-
-}
 
 func TestCreateProfileErrors(t *testing.T) {
 	tests := []struct {
@@ -48,10 +40,10 @@ func TestCreateGetProfile(t *testing.T) {
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			db := testDB(t)
-			p, err := addFakeProfile(t, db, tt.cityID, tt.notifyAt, tt.paces)
-			_, err2 := CreateProfile(t.Context(), db, 2, "18:30", []int{700}) // someone else's
+			_, err := CreateProfile(t.Context(), db, 2, "18:30", []int{700}) // someone else's
 			require.NoError(t, err)
-			require.NoError(t, err2)
+			p, err := CreateProfile(t.Context(), db, tt.cityID, tt.notifyAt, tt.paces)
+			require.NoError(t, err)
 			gotP, err := GetProfile(t.Context(), db, p.ID)
 			require.NoError(t, err)
 			assert.Equal(t, p, gotP)
