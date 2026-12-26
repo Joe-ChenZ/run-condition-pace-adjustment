@@ -64,10 +64,10 @@ func main() {
 		log.Fatal(err)
 	}
 
-	topic := os.Getenv("NTFY_TOPIC")
-	if topic == "" {
-		log.Fatal("NTFY_TOPIC is not set")
-	}
+	// topic := os.Getenv("NTFY_TOPIC")
+	// if topic == "" {
+	// 	log.Fatal("NTFY_TOPIC is not set")
+	// }
 
 	httpClient := &http.Client{Timeout: 10 * time.Second}
 	client := &nwsClient{nwsBaseURL, httpClient}
@@ -78,16 +78,22 @@ func main() {
 	// mux.HandleFunc("GET /profiles/{id}/paces", app.getPaces)
 
 	srv := &http.Server{Addr: ":8080", Handler: mux}
+	// ListenAndServe blocks, so it runs in its own goroutine while main waits below.
 	go func() {
-		<-app_ctx.Done() // Ctrl+C or docker stop
-		shutdownCtx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
-		defer cancel()
-		_ = srv.Shutdown(shutdownCtx) // let requests in progress finish
+		slog.Info("server starting", "addr", srv.Addr)
+		if err := srv.ListenAndServe(); !errors.Is(err, http.ErrServerClosed) {
+			log.Fatal(err) // such as the port already being in use
+		}
 	}()
 
-	slog.Info("server starting", "addr", srv.Addr)
-	if err := srv.ListenAndServe(); !errors.Is(err, http.ErrServerClosed) {
-		log.Fatal(err)
+	<-app_ctx.Done() // wait here until Ctrl+C or docker stop
+	slog.Info("server shutting down")
+
+	// app_ctx is already canceled, so the time limit needs a fresh context.
+	shutdownCtx, cancelShutdown := context.WithTimeout(context.Background(), 10*time.Second)
+	defer cancelShutdown()
+	if err := srv.Shutdown(shutdownCtx); err != nil { // lets requests in progress finish
+		slog.Error("server shutdown", "error", err)
 	}
 }
 
