@@ -42,7 +42,7 @@ func fakeNWS(t *testing.T) *nwsClient {
 	})
 	mux.HandleFunc("GET /hourly", func(w http.ResponseWriter, r *http.Request) {
 		_, err := fmt.Fprint(w, `{"properties": {"periods": [{
-			"startTime": "2026-07-01T06:00:00-05:00",
+			"startTime": "2026-07-01T00:00:00-05:00",
 			"temperature": 78,
 			"temperatureUnit": "F",
 			"dewpoint": {"unitCode": "wmoUnit:degC", "value": 20}
@@ -148,6 +148,10 @@ func TestGetForecast(t *testing.T) {
 	hourly, err := c.getForecast(context.Background(), fakeLocation)
 	require.NoError(t, err)
 	require.Len(t, hourly, 1)
+
+	// A wrong JSON tag gives no error, only a zero time. WithinDuration compares
+	// the moment and ignores the time zone, which assert.Equal would not.
+	assert.WithinDuration(t, fakeTime, hourly[0].StartTime, 0)
 	assert.Equal(t, 78.0, hourly[0].Temp)
 	assert.Equal(t, "F", hourly[0].TempUnit)
 	assert.Equal(t, "wmoUnit:degC", hourly[0].Dewpoint.Unit)
