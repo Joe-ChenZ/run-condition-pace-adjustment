@@ -38,6 +38,7 @@ func UpdateForecasts(ctx context.Context, pool *pgxpool.Pool, client forecaster)
 		}
 		if err := saveForecasts(ctx, pool, c.ID, hours); err != nil {
 			errs = append(errs, fmt.Errorf("%s: %w", c.Name, err))
+			continue
 		}
 
 		slog.Info("forecast saved", "city", c.Name, "hours", len(hours))
