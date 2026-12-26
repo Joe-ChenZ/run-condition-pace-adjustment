@@ -205,3 +205,25 @@ func TestLoadForecasts(t *testing.T) {
 	assert.Equal(t, Conditions{TempF: 77, DewPointF: 68}, hours[1].Conditions)
 	assert.WithinDuration(t, from, hours[0].Start, 0)
 }
+
+func TestLoadForecastsErrors(t *testing.T) {
+	tests := []struct {
+		name    string
+		breakDB string
+		wantErr string
+	}{
+		{"query fails", `DROP TABLE hourly_forecasts`, "load forecast"},
+		{"row doesn't fit the struct", `ALTER TABLE hourly_forecasts ALTER COLUMN temp_f TYPE TEXT`, "read forecasts"},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			db := testDB(t)
+			require.NoError(t, saveForecasts(t.Context(), db, 1, testHours(75)))
+			_, err := db.Exec(t.Context(), tt.breakDB)
+			require.NoError(t, err)
+
+			_, err = loadForecasts(t.Context(), db, 1, fakeTime, fakeTime.Add(time.Hour))
+			assert.ErrorContains(t, err, tt.wantErr)
+		})
+	}
+}
