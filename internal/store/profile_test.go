@@ -99,33 +99,51 @@ func TestDeleteProfileError(t *testing.T) {
 }
 
 func TestUpdateProfile(t *testing.T) {
+	tests := []struct {
+		name   string
+		cityID int
+		paces  []int
+	}{
+		{"only the city", 2, []int{500}},
+		{"only the paces", 1, []int{300, 400}},
+		{"both", 2, []int{200, 300, 400}},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			db := testDB(t)
+			other, err := CreateProfile(t.Context(), db, 1, "07:00", []int{700}) // someone else's
+			require.NoError(t, err)
+			p, err := CreateProfile(t.Context(), db, 1, "06:00", []int{500})
+			require.NoError(t, err)
+
+			require.NoError(t, UpdateProfile(t.Context(), db, p.ID, tt.cityID, tt.paces))
+
+			want := p // the ID, topic and notification time stay the same
+			want.CityID = tt.cityID
+			want.PacesSecs = tt.paces
+			got, err := GetProfile(t.Context(), db, p.ID)
+			require.NoError(t, err)
+			assert.Equal(t, want, got)
+
+			gotOther, err := GetProfile(t.Context(), db, other.ID)
+			require.NoError(t, err)
+			assert.Equal(t, other, gotOther) // not touched
+		})
+	}
+}
+
+func TestUpdateProfileErrors(t *testing.T) {
 	db := testDB(t)
 	p, err := CreateProfile(t.Context(), db, 1, "06:00", []int{500})
 	require.NoError(t, err)
 
-	// update just the cityID
-	err = UpdateProfile(t.Context(), db, p.ID, 2, []int{500})
-	require.NoError(t, err)
-
-	// update just the paces
-	err = UpdateProfile(t.Context(), db, p.ID, 2, []int{300})
-	require.NoError(t, err)
-
-	// update to no paces
-	err = UpdateProfile(t.Context(), db, p.ID, 2, []int{})
-	require.NoError(t, err)
-
-	// update both cityID and paces
-	err = UpdateProfile(t.Context(), db, p.ID, 1, []int{200, 300, 400})
-	require.NoError(t, err)
-
-	// update a bad id
-	err = UpdateProfile(t.Context(), db, "what the man", 2, []int{500})
-	require.Error(t, err)
+	err = UpdateProfile(t.Context(), db, "nope", 2, []int{500})
 	assert.ErrorIs(t, err, ErrProfileNotFound)
 
-	// bad input to trigger other errors
-	err = UpdateProfile(t.Context(), db, p.ID, 333, []int{200})
-	require.Error(t, err)
-	assert.NotErrorIs(t, err, ErrProfileNotFound)
+	err = UpdateProfile(t.Context(), db, p.ID, 333, []int{200}) // unknown city
+	assert.ErrorContains(t, err, "update profile")
+
+	got, err := GetProfile(t.Context(), db, p.ID)
+	require.NoError(t, err)
+	assert.Equal(t, p, got) // the failed update changed nothing
 }
