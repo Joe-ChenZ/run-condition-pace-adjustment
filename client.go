@@ -53,6 +53,12 @@ type hourlyResponse struct {
 	} `json:"properties"`
 }
 
+type Location struct {
+	Name string  `json:"name"`
+	Lat  float64 `json:"lat"`
+	Lon  float64 `json:"lon"`
+}
+
 // getForecast returns the hourly forecast for one location. NWS needs two
 // requests: /points gives the forecast URL for the coordinates, and that URL
 // gives the hours.
