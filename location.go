@@ -5,8 +5,3 @@ type Location struct {
 	Lat  float64 `json:"lat"`
 	Lon  float64 `json:"lon"`
 }
-
-type config struct {
-	Title     string     `json:"title"`
-	Locations []Location `json:"locations"`
-}
