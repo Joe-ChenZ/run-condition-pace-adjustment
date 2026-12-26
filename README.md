@@ -11,13 +11,24 @@ This gives you an adjusted pace before you start, which you can also set as a pa
 
 It's less useful for short intervals, where it's usually better to keep the pace and take longer rests.
 
+## Status
+
+In progress. The program runs as a server that saves the hourly forecast for each city to Postgres. It doesn't have any pages or API routes yet, and it doesn't send notifications: the pace calculation and ntfy client are written and will be connected again when profiles exist.
+
 ## How it works
 
-1. Fetch the hourly forecast for each location from the [National Weather Service API](https://www.weather.gov/documentation/services-web-api) (US only, no key needed).
-2. Add temperature and dew point (both °F). The higher the sum, the bigger the slowdown, from 0% at 100 or below to 8-10% at 171-180. Above 180 it reports "too hot" instead of a pace.
-3. Apply the slowdown to the base pace range, and merge neighboring hours that have the same result.
+Working now:
 
-Example output on a hot day, with a base pace of 9:00-10:00 per mile:
+1. Every hour, fetch the hourly forecast for each city from the [National Weather Service API](https://www.weather.gov/documentation/services-web-api) (US only, no key needed).
+2. Save it to Postgres. An hour that's already there is overwritten with the newer forecast.
+
+Written, but not connected yet:
+
+3. Add temperature and dew point (both °F). The higher the sum, the bigger the slowdown, from 0% at 100 or below to 8-10% at 171-180. Above 180 it reports "too hot" instead of a pace.
+4. Apply the slowdown to the runner's target pace, and merge neighboring hours that have the same result.
+5. Send a notification only when it's warm (temperature + dew point above 120), so cool days stay quiet.
+
+Example paces for a hot day, with a target pace of 9:00-10:00 per mile:
 
 ```
 houston
@@ -28,32 +39,53 @@ houston
 
 The percentages are a general rule of thumb for runners, not medical advice.
 
-## Usage
+## Run it locally
 
-Create `config.json` (ignored by git):
+You need Go and Docker.
 
-```json
-{
-  "title": "Run pace",
-  "locations": [
-    { "name": "houston", "lat": 29.76, "lon": -95.37 }
-  ]
-}
-```
+1. Create `.env` (ignored by git):
 
-`title` is the notification title. A notification is sent only when temperature + dew point is above 120 in the first forecast hour, so cool days stay quiet.
+   ```
+   DATABASE_URL=postgres://postgres:dev@localhost:5432/heatpace?sslmode=disable
+   TEST_DATABASE_URL=postgres://postgres:dev@localhost:5432/heatpace?sslmode=disable
+   NTFY_TOPIC=runs-your-random-string
+   ```
 
-Create `.env` (also ignored by git) with your [ntfy](https://ntfy.sh) topic. Anyone who knows the topic can read the messages, so make it long and random:
+   `NTFY_TOPIC` is an [ntfy](https://ntfy.sh) topic. It isn't used yet, but the program won't start without it. Anyone who knows the topic can read its messages, so make it long and random.
 
-```
-NTFY_TOPIC=runs-your-random-string
-```
+2. Load `.env` into your shell. With [direnv](https://direnv.net), run this once and it loads whenever you enter the folder:
 
-Then run (the first command is for bash, the second for fish):
+   ```sh
+   direnv allow
+   ```
+
+3. Start Postgres, then the server:
+
+   ```sh
+   docker compose up -d
+   go run .
+   ```
+
+The server creates its tables, adds the cities from `schema.sql`, and fetches the forecasts right away, then every hour. It listens on port 8080. To add a city, add it to `schema.sql` and restart.
+
+To look at the saved forecasts:
 
 ```sh
-env $(cat .env) go run .
-env (cat .env) go run .
+docker compose exec db psql -U postgres heatpace -c "SELECT * FROM hourly_forecasts LIMIT 5"
+```
+
+## Tests
+
+```sh
+go test ./...
+```
+
+The database tests need Postgres running and `TEST_DATABASE_URL` set. **Without it they're skipped, and the run still passes**; add `-v` to see what was skipped. Each test uses its own temporary schema, so your local data isn't touched.
+
+CI runs the tests against its own Postgres and fails if total coverage is below 70%. It also checks formatting and lint. To run those two checks before each commit, with [golangci-lint](https://golangci-lint.run) installed:
+
+```sh
+git config core.hooksPath .githooks
 ```
 
 ## Roadmap
@@ -63,24 +95,25 @@ env (cat .env) go run .
 - [x] Pace adjustment from temperature + dew point
 - [x] NWS hourly forecast client, with `httptest` tests
 - [x] Rest-of-day pace ranges for multiple locations, grouped by hour
-- [x] Push notification through ntfy
-- [x] Notify only when it's warm enough to matter
-- [x] Settings in `config.json`, ntfy topic in an env var
-- [x] CI: formatting, lint, tests
+- [x] ntfy client, and a rule for when it's warm enough to notify
+- [x] CI: formatting, lint, tests, minimum coverage
 
 ### 1. Database
 
-- [ ] Postgres running locally with Docker Compose
-- [ ] Tables: `cities`, `hourly_forecasts`, `profiles`
-- [ ] Save and read forecasts: upsert by city and hour, read from the current hour onward
-- [ ] Save, read, update, and delete profiles
-- [ ] Database tests, locally and in CI
+- [x] Postgres running locally with Docker Compose
+- [x] Tables: `cities`, `hourly_forecasts`, `profiles`
+- [x] Save forecasts: upsert by city and hour
+- [x] Forecast tests against a real Postgres, locally and in CI
+- [ ] Read forecasts from the current hour onward
+- [ ] Save, read, update, and delete profiles, with tests
 
 ### 2. Weather job
 
-- [ ] Fetch the forecast every hour for each city that has a profile
+- [x] Fetch the forecast every hour for every city
+- [ ] Skip cities that have no profile
 - [ ] Delete forecasts older than 30 days
-- [ ] Graceful shutdown
+- [ ] Graceful shutdown: wait for requests in progress before exiting
+- [ ] Remove `config.json` and its code, now that cities come from the database
 
 ### 3. API
 
