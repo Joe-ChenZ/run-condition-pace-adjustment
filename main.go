@@ -99,30 +99,3 @@ func main() {
 		slog.Error("server shutdown", "error", err)
 	}
 }
-
-// locationAlert returns the message for one location, or "" if it isn't hot
-// enough right now to be worth one.
-// func locationAlert(ctx context.Context, client *nwsClient, loc Location) (string, error) {
-// 	hours, err := client.getForecast(ctx, loc)
-// 	if err != nil {
-// 		return "", fmt.Errorf("get forecast: %w", err)
-// 	}
-// 	if len(hours) == 0 {
-// 		return "", errors.New("forecast has no hours")
-// 	}
-
-// 	now, err := hours[0].conditions()
-// 	if err != nil {
-// 		return "", fmt.Errorf("read conditions: %w", err)
-// 	}
-// 	if !needsAlert(now) {
-// 		log.Printf("%s: temp + dew point is %.0f, no alert", loc.Name, now.heatSum())
-// 		return "", nil
-// 	}
-
-// 	blocks, err := groupByPace(basePace, restOfDay(hours))
-// 	if err != nil {
-// 		return "", fmt.Errorf("group paces: %w", err)
-// 	}
-// 	return formatMessage(loc.Name, blocks), nil
-// }
