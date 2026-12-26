@@ -23,6 +23,15 @@ func testDB(t *testing.T) *pgxpool.Pool {
 	return pool
 }
 
+// send makes a request to the routes and returns the response.
+func send(t *testing.T, db *pgxpool.Pool, method, path, body string) *httptest.ResponseRecorder {
+	t.Helper()
+	req := httptest.NewRequestWithContext(t.Context(), method, path, strings.NewReader(body))
+	rec := httptest.NewRecorder()
+	Handler(db).ServeHTTP(rec, req)
+	return rec
+}
+
 func TestProfileRequestValidate(t *testing.T) {
 	const (
 		badCity  = "city_id is missing"
@@ -67,12 +76,7 @@ func TestProfileRequestValidate(t *testing.T) {
 
 func TestCreateProfile(t *testing.T) {
 	db := testDB(t)
-	body := `{"city_id": 1, "paces_secs": [480, 540]}`
-	req := httptest.NewRequestWithContext(t.Context(), "POST", "/profiles", strings.NewReader(body))
-	rec := httptest.NewRecorder()
-	mux := Handler(db)
-	mux.ServeHTTP(rec, req)
-
+	rec := send(t, db, "POST", "/profiles", `{"city_id": 1, "paces_secs": [480, 540]}`)
 	require.Equal(t, http.StatusCreated, rec.Code)
 
 	var resp struct {
@@ -84,4 +88,32 @@ func TestCreateProfile(t *testing.T) {
 	require.NoError(t, err)
 	assert.Equal(t, 1, p.CityID)
 	assert.Equal(t, []int{480, 540}, p.PacesSecs)
+}
+
+func TestCreateProfileErrors(t *testing.T) {
+	tests := []struct {
+		name         string
+		payload      string
+		httpExpected int
+	}{
+		{"bad json", `{"city_id": 1, "paces_secs": [480, 540}`, http.StatusBadRequest},
+		{"input validation error", `{"city_id": 1, "paces_secs": [100, 540]}`, http.StatusBadRequest},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			rec := send(t, testDB(t), "POST", "/profiles", tt.payload)
+			assert.Equal(t, tt.httpExpected, rec.Code)
+		})
+	}
+}
+
+func TestCreateProfileDatabaseError(t *testing.T) {
+	db := testDB(t)
+	_, err := db.Exec(t.Context(), `DROP TABLE profiles`)
+	require.NoError(t, err)
+
+	rec := send(t, db, "POST", "/profiles", `{"city_id": 1, "paces_secs": [480]}`)
+	assert.Equal(t, http.StatusInternalServerError, rec.Code)
+	assert.NotContains(t, rec.Body.String(), "profiles") // no database details for the user
 }
