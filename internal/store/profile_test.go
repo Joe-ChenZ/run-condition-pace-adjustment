@@ -97,3 +97,35 @@ func TestDeleteProfileError(t *testing.T) {
 	err = DeleteProfile(t.Context(), db, "nope")
 	assert.ErrorContains(t, err, "delete profile")
 }
+
+func TestUpdateProfile(t *testing.T) {
+	db := testDB(t)
+	p, err := CreateProfile(t.Context(), db, 1, "06:00", []int{500})
+	require.NoError(t, err)
+
+	// update just the cityID
+	err = UpdateProfile(t.Context(), db, p.ID, 2, []int{500})
+	require.NoError(t, err)
+
+	// update just the paces
+	err = UpdateProfile(t.Context(), db, p.ID, 2, []int{300})
+	require.NoError(t, err)
+
+	// update to no paces
+	err = UpdateProfile(t.Context(), db, p.ID, 2, []int{})
+	require.NoError(t, err)
+
+	// update both cityID and paces
+	err = UpdateProfile(t.Context(), db, p.ID, 1, []int{200, 300, 400})
+	require.NoError(t, err)
+
+	// update a bad id
+	err = UpdateProfile(t.Context(), db, "what the man", 2, []int{500})
+	require.Error(t, err)
+	assert.ErrorIs(t, err, ErrProfileNotFound)
+
+	// bad input to trigger other errors
+	err = UpdateProfile(t.Context(), db, p.ID, 333, []int{200})
+	require.Error(t, err)
+	assert.NotErrorIs(t, err, ErrProfileNotFound)
+}

@@ -65,3 +65,16 @@ func DeleteProfile(ctx context.Context, pool *pgxpool.Pool, profileID string) er
 	}
 	return nil
 }
+
+func UpdateProfile(ctx context.Context, pool *pgxpool.Pool, profileID string, cityID int, paces []int) error {
+
+	query := `UPDATE profiles SET city_id = $1, paces_secs = $2 WHERE id = $3`
+	result, err := pool.Exec(ctx, query, cityID, paces, profileID)
+	if err != nil {
+		return fmt.Errorf("update profile: %w", err)
+	}
+	if result.RowsAffected() == 0 {
+		return ErrProfileNotFound
+	}
+	return nil
+}
