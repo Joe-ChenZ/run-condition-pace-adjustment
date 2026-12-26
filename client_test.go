@@ -27,6 +27,30 @@ func testHours(temps ...float64) []hourlyForecast {
 	return hours
 }
 
+// fakeNWS starts a fake NWS server that returns one good hour for any
+// location, and returns a client that talks to it.
+func fakeNWS(t *testing.T) *nwsClient {
+	t.Helper()
+	mux := http.NewServeMux()
+	srv := httptest.NewServer(mux)
+	t.Cleanup(srv.Close)
+
+	mux.HandleFunc("GET /points/{coords}", func(w http.ResponseWriter, r *http.Request) {
+		_, err := fmt.Fprintf(w, `{"properties": {"forecastHourly": "%s/hourly"}}`, srv.URL)
+		assert.NoError(t, err)
+	})
+	mux.HandleFunc("GET /hourly", func(w http.ResponseWriter, r *http.Request) {
+		_, err := fmt.Fprint(w, `{"properties": {"periods": [{
+			"startTime": "2026-07-01T06:00:00-05:00",
+			"temperature": 78,
+			"temperatureUnit": "F",
+			"dewpoint": {"unitCode": "wmoUnit:degC", "value": 20}
+		}]}}`)
+		assert.NoError(t, err)
+	})
+	return &nwsClient{srv.URL, srv.Client()}
+}
+
 func TestGroupByPace(t *testing.T) {
 	base := PaceRange{Fast: 9 * time.Minute, Slow: 10 * time.Minute}
 
@@ -118,25 +142,7 @@ func TestConditionConversion(t *testing.T) {
 func TestGetForecast(t *testing.T) {
 	fakeLocation := Location{"fake", 30, -30}
 
-	mux := http.NewServeMux()
-	srv := httptest.NewServer(mux)
-	t.Cleanup(srv.Close)
-
-	mux.HandleFunc("GET /points/{coords}", func(w http.ResponseWriter, r *http.Request) {
-		_, err := fmt.Fprintf(w, `{"properties": {"forecastHourly": "%s/hourly"}}`, srv.URL)
-		require.NoError(t, err)
-	})
-	mux.HandleFunc("GET /hourly", func(w http.ResponseWriter, r *http.Request) {
-		_, err := fmt.Fprint(w, `{"properties": {"periods": [{
-                        "startTime": "2026-07-01T06:00:00-05:00",
-                        "temperature": 78,
-                        "temperatureUnit": "F",
-                        "dewpoint": {"unitCode": "wmoUnit:degC", "value": 20}
-                }]}}`)
-		require.NoError(t, err)
-	})
-
-	c := &nwsClient{srv.URL, srv.Client()}
+	c := fakeNWS(t)
 
 	hourly, err := c.getForecast(context.Background(), fakeLocation)
 	require.NoError(t, err)
@@ -174,12 +180,12 @@ func TestGetForecastErrors(t *testing.T) {
 			mux.HandleFunc("GET /points/29.7600,-95.3700", func(w http.ResponseWriter, r *http.Request) {
 				w.WriteHeader(tt.pointsStatus)
 				_, err := fmt.Fprint(w, strings.ReplaceAll(tt.pointsBody, "SERVER", srv.URL))
-				require.NoError(t, err)
+				assert.NoError(t, err)
 			})
 			mux.HandleFunc("GET /hourly", func(w http.ResponseWriter, r *http.Request) {
 				w.WriteHeader(tt.hourlyStatus)
 				_, err := fmt.Fprint(w, tt.hourlyBody)
-				require.NoError(t, err)
+				assert.NoError(t, err)
 			})
 
 			client := &nwsClient{srv.URL, srv.Client()}
