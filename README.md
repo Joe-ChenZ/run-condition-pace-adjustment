@@ -88,6 +88,19 @@ CI runs the tests against its own Postgres and fails if total coverage is below 
 git config core.hooksPath .githooks
 ```
 
+## Branches
+
+Work happens on short-lived branches, merged into `main` through a pull request once CI passes. Small fixes, such as a typo, can go straight to `main`.
+
+Branch names are `type/short-description`, in lowercase with hyphens, such as `feat/profile-routes`:
+
+| Type | For |
+|---|---|
+| `feat` | something new the program can do |
+| `fix` | a bug |
+| `refactor` | same behavior, reorganized code |
+| `chore` | everything else: CI, Docker, docs, dependencies |
+
 ## Roadmap
 
 ### Done
