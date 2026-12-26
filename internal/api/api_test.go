@@ -1,10 +1,27 @@
 package api
 
 import (
+	"encoding/json"
+	"net/http"
+	"net/http/httptest"
+	"strings"
 	"testing"
 
+	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
+
+	"github.com/Joe-ChenZ/run-condition-pace-adjustment/internal/store"
+	"github.com/Joe-ChenZ/run-condition-pace-adjustment/internal/testdb"
 )
+
+// testDB returns a temporary database with the tables from schema.sql.
+func testDB(t *testing.T) *pgxpool.Pool {
+	t.Helper()
+	pool := testdb.New(t)
+	require.NoError(t, store.CreateTables(t.Context(), pool))
+	return pool
+}
 
 func TestProfileRequestValidate(t *testing.T) {
 	const (
@@ -46,4 +63,25 @@ func TestProfileRequestValidate(t *testing.T) {
 			assert.EqualError(t, err, tt.wantErr)
 		})
 	}
+}
+
+func TestCreateProfile(t *testing.T) {
+	db := testDB(t)
+	body := `{"city_id": 1, "paces_secs": [480, 540]}`
+	req := httptest.NewRequestWithContext(t.Context(), "POST", "/profiles", strings.NewReader(body))
+	rec := httptest.NewRecorder()
+	mux := Handler(db)
+	mux.ServeHTTP(rec, req)
+
+	require.Equal(t, http.StatusCreated, rec.Code)
+
+	var resp struct {
+		ID string `json:"id"`
+	}
+	require.NoError(t, json.NewDecoder(rec.Body).Decode(&resp))
+
+	p, err := store.GetProfile(t.Context(), db, resp.ID)
+	require.NoError(t, err)
+	assert.Equal(t, 1, p.CityID)
+	assert.Equal(t, []int{480, 540}, p.PacesSecs)
 }

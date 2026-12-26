@@ -1,10 +1,6 @@
 package store
 
 import (
-	"context"
-	"crypto/rand"
-	"os"
-	"strings"
 	"testing"
 	"time"
 
@@ -14,6 +10,7 @@ import (
 	"github.com/stretchr/testify/require"
 
 	"github.com/Joe-ChenZ/run-condition-pace-adjustment/internal/pace"
+	"github.com/Joe-ChenZ/run-condition-pace-adjustment/internal/testdb"
 )
 
 // fakeTime is the first hour that testHours returns.
@@ -31,27 +28,10 @@ func testHours(temps ...float64) []pace.ForecastHour {
 	return hours
 }
 
+// testDB returns a temporary database with the tables from schema.sql.
 func testDB(t *testing.T) *pgxpool.Pool {
 	t.Helper()
-	url := os.Getenv("TEST_DATABASE_URL")
-	if url == "" {
-		t.Skip("TEST_DATABASE_URL is not set")
-	}
-	name := "test_" + strings.ToLower(rand.Text()) // crypto/rand
-
-	cfg, err := pgxpool.ParseConfig(url)
-	require.NoError(t, err)
-	cfg.ConnConfig.RuntimeParams["search_path"] = name
-	pool, err := pgxpool.NewWithConfig(t.Context(), cfg)
-	require.NoError(t, err)
-	t.Cleanup(func() {
-		_, err := pool.Exec(context.Background(), "DROP SCHEMA IF EXISTS "+name+" CASCADE")
-		assert.NoError(t, err)
-		pool.Close()
-	})
-
-	_, err = pool.Exec(t.Context(), "CREATE SCHEMA "+name)
-	require.NoError(t, err)
+	pool := testdb.New(t)
 	require.NoError(t, CreateTables(t.Context(), pool))
 	return pool
 }
