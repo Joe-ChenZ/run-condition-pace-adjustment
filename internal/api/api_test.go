@@ -98,6 +98,7 @@ func TestCreateProfileErrors(t *testing.T) {
 	}{
 		{"bad json", `{"city_id": 1, "paces_secs": [480, 540}`, http.StatusBadRequest},
 		{"input validation error", `{"city_id": 1, "paces_secs": [100, 540]}`, http.StatusBadRequest},
+		{"unknown city", `{"city_id": 1333, "paces_secs": [480, 540]}`, http.StatusBadRequest},
 	}
 
 	for _, tt := range tests {

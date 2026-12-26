@@ -59,6 +59,10 @@ func (a *app) createProfile(w http.ResponseWriter, r *http.Request) {
 	}
 
 	p, err := store.CreateProfile(r.Context(), a.pool, req.CityID, defaultNotifyAt, req.PacesSecs)
+	if errors.Is(err, store.ErrUnknownCity) {
+		http.Error(w, "unknown city", http.StatusBadRequest)
+		return
+	}
 	if err != nil {
 		slog.Error("create profile", "error", err)
 		http.Error(w, "something went wrong", http.StatusInternalServerError)

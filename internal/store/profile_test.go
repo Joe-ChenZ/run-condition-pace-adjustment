@@ -14,7 +14,6 @@ func TestCreateProfileErrors(t *testing.T) {
 		notifyAt string
 		paces    []int
 	}{
-		{"unknown city", 999, "06:00", []int{500}},
 		{"bad time", 1, "25:99", []int{500}},
 		{"no paces", 1, "06:00", nil},
 	}
@@ -24,6 +23,11 @@ func TestCreateProfileErrors(t *testing.T) {
 			assert.ErrorContains(t, err, "create profile")
 		})
 	}
+}
+
+func TestCreateProfileUnknownCity(t *testing.T) {
+	_, err := CreateProfile(t.Context(), testDB(t), 999, "06:00", []int{500})
+	assert.ErrorIs(t, err, ErrUnknownCity)
 }
 
 func TestCreateGetProfile(t *testing.T) {
@@ -140,10 +144,19 @@ func TestUpdateProfileErrors(t *testing.T) {
 	err = UpdateProfile(t.Context(), db, "nope", 2, []int{500})
 	assert.ErrorIs(t, err, ErrProfileNotFound)
 
-	err = UpdateProfile(t.Context(), db, p.ID, 333, []int{200}) // unknown city
-	assert.ErrorContains(t, err, "update profile")
+	err = UpdateProfile(t.Context(), db, p.ID, 333, []int{200})
+	assert.ErrorIs(t, err, ErrUnknownCity)
 
 	got, err := GetProfile(t.Context(), db, p.ID)
 	require.NoError(t, err)
 	assert.Equal(t, p, got) // the failed update changed nothing
+}
+
+func TestUpdateProfileDatabaseError(t *testing.T) {
+	db := testDB(t)
+	_, err := db.Exec(t.Context(), "DROP TABLE profiles")
+	require.NoError(t, err)
+
+	err = UpdateProfile(t.Context(), db, "nope", 1, []int{500})
+	assert.ErrorContains(t, err, "update profile")
 }
