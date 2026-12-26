@@ -68,3 +68,32 @@ func TestGetProfileError(t *testing.T) {
 	require.Error(t, err2)
 	assert.NotErrorIs(t, err2, ErrProfileNotFound)
 }
+
+func TestDeleteProfile(t *testing.T) {
+	db := testDB(t)
+	other, err := CreateProfile(t.Context(), db, 2, "18:30", []int{700}) // someone else's
+	require.NoError(t, err)
+	p, err := CreateProfile(t.Context(), db, 1, "06:00", []int{500})
+	require.NoError(t, err)
+
+	require.NoError(t, DeleteProfile(t.Context(), db, p.ID))
+
+	_, err = GetProfile(t.Context(), db, p.ID)
+	assert.ErrorIs(t, err, ErrProfileNotFound)
+	_, err = GetProfile(t.Context(), db, other.ID)
+	assert.NoError(t, err) // still there
+}
+
+func TestDeleteProfileNotFound(t *testing.T) {
+	err := DeleteProfile(t.Context(), testDB(t), "nope")
+	assert.ErrorIs(t, err, ErrProfileNotFound)
+}
+
+func TestDeleteProfileError(t *testing.T) {
+	db := testDB(t)
+	_, err := db.Exec(t.Context(), "DROP TABLE profiles")
+	require.NoError(t, err)
+
+	err = DeleteProfile(t.Context(), db, "nope")
+	assert.ErrorContains(t, err, "delete profile")
+}

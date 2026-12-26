@@ -54,3 +54,14 @@ func GetProfile(ctx context.Context, pool *pgxpool.Pool, profileID string) (Prof
 	}
 	return p, nil
 }
+
+func DeleteProfile(ctx context.Context, pool *pgxpool.Pool, profileID string) error {
+	result, err := pool.Exec(ctx, `DELETE FROM profiles WHERE id = $1`, profileID)
+	if err != nil {
+		return fmt.Errorf("delete profile: %w", err)
+	}
+	if result.RowsAffected() == 0 {
+		return ErrProfileNotFound
+	}
+	return nil
+}
