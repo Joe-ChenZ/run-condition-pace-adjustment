@@ -58,6 +58,9 @@ func main() {
 	if err := store.CreateTables(ctx, pool); err != nil {
 		log.Fatal(err)
 	}
+	if err := store.AddCities(ctx, pool); err != nil {
+		log.Fatal(err)
+	}
 
 	// topic := os.Getenv("NTFY_TOPIC")
 	// if topic == "" {

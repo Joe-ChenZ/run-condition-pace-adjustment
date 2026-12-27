@@ -28,11 +28,17 @@ func testHours(temps ...float64) []pace.ForecastHour {
 	return hours
 }
 
-// testDB returns a temporary database with the tables from schema.sql.
+// testDB returns a temporary database with two cities: Houston has ID 1 and
+// Austin has ID 2.
 func testDB(t *testing.T) *pgxpool.Pool {
 	t.Helper()
 	pool := testdb.New(t)
 	require.NoError(t, CreateTables(t.Context(), pool))
+	_, err := pool.Exec(t.Context(), `
+		INSERT INTO cities (name, state, lat, lon, timezone) VALUES
+			('Houston', 'TX', 29.76, -95.37, 'America/Chicago'),
+			('Austin', 'TX', 30.27, -97.74, 'America/Chicago')`)
+	require.NoError(t, err)
 	return pool
 }
 
@@ -130,9 +136,37 @@ func TestGetCity(t *testing.T) {
 
 	got, err := GetCity(t.Context(), db, 2)
 	require.NoError(t, err)
-	want := City{ID: 2, Name: "austin", Lat: 30.27, Lon: -97.74, Timezone: "America/Chicago"} // from schema.sql
+	want := City{ID: 2, Name: "Austin", State: "TX", Lat: 30.27, Lon: -97.74, Timezone: "America/Chicago"}
 	assert.Equal(t, want, got)
 
 	_, err = GetCity(t.Context(), db, 999)
 	assert.ErrorContains(t, err, "get city 999")
+}
+
+func TestAddCities(t *testing.T) {
+	db := testDB(t) // already has Houston and Austin
+	require.NoError(t, AddCities(t.Context(), db))
+	first, err := listCities(t.Context(), db)
+	require.NoError(t, err)
+	assert.Greater(t, len(first), 2)
+	for _, c := range first {
+		_, err := time.LoadLocation(c.Timezone)
+		assert.NoError(t, err, "%s", c)
+	}
+
+	// Every start runs it again, so it must not add anything twice.
+	require.NoError(t, AddCities(t.Context(), db))
+	second, err := listCities(t.Context(), db)
+	require.NoError(t, err)
+	assert.ElementsMatch(t, first, second)
+}
+
+func TestSameCityNameInTwoStates(t *testing.T) {
+	db := testDB(t) // already has Austin, TX
+	insert := `INSERT INTO cities (name, state, lat, lon, timezone) VALUES ('Austin', $1, 43.67, -92.97, 'America/Chicago')`
+
+	_, err := db.Exec(t.Context(), insert, "MN")
+	assert.NoError(t, err)
+	_, err = db.Exec(t.Context(), insert, "TX")
+	assert.Error(t, err)
 }

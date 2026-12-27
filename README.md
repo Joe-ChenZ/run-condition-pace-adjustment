@@ -13,7 +13,7 @@ It's less useful for short intervals, where it's usually better to keep the pace
 
 ## Status
 
-In progress. The program runs as a server that saves the hourly forecast for each city to Postgres. It has an API to create, read, update and delete profiles (a city and target paces). It doesn't return adjusted paces, have any pages, or send notifications yet: the pace calculation is written and tested, but no route uses it.
+In progress. The program runs as a server that saves the hourly forecast for each city to Postgres. It has an API to create, read, update and delete profiles (a city and target paces), and reading a profile returns its adjusted paces for the next 24 hours. It doesn't have any pages or send notifications yet.
 
 ## How it works
 
@@ -22,11 +22,11 @@ Working now:
 1. Every hour, fetch the hourly forecast for each city from the [National Weather Service API](https://www.weather.gov/documentation/services-web-api) (US only, no key needed).
 2. Save it to Postgres. An hour that's already there is overwritten with the newer forecast.
 3. Save each runner's city and target paces as a profile, through the [API](#api).
+4. When a profile is read, add temperature and dew point (both °F) for each of the next 24 hours. The higher the sum, the bigger the slowdown, from 0% at 100 or below to 8-10% at 171-180. Above 180 it reports "too hot" instead of a pace.
+5. Apply the slowdown to each target pace, and merge neighboring hours that have the same result. The slowdown is a range, so one target pace becomes a fast and a slow end.
 
-Written, but not connected yet:
+Not built yet:
 
-4. Add temperature and dew point (both °F). The higher the sum, the bigger the slowdown, from 0% at 100 or below to 8-10% at 171-180. Above 180 it reports "too hot" instead of a pace.
-5. Apply the slowdown to the runner's target pace, and merge neighboring hours that have the same result.
 6. Send a notification only when it's warm (temperature + dew point above 120), so cool days stay quiet.
 
 Example paces for a hot day, with a target pace of 9:00-10:00 per mile:
@@ -64,7 +64,7 @@ You need Go and Docker.
    go run .
    ```
 
-The server creates its tables, adds the cities from `internal/store/schema.sql`, and fetches the forecasts right away, then every hour. It listens on port 8080. To add a city, add it to that file and restart.
+The server creates its tables, adds the cities from `internal/store/cities.sql`, and fetches the forecasts right away, then every hour. It listens on port 8080. To add a city, add it to that file and restart.
 
 To look at the saved forecasts:
 
@@ -77,7 +77,7 @@ docker compose exec db psql -U postgres heatpace -c "SELECT * FROM hourly_foreca
 | Route | Does | Success |
 |---|---|---|
 | `POST /profiles` | creates a profile | 201 and the new ID |
-| `GET /profiles/{id}` | returns the profile | 200 and the profile |
+| `GET /profiles/{id}` | returns the profile and its adjusted paces | 200 and the profile |
 | `PUT /profiles/{id}` | replaces the city and all the paces | 200, no body |
 | `DELETE /profiles/{id}` | deletes the profile | 200, no body |
 
@@ -98,6 +98,35 @@ curl localhost:8080/profiles/<id>
 curl -X PUT -d '{"city_id": 2, "paces_secs": [500]}' localhost:8080/profiles/<id>
 curl -X DELETE localhost:8080/profiles/<id>
 ```
+
+`GET` returns the profile with its adjustments:
+
+```json
+{
+  "id": "<id>",
+  "city_id": 1,
+  "paces_secs": [480],
+  "city": "Houston, TX",
+  "adjustments": [
+    {
+      "target_secs": 480,
+      "blocks": [
+        {
+          "start": "2026-07-01T05:00:00-05:00",
+          "end": "2026-07-01T07:00:00-05:00",
+          "fast_secs": 494,
+          "slow_secs": 502,
+          "too_hot": false
+        }
+      ]
+    }
+  ]
+}
+```
+
+- Times are in the city's time zone. `end` is the start of the last hour, so this block runs until 8 AM.
+- When `too_hot` is true, `fast_secs` and `slow_secs` are 0.
+- `blocks` is empty if the city has no forecast yet.
 
 There are no accounts: anyone who has a profile's ID can read and change it.
 
@@ -166,7 +195,7 @@ Branch names are `type/short-description`, in lowercase with hyphens, such as `f
 ### 3. API
 
 - [x] `POST /profiles`, `GET`, `PUT` and `DELETE /profiles/{id}`
-- [ ] `GET /profiles/{id}/paces`: adjusted paces for the next 24 hours, in the city's time zone
+- [x] Adjusted paces for the next 24 hours in `GET /profiles/{id}`, in the city's time zone
 
 ### 4. Notifications
 

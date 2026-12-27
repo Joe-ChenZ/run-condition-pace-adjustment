@@ -1,25 +1,34 @@
 package api
 
 import (
+	"context"
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
+	"github.com/Joe-ChenZ/run-condition-pace-adjustment/internal/pace"
 	"github.com/Joe-ChenZ/run-condition-pace-adjustment/internal/store"
 	"github.com/Joe-ChenZ/run-condition-pace-adjustment/internal/testdb"
 )
 
-// testDB returns a temporary database with the tables from schema.sql.
+// testDB returns a temporary database with two cities: Houston has ID 1 and
+// Austin has ID 2.
 func testDB(t *testing.T) *pgxpool.Pool {
 	t.Helper()
 	pool := testdb.New(t)
 	require.NoError(t, store.CreateTables(t.Context(), pool))
+	_, err := pool.Exec(t.Context(), `
+		INSERT INTO cities (name, state, lat, lon, timezone) VALUES
+			('Houston', 'TX', 29.76, -95.37, 'America/Chicago'),
+			('Austin', 'TX', 30.27, -97.74, 'America/Chicago')`)
+	require.NoError(t, err)
 	return pool
 }
 
@@ -119,17 +128,71 @@ func TestCreateProfileDatabaseError(t *testing.T) {
 	assert.NotContains(t, rec.Body.String(), "profiles") // no database details for the user
 }
 
+// fakeForecast returns the same hours for every city.
+type fakeForecast []pace.ForecastHour
+
+func (f fakeForecast) GetForecast(context.Context, float64, float64) ([]pace.ForecastHour, error) {
+	return f, nil
+}
+
 func TestGetProfile(t *testing.T) {
 	db := testDB(t)
-	p, err := store.CreateProfile(t.Context(), db, 1, "06:00", []int{300, 400})
+	p, err := store.CreateProfile(t.Context(), db, 1, "06:00", []int{480, 600})
 	require.NoError(t, err)
+
+	now := time.Now().Truncate(time.Hour)
+	require.NoError(t, store.UpdateForecasts(t.Context(), db, fakeForecast{
+		{Start: now.Add(-time.Hour), Conditions: pace.Conditions{TempF: 50, DewPointF: 40}}, // over, left out
+		{Start: now, Conditions: pace.Conditions{TempF: 78, DewPointF: 67}},
+		{Start: now.Add(time.Hour), Conditions: pace.Conditions{TempF: 78, DewPointF: 67}},
+		{Start: now.Add(2 * time.Hour), Conditions: pace.Conditions{TempF: 105, DewPointF: 80}},
+		{Start: now.Add(24 * time.Hour), Conditions: pace.Conditions{TempF: 50, DewPointF: 40}}, // too far ahead
+	}))
 
 	rec := send(t, db, "GET", "/profiles/"+p.ID, "")
 	require.Equal(t, http.StatusOK, rec.Code)
 
 	var resp profileResponse
 	require.NoError(t, json.NewDecoder(rec.Body).Decode(&resp))
-	assert.Equal(t, profileResponse{ID: p.ID, CityID: 1, PacesSecs: []int{300, 400}}, resp)
+	assert.Equal(t, p.ID, resp.ID)
+	assert.Equal(t, "Houston, TX", resp.City)
+	assert.Equal(t, []int{480, 600}, resp.PacesSecs)
+
+	require.Len(t, resp.Adjustments, 2)
+	assert.Equal(t, 480, resp.Adjustments[0].TargetSecs)
+	assert.Equal(t, 600, resp.Adjustments[1].TargetSecs)
+	blocks := resp.Adjustments[0].Blocks
+	require.Len(t, blocks, 2)
+	assert.WithinDuration(t, now, blocks[0].Start, 0)
+	houston, err := time.LoadLocation("America/Chicago")
+	require.NoError(t, err)
+	assert.Equal(t, now.In(houston).Format(time.RFC3339), blocks[0].Start.Format(time.RFC3339)) // in Houston's time
+	assert.WithinDuration(t, now.Add(time.Hour), blocks[0].End, 0)
+	assert.Equal(t, 494, blocks[0].FastSecs) // 3% slower
+	assert.Equal(t, 502, blocks[0].SlowSecs) // 4.5% slower
+	assert.True(t, blocks[1].TooHot)
+}
+
+func TestGetProfileNoForecast(t *testing.T) {
+	db := testDB(t)
+	p, err := store.CreateProfile(t.Context(), db, 1, "06:00", []int{480})
+	require.NoError(t, err)
+
+	rec := send(t, db, "GET", "/profiles/"+p.ID, "")
+	require.Equal(t, http.StatusOK, rec.Code)
+	assert.Contains(t, rec.Body.String(), `"blocks":[]`)
+}
+
+func TestGetProfileForecastError(t *testing.T) {
+	db := testDB(t)
+	p, err := store.CreateProfile(t.Context(), db, 1, "06:00", []int{480})
+	require.NoError(t, err)
+	_, err = db.Exec(t.Context(), `DROP TABLE hourly_forecasts`)
+	require.NoError(t, err)
+
+	rec := send(t, db, "GET", "/profiles/"+p.ID, "")
+	assert.Equal(t, http.StatusInternalServerError, rec.Code)
+	assert.NotContains(t, rec.Body.String(), "forecast") // no database details for the user
 }
 
 func TestGetProfileNotFound(t *testing.T) {

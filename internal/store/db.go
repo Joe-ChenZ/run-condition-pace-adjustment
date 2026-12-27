@@ -16,6 +16,9 @@ import (
 //go:embed schema.sql
 var schema string
 
+//go:embed cities.sql
+var cities string
+
 func Open(ctx context.Context, url string) (*pgxpool.Pool, error) {
 	pool, err := pgxpool.New(ctx, url)
 	if err != nil {
@@ -36,15 +39,30 @@ func CreateTables(ctx context.Context, pool *pgxpool.Pool) error {
 	return nil
 }
 
+// AddCities adds the cities from cities.sql that aren't in the database yet.
+func AddCities(ctx context.Context, pool *pgxpool.Pool) error {
+	if _, err := pool.Exec(ctx, cities); err != nil {
+		return fmt.Errorf("add cities: %w", err)
+	}
+	return nil
+}
+
 type City struct {
 	ID       int
 	Name     string
+	State    string // such as TX
 	Lat, Lon float64
 	Timezone string
 }
 
+// String returns the name with the state, such as "Austin, TX", because
+// several states have an Austin.
+func (c City) String() string {
+	return c.Name + ", " + c.State
+}
+
 func listCities(ctx context.Context, pool *pgxpool.Pool) ([]City, error) {
-	rows, err := pool.Query(ctx, `SELECT id, name, lat, lon, timezone FROM cities`)
+	rows, err := pool.Query(ctx, `SELECT id, name, state, lat, lon, timezone FROM cities`)
 	if err != nil {
 		return nil, fmt.Errorf("query cities: %w", err)
 	}
@@ -54,8 +72,8 @@ func listCities(ctx context.Context, pool *pgxpool.Pool) ([]City, error) {
 // GetCity returns one city.
 func GetCity(ctx context.Context, pool *pgxpool.Pool, id int) (City, error) {
 	var c City
-	err := pool.QueryRow(ctx, `SELECT id, name, lat, lon, timezone FROM cities WHERE id = $1`, id).
-		Scan(&c.ID, &c.Name, &c.Lat, &c.Lon, &c.Timezone)
+	err := pool.QueryRow(ctx, `SELECT id, name, state, lat, lon, timezone FROM cities WHERE id = $1`, id).
+		Scan(&c.ID, &c.Name, &c.State, &c.Lat, &c.Lon, &c.Timezone)
 	if err != nil {
 		return City{}, fmt.Errorf("get city %d: %w", id, err)
 	}

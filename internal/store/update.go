@@ -33,15 +33,15 @@ func UpdateForecasts(ctx context.Context, pool *pgxpool.Pool, client forecaster)
 	for _, c := range cities {
 		hours, err := client.GetForecast(ctx, c.Lat, c.Lon)
 		if err != nil {
-			errs = append(errs, fmt.Errorf("get forecast for %s: %w", c.Name, err))
+			errs = append(errs, fmt.Errorf("get forecast for %s: %w", c, err))
 			continue
 		}
 		if err := saveForecasts(ctx, pool, c.ID, hours); err != nil {
-			errs = append(errs, fmt.Errorf("%s: %w", c.Name, err))
+			errs = append(errs, fmt.Errorf("%s: %w", c, err))
 			continue
 		}
 
-		slog.Info("forecast saved", "city", c.Name, "hours", len(hours))
+		slog.Info("forecast saved", "city", c.String(), "hours", len(hours))
 	}
 	return errors.Join(errs...)
 }

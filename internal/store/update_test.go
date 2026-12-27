@@ -18,7 +18,7 @@ type fakeForecaster struct {
 }
 
 func (f fakeForecaster) GetForecast(_ context.Context, lat, _ float64) ([]pace.ForecastHour, error) {
-	if lat == 29.76 && f.houstonErr != nil { // houston in schema.sql
+	if lat == 29.76 && f.houstonErr != nil { // Houston in testDB
 		return nil, f.houstonErr
 	}
 	return testHours(78), nil
@@ -29,13 +29,13 @@ func TestUpdateForecasts(t *testing.T) {
 
 	// add fake locations
 	_, err := db.Exec(t.Context(),
-		`INSERT INTO cities (name, lat, lon, timezone) VALUES ($1, $2, $3, $4)`,
-		"fake", 30, -30, "UTC")
+		`INSERT INTO cities (name, state, lat, lon, timezone) VALUES ($1, $2, $3, $4, $5)`,
+		"fake", "XX", 30, -30, "UTC")
 	require.NoError(t, err)
 
 	err = UpdateForecasts(t.Context(), db, fakeForecaster{})
 	require.NoError(t, err)
-	assert.Equal(t, []float64{78, 78, 78}, savedTemps(t, db)) // houston, austin and fake
+	assert.Equal(t, []float64{78, 78, 78}, savedTemps(t, db)) // Houston, Austin and fake
 }
 
 // TestUpdateForecastsOneCityFails breaks Houston and checks that Austin is
@@ -48,8 +48,8 @@ func TestUpdateForecastsOneCityFails(t *testing.T) {
 		breakDB    string
 		wantErr    string
 	}{
-		{"forecast request fails", errors.New("status 500"), ``, "get forecast for houston: status 500"},
-		{"forecast can't be saved", nil, `ALTER TABLE hourly_forecasts ADD CHECK (city_id <> 1)`, "houston: save forecasts"},
+		{"forecast request fails", errors.New("status 500"), ``, "get forecast for Houston, TX: status 500"},
+		{"forecast can't be saved", nil, `ALTER TABLE hourly_forecasts ADD CHECK (city_id <> 1)`, "Houston, TX: save forecasts"},
 	}
 
 	for _, tt := range tests {
@@ -66,7 +66,7 @@ func TestUpdateForecastsOneCityFails(t *testing.T) {
 				SELECT array_agg(c.name) FROM hourly_forecasts f
 				JOIN cities c ON c.id = f.city_id`).Scan(&saved)
 			require.NoError(t, err)
-			assert.Equal(t, []string{"austin"}, saved)
+			assert.Equal(t, []string{"Austin"}, saved)
 		})
 	}
 }
