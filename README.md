@@ -13,7 +13,7 @@ It's less useful for short intervals, where it's usually better to keep the pace
 
 ## Status
 
-In progress. The program runs as a server that saves the hourly forecast for each city to Postgres. It doesn't have any pages or API routes yet, and it doesn't send notifications: the pace calculation and ntfy client are written and will be connected again when profiles exist.
+In progress. The program runs as a server that saves the hourly forecast for each city to Postgres. It has an API to create, read, update and delete profiles (a city and target paces). It doesn't return adjusted paces, have any pages, or send notifications yet: the pace calculation is written and tested, but no route uses it.
 
 ## How it works
 
@@ -21,12 +21,13 @@ Working now:
 
 1. Every hour, fetch the hourly forecast for each city from the [National Weather Service API](https://www.weather.gov/documentation/services-web-api) (US only, no key needed).
 2. Save it to Postgres. An hour that's already there is overwritten with the newer forecast.
+3. Save each runner's city and target paces as a profile, through the [API](#api).
 
 Written, but not connected yet:
 
-3. Add temperature and dew point (both °F). The higher the sum, the bigger the slowdown, from 0% at 100 or below to 8-10% at 171-180. Above 180 it reports "too hot" instead of a pace.
-4. Apply the slowdown to the runner's target pace, and merge neighboring hours that have the same result.
-5. Send a notification only when it's warm (temperature + dew point above 120), so cool days stay quiet.
+4. Add temperature and dew point (both °F). The higher the sum, the bigger the slowdown, from 0% at 100 or below to 8-10% at 171-180. Above 180 it reports "too hot" instead of a pace.
+5. Apply the slowdown to the runner's target pace, and merge neighboring hours that have the same result.
+6. Send a notification only when it's warm (temperature + dew point above 120), so cool days stay quiet.
 
 Example paces for a hot day, with a target pace of 9:00-10:00 per mile:
 
@@ -48,10 +49,7 @@ You need Go and Docker.
    ```
    DATABASE_URL=postgres://postgres:dev@localhost:5432/heatpace?sslmode=disable
    TEST_DATABASE_URL=postgres://postgres:dev@localhost:5432/heatpace?sslmode=disable
-   NTFY_TOPIC=runs-your-random-string
    ```
-
-   `NTFY_TOPIC` is an [ntfy](https://ntfy.sh) topic. It isn't used yet, but the program won't start without it. Anyone who knows the topic can read its messages, so make it long and random.
 
 2. Load `.env` into your shell. With [direnv](https://direnv.net), run this once and it loads whenever you enter the folder:
 
@@ -74,6 +72,35 @@ To look at the saved forecasts:
 docker compose exec db psql -U postgres heatpace -c "SELECT * FROM hourly_forecasts LIMIT 5"
 ```
 
+## API
+
+| Route | Does | Success |
+|---|---|---|
+| `POST /profiles` | creates a profile | 201 and the new ID |
+| `GET /profiles/{id}` | returns the profile | 200 and the profile |
+| `PUT /profiles/{id}` | replaces the city and all the paces | 200, no body |
+| `DELETE /profiles/{id}` | deletes the profile | 200, no body |
+
+`POST` and `PUT` take the same body. Both fields are required:
+
+```json
+{"city_id": 1, "paces_secs": [480, 540]}
+```
+
+- `city_id` is the city's ID in the `cities` table: 1 is Houston and 2 is Austin in a new database.
+- `paces_secs` is 1 to 5 target paces in seconds per mile, each from 180 (3:00) to 1800 (30:00).
+
+Invalid input or an unknown city returns 400, and an unknown profile returns 404. Errors are plain text.
+
+```sh
+curl -d '{"city_id": 1, "paces_secs": [480, 540]}' localhost:8080/profiles
+curl localhost:8080/profiles/<id>
+curl -X PUT -d '{"city_id": 2, "paces_secs": [500]}' localhost:8080/profiles/<id>
+curl -X DELETE localhost:8080/profiles/<id>
+```
+
+There are no accounts: anyone who has a profile's ID can read and change it.
+
 ## Tests
 
 ```sh
@@ -81,6 +108,14 @@ go test ./...
 ```
 
 The database tests need Postgres running and `TEST_DATABASE_URL` set. **Without it they're skipped, and the run still passes**; add `-v` to see what was skipped. Each test uses its own temporary schema, so your local data isn't touched.
+
+For the total coverage, or to see untested lines in the browser:
+
+```sh
+go test -coverprofile=coverage.out ./...
+go tool cover -func=coverage.out | tail -1
+go tool cover -html=coverage.out
+```
 
 CI runs the tests against its own Postgres and fails if total coverage is below 70%. It also checks formatting and lint. To run those two checks before each commit, with [golangci-lint](https://golangci-lint.run) installed:
 
@@ -117,27 +152,25 @@ Branch names are `type/short-description`, in lowercase with hyphens, such as `f
 - [x] Tables: `cities`, `hourly_forecasts`, `profiles`
 - [x] Save forecasts: upsert by city and hour
 - [x] Forecast tests against a real Postgres, locally and in CI
-- [ ] Read forecasts from the current hour onward
-- [ ] Save, read, update, and delete profiles, with tests
+- [x] Read forecasts for a city between two times
+- [x] Save, read, update, and delete profiles, with tests
 
 ### 2. Weather job
 
 - [x] Fetch the forecast every hour for every city
 - [ ] Skip cities that have no profile
 - [ ] Delete forecasts older than 30 days
-- [X] Graceful shutdown: wait for requests in progress before exiting
-- [ ] Remove `config.json` and its code, now that cities come from the database
+- [x] Graceful shutdown: wait for requests in progress before exiting
+- [x] Remove `config.json` and its code, now that cities come from the database
 
 ### 3. API
 
-- [ ] `POST /profiles`: city, paces to track, notification time
-- [ ] `GET /profiles/{id}/paces`: today's adjusted paces
-- [ ] `PUT /profiles/{id}/paces`: replace the tracked paces
-- [ ] `PATCH /profiles/{id}`: change the city or notification time
-- [ ] `DELETE /profiles/{id}`
+- [x] `POST /profiles`, `GET`, `PUT` and `DELETE /profiles/{id}`
+- [ ] `GET /profiles/{id}/paces`: adjusted paces for the next 24 hours, in the city's time zone
 
 ### 4. Notifications
 
+- [ ] Let people choose the notification time (every profile gets 6 AM for now)
 - [ ] Check every minute whose notification time has come, in their city's time zone
 - [ ] Send through ntfy only when it's warm, at most once a day per profile
 

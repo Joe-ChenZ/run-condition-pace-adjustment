@@ -7,6 +7,7 @@ import (
 	"fmt"
 
 	"github.com/jackc/pgx/v5"
+	"github.com/jackc/pgx/v5/pgconn"
 	"github.com/jackc/pgx/v5/pgxpool"
 )
 
@@ -19,6 +20,13 @@ type Profile struct {
 }
 
 var ErrProfileNotFound = errors.New("profile not found")
+var ErrUnknownCity = errors.New("unknown city")
+
+// isUnknownCity reports whether Postgres rejected a city_id that isn't in cities.
+func isUnknownCity(err error) bool {
+	var pgErr *pgconn.PgError
+	return errors.As(err, &pgErr) && pgErr.Code == "23503" // foreign key violation
+}
 
 func CreateProfile(ctx context.Context, pool *pgxpool.Pool, cityID int, notifyAt string, pacesSecs []int) (Profile, error) {
 	p := Profile{
@@ -32,6 +40,9 @@ func CreateProfile(ctx context.Context, pool *pgxpool.Pool, cityID int, notifyAt
                 INSERT INTO profiles (id, city_id, topic, notify_at, paces_secs)
                 VALUES ($1, $2, $3, $4, $5)`,
 		p.ID, p.CityID, p.Topic, p.NotifyAt, p.PacesSecs)
+	if isUnknownCity(err) {
+		return Profile{}, ErrUnknownCity
+	}
 	if err != nil {
 		return Profile{}, fmt.Errorf("create profile: %w", err)
 	}
@@ -53,4 +64,31 @@ func GetProfile(ctx context.Context, pool *pgxpool.Pool, profileID string) (Prof
 		return Profile{}, fmt.Errorf("get profile: %w", err)
 	}
 	return p, nil
+}
+
+func DeleteProfile(ctx context.Context, pool *pgxpool.Pool, profileID string) error {
+	result, err := pool.Exec(ctx, `DELETE FROM profiles WHERE id = $1`, profileID)
+	if err != nil {
+		return fmt.Errorf("delete profile: %w", err)
+	}
+	if result.RowsAffected() == 0 {
+		return ErrProfileNotFound
+	}
+	return nil
+}
+
+func UpdateProfile(ctx context.Context, pool *pgxpool.Pool, profileID string, cityID int, paces []int) error {
+
+	query := `UPDATE profiles SET city_id = $1, paces_secs = $2 WHERE id = $3`
+	result, err := pool.Exec(ctx, query, cityID, paces, profileID)
+	if isUnknownCity(err) {
+		return ErrUnknownCity
+	}
+	if err != nil {
+		return fmt.Errorf("update profile: %w", err)
+	}
+	if result.RowsAffected() == 0 {
+		return ErrProfileNotFound
+	}
+	return nil
 }
