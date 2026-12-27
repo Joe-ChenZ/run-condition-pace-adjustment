@@ -36,19 +36,30 @@ func CreateTables(ctx context.Context, pool *pgxpool.Pool) error {
 	return nil
 }
 
-type city struct {
+type City struct {
 	ID       int
 	Name     string
 	Lat, Lon float64
 	Timezone string
 }
 
-func listCities(ctx context.Context, pool *pgxpool.Pool) ([]city, error) {
+func listCities(ctx context.Context, pool *pgxpool.Pool) ([]City, error) {
 	rows, err := pool.Query(ctx, `SELECT id, name, lat, lon, timezone FROM cities`)
 	if err != nil {
 		return nil, fmt.Errorf("query cities: %w", err)
 	}
-	return pgx.CollectRows(rows, pgx.RowToStructByPos[city])
+	return pgx.CollectRows(rows, pgx.RowToStructByPos[City])
+}
+
+// GetCity returns one city.
+func GetCity(ctx context.Context, pool *pgxpool.Pool, id int) (City, error) {
+	var c City
+	err := pool.QueryRow(ctx, `SELECT id, name, lat, lon, timezone FROM cities WHERE id = $1`, id).
+		Scan(&c.ID, &c.Name, &c.Lat, &c.Lon, &c.Timezone)
+	if err != nil {
+		return City{}, fmt.Errorf("get city %d: %w", id, err)
+	}
+	return c, nil
 }
 
 const upsertForecast = `

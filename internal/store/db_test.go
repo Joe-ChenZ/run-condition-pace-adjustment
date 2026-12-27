@@ -124,3 +124,15 @@ func TestLoadForecastsErrors(t *testing.T) {
 		})
 	}
 }
+
+func TestGetCity(t *testing.T) {
+	db := testDB(t)
+
+	got, err := GetCity(t.Context(), db, 2)
+	require.NoError(t, err)
+	want := City{ID: 2, Name: "austin", Lat: 30.27, Lon: -97.74, Timezone: "America/Chicago"} // from schema.sql
+	assert.Equal(t, want, got)
+
+	_, err = GetCity(t.Context(), db, 999)
+	assert.ErrorContains(t, err, "get city 999")
+}
