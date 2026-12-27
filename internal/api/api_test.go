@@ -146,3 +146,30 @@ func TestGetProfileDatabaseError(t *testing.T) {
 	assert.Equal(t, http.StatusInternalServerError, rec.Code)
 	assert.NotContains(t, rec.Body.String(), "profiles") // no database details for the user
 }
+
+func TestDeleteProfile(t *testing.T) {
+	db := testDB(t)
+	p, err := store.CreateProfile(t.Context(), db, 1, "06:00", []int{300, 400})
+	require.NoError(t, err)
+
+	rec := send(t, db, "DELETE", "/profiles/"+p.ID, "")
+	require.Equal(t, http.StatusOK, rec.Code)
+
+	p, err2 := store.GetProfile(t.Context(), db, p.ID)
+	require.ErrorIs(t, err2, store.ErrProfileNotFound)
+}
+
+func TestDeleteProfileNotFound(t *testing.T) {
+	rec := send(t, testDB(t), "DELETE", "/profiles/nope", "")
+	assert.Equal(t, http.StatusNotFound, rec.Code)
+}
+
+func TestDeleteProfileDatabaseError(t *testing.T) {
+	db := testDB(t)
+	_, err := db.Exec(t.Context(), `DROP TABLE profiles`)
+	require.NoError(t, err)
+
+	rec := send(t, db, "DELETE", "/profiles/nope", "")
+	assert.Equal(t, http.StatusInternalServerError, rec.Code)
+	assert.NotContains(t, rec.Body.String(), "profiles") // no database details for the user
+}

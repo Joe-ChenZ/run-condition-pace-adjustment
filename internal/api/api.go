@@ -22,7 +22,7 @@ func Handler(pool *pgxpool.Pool) http.Handler {
 	mux := http.NewServeMux()
 	mux.HandleFunc("POST /profiles", a.createProfile)
 	mux.HandleFunc("GET /profiles/{id}", a.getProfile)
-	// mux.HandleFunc("DELETE /profiles", a.createProfile)
+	mux.HandleFunc("DELETE /profiles/{id}", a.deleteProfile)
 	// mux.HandleFunc("PUT /profiles", a.createProfile)
 	return mux
 }
@@ -102,4 +102,19 @@ func (a *app) getProfile(w http.ResponseWriter, r *http.Request) {
 	if err := json.NewEncoder(w).Encode(profileResponse{p.ID, p.CityID, p.PacesSecs}); err != nil {
 		slog.Error("write response", "error", err)
 	}
+}
+
+func (a *app) deleteProfile(w http.ResponseWriter, r *http.Request) {
+	err := store.DeleteProfile(r.Context(), a.pool, r.PathValue("id"))
+	if errors.Is(err, store.ErrProfileNotFound) {
+		http.Error(w, "profile not found", http.StatusNotFound)
+		return
+	}
+	if err != nil {
+		slog.Error("delete profile", "error", err)
+		http.Error(w, "something went wrong", http.StatusInternalServerError)
+		return
+	}
+
+	w.WriteHeader(http.StatusOK)
 }
