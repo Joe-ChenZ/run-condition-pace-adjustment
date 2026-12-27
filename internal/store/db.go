@@ -68,9 +68,14 @@ func saveForecasts(ctx context.Context, pool *pgxpool.Pool, cityID int, hours []
 	return nil
 }
 
-// LoadForecasts returns a city's hours in order, starting at from and stopping
-// before to.
-func LoadForecasts(ctx context.Context, pool *pgxpool.Pool, cityID int, from time.Time, to time.Time) ([]pace.ForecastHour, error) {
+// LoadForecasts returns a city's hours in order, starting at from and stopping before to.
+func LoadForecasts(
+	ctx context.Context,
+	pool *pgxpool.Pool,
+	cityID int,
+	from time.Time,
+	to time.Time,
+) ([]pace.ForecastHour, error) {
 	query := `
 	SELECT start_time, temp_f, dew_point_f
 	FROM hourly_forecasts
