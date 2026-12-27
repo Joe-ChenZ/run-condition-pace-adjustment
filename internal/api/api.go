@@ -21,6 +21,9 @@ func Handler(pool *pgxpool.Pool) http.Handler {
 	a := &app{pool: pool}
 	mux := http.NewServeMux()
 	mux.HandleFunc("POST /profiles", a.createProfile)
+	mux.HandleFunc("GET /profiles/{id}", a.getProfile)
+	// mux.HandleFunc("DELETE /profiles", a.createProfile)
+	// mux.HandleFunc("PUT /profiles", a.createProfile)
 	return mux
 }
 
@@ -29,6 +32,12 @@ const defaultNotifyAt = "06:00" // not used until notifications exist
 type profileRequest struct {
 	CityID    int   `json:"city_id"`
 	PacesSecs []int `json:"paces_secs"`
+}
+
+type profileResponse struct {
+	ID        string `json:"id"`
+	CityID    int    `json:"city_id"`
+	PacesSecs []int  `json:"paces_secs"`
 }
 
 func (r profileRequest) validate() error {
@@ -72,6 +81,25 @@ func (a *app) createProfile(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(http.StatusCreated)
 	if err := json.NewEncoder(w).Encode(map[string]string{"id": p.ID}); err != nil {
+		slog.Error("write response", "error", err)
+	}
+}
+
+func (a *app) getProfile(w http.ResponseWriter, r *http.Request) {
+	p, err := store.GetProfile(r.Context(), a.pool, r.PathValue("id"))
+	if errors.Is(err, store.ErrProfileNotFound) {
+		http.Error(w, "unknown profile", http.StatusBadRequest)
+		return
+	}
+	if err != nil {
+		slog.Error("get profile", "error", err)
+		http.Error(w, "something went wrong", http.StatusInternalServerError)
+		return
+	}
+
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(http.StatusOK)
+	if err := json.NewEncoder(w).Encode(profileResponse{p.ID, p.CityID, p.PacesSecs}); err != nil {
 		slog.Error("write response", "error", err)
 	}
 }

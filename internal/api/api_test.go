@@ -118,3 +118,16 @@ func TestCreateProfileDatabaseError(t *testing.T) {
 	assert.Equal(t, http.StatusInternalServerError, rec.Code)
 	assert.NotContains(t, rec.Body.String(), "profiles") // no database details for the user
 }
+
+func TestGetProfile(t *testing.T) {
+	db := testDB(t)
+	p, err := store.CreateProfile(t.Context(), db, 1, "06:00", []int{300, 400})
+	require.NoError(t, err)
+
+	rec := send(t, db, "GET", "/profiles/"+p.ID, "")
+	require.Equal(t, http.StatusOK, rec.Code)
+
+	var resp profileResponse
+	require.NoError(t, json.NewDecoder(rec.Body).Decode(&resp))
+	assert.Equal(t, profileResponse{ID: p.ID, CityID: 1, PacesSecs: []int{300, 400}}, resp)
+}
