@@ -173,3 +173,70 @@ func TestDeleteProfileDatabaseError(t *testing.T) {
 	assert.Equal(t, http.StatusInternalServerError, rec.Code)
 	assert.NotContains(t, rec.Body.String(), "profiles") // no database details for the user
 }
+
+func TestUpdateProfile(t *testing.T) {
+	tests := []struct {
+		name      string
+		body      string
+		wantCity  int
+		wantPaces []int
+	}{
+		{"only the city", `{"city_id": 2, "paces_secs": [300, 400]}`, 2, []int{300, 400}},
+		{"only the paces", `{"city_id": 1, "paces_secs": [500]}`, 1, []int{500}},
+		{"both", `{"city_id": 2, "paces_secs": [500]}`, 2, []int{500}},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			db := testDB(t)
+			p, err := store.CreateProfile(t.Context(), db, 1, "06:00", []int{300, 400})
+			require.NoError(t, err)
+
+			rec := send(t, db, "PUT", "/profiles/"+p.ID, tt.body)
+			require.Equal(t, http.StatusOK, rec.Code)
+
+			got, err := store.GetProfile(t.Context(), db, p.ID)
+			require.NoError(t, err)
+			assert.Equal(t, tt.wantCity, got.CityID)
+			assert.Equal(t, tt.wantPaces, got.PacesSecs)
+		})
+	}
+}
+
+func TestUpdateProfileErrors(t *testing.T) {
+	db := testDB(t)
+	p, err := store.CreateProfile(t.Context(), db, 1, "06:00", []int{300, 400})
+	require.NoError(t, err)
+
+	tests := []struct {
+		name       string
+		id         string
+		body       string
+		wantStatus int
+	}{
+		{"bad json", p.ID, `{`, http.StatusBadRequest},
+		{"city missing", p.ID, `{"paces_secs": [500]}`, http.StatusBadRequest},
+		{"paces missing", p.ID, `{"city_id": 2}`, http.StatusBadRequest},
+		{"unknown city", p.ID, `{"city_id": 1333, "paces_secs": [500]}`, http.StatusBadRequest},
+		{"unknown profile", "nope", `{"city_id": 2, "paces_secs": [500]}`, http.StatusNotFound},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			rec := send(t, db, "PUT", "/profiles/"+tt.id, tt.body)
+			assert.Equal(t, tt.wantStatus, rec.Code)
+
+			got, err := store.GetProfile(t.Context(), db, p.ID)
+			require.NoError(t, err)
+			assert.Equal(t, p, got) // nothing changed
+		})
+	}
+}
+
+func TestUpdateProfileDatabaseError(t *testing.T) {
+	db := testDB(t)
+	_, err := db.Exec(t.Context(), `DROP TABLE profiles`)
+	require.NoError(t, err)
+
+	rec := send(t, db, "PUT", "/profiles/nope", `{"city_id": 1, "paces_secs": [480]}`)
+	assert.Equal(t, http.StatusInternalServerError, rec.Code)
+	assert.NotContains(t, rec.Body.String(), "profiles") // no database details for the user
+}

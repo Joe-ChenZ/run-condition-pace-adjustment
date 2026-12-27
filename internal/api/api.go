@@ -23,7 +23,7 @@ func Handler(pool *pgxpool.Pool) http.Handler {
 	mux.HandleFunc("POST /profiles", a.createProfile)
 	mux.HandleFunc("GET /profiles/{id}", a.getProfile)
 	mux.HandleFunc("DELETE /profiles/{id}", a.deleteProfile)
-	// mux.HandleFunc("PUT /profiles", a.createProfile)
+	mux.HandleFunc("PUT /profiles/{id}", a.updateProfile)
 	return mux
 }
 
@@ -112,6 +112,36 @@ func (a *app) deleteProfile(w http.ResponseWriter, r *http.Request) {
 	}
 	if err != nil {
 		slog.Error("delete profile", "error", err)
+		http.Error(w, "something went wrong", http.StatusInternalServerError)
+		return
+	}
+
+	w.WriteHeader(http.StatusOK)
+}
+
+func (a *app) updateProfile(w http.ResponseWriter, r *http.Request) {
+	var req profileRequest
+	body := http.MaxBytesReader(w, r.Body, 10_000) // at most 10 KB
+	if err := json.NewDecoder(body).Decode(&req); err != nil {
+		http.Error(w, "invalid JSON", http.StatusBadRequest)
+		return
+	}
+	if err := req.validate(); err != nil {
+		http.Error(w, err.Error(), http.StatusBadRequest)
+		return
+	}
+
+	err := store.UpdateProfile(r.Context(), a.pool, r.PathValue("id"), req.CityID, req.PacesSecs)
+	if errors.Is(err, store.ErrProfileNotFound) {
+		http.Error(w, "profile not found", http.StatusNotFound)
+		return
+	}
+	if errors.Is(err, store.ErrUnknownCity) {
+		http.Error(w, "unknown city", http.StatusBadRequest)
+		return
+	}
+	if err != nil {
+		slog.Error("update profile", "error", err)
 		http.Error(w, "something went wrong", http.StatusInternalServerError)
 		return
 	}
