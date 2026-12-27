@@ -88,7 +88,7 @@ func (a *app) createProfile(w http.ResponseWriter, r *http.Request) {
 func (a *app) getProfile(w http.ResponseWriter, r *http.Request) {
 	p, err := store.GetProfile(r.Context(), a.pool, r.PathValue("id"))
 	if errors.Is(err, store.ErrProfileNotFound) {
-		http.Error(w, "unknown profile", http.StatusBadRequest)
+		http.Error(w, "profile not found", http.StatusNotFound)
 		return
 	}
 	if err != nil {

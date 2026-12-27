@@ -131,3 +131,18 @@ func TestGetProfile(t *testing.T) {
 	require.NoError(t, json.NewDecoder(rec.Body).Decode(&resp))
 	assert.Equal(t, profileResponse{ID: p.ID, CityID: 1, PacesSecs: []int{300, 400}}, resp)
 }
+
+func TestGetProfileNotFound(t *testing.T) {
+	rec := send(t, testDB(t), "GET", "/profiles/nope", "")
+	assert.Equal(t, http.StatusNotFound, rec.Code)
+}
+
+func TestGetProfileDatabaseError(t *testing.T) {
+	db := testDB(t)
+	_, err := db.Exec(t.Context(), `DROP TABLE profiles`)
+	require.NoError(t, err)
+
+	rec := send(t, db, "GET", "/profiles/nope", "")
+	assert.Equal(t, http.StatusInternalServerError, rec.Code)
+	assert.NotContains(t, rec.Body.String(), "profiles") // no database details for the user
+}
