@@ -93,6 +93,7 @@ func TestProfileRequestValidate(t *testing.T) {
 }
 
 func TestPage(t *testing.T) {
+	t.Setenv("WEB_DIR", "") // use the built-in files, whatever .env says
 	tests := []struct {
 		path        string
 		wantStatus  int
@@ -285,6 +286,7 @@ func TestGetProfile(t *testing.T) {
 	assert.WithinDuration(t, now.Add(time.Hour), blocks[0].End, 0)
 	assert.Equal(t, 494, blocks[0].FastSecs) // 3% slower
 	assert.Equal(t, 502, blocks[0].SlowSecs) // 4.5% slower
+	assert.True(t, blocks[0].Warm)
 	assert.True(t, blocks[1].TooHot)
 }
 

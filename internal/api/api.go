@@ -27,7 +27,7 @@ type app struct {
 func Handler(pool *pgxpool.Pool, client store.Forecaster) http.Handler {
 	a := &app{pool: pool, client: client}
 	mux := http.NewServeMux()
-	mux.Handle("GET /", http.FileServerFS(web.Files)) // the web page
+	mux.Handle("GET /", http.FileServerFS(web.Files())) // the web page
 	mux.HandleFunc("GET /cities", a.searchCities)
 	mux.HandleFunc("POST /profiles", a.createProfile)
 	mux.HandleFunc("GET /profiles/{id}", a.getProfile)
@@ -65,6 +65,7 @@ type paceBlock struct {
 	FastSecs int       `json:"fast_secs"`
 	SlowSecs int       `json:"slow_secs"`
 	TooHot   bool      `json:"too_hot"`
+	Warm     bool      `json:"warm"` // false when the slowdown is only a few seconds
 }
 
 func (r profileRequest) validate() error {
@@ -219,6 +220,7 @@ func adjust(targetSecs int, hours []pace.ForecastHour, loc *time.Location) (adju
 			FastSecs: int(b.Pace.Fast.Round(time.Second).Seconds()),
 			SlowSecs: int(b.Pace.Slow.Round(time.Second).Seconds()),
 			TooHot:   b.TooHot,
+			Warm:     b.Warm,
 		})
 	}
 	return out, nil

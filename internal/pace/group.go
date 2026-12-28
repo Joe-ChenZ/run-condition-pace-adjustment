@@ -35,6 +35,7 @@ type Block struct {
 	Start, End time.Time
 	Pace       Range
 	TooHot     bool
+	Warm       bool // the slowdown is worth mentioning
 }
 
 // Group merges consecutive hours with the same pace.
@@ -47,12 +48,16 @@ func Group(base Range, hours []ForecastHour) ([]Block, error) {
 			return nil, fmt.Errorf("adjust pace at %s: %w", h.Start, err)
 		}
 
-		// Same pace as the previous hour: extend that block.
-		if n := len(blocks); n > 0 && blocks[n-1].Pace == pace && blocks[n-1].TooHot == tooHot {
-			blocks[n-1].End = h.Start
-			continue
+		b := Block{Start: h.Start, End: h.Start, Pace: pace, TooHot: tooHot, Warm: needsAlert(h.Conditions)}
+		// Same result as the previous hour: extend that block.
+		if n := len(blocks); n > 0 {
+			last := &blocks[n-1]
+			if last.Pace == b.Pace && last.TooHot == b.TooHot && last.Warm == b.Warm {
+				last.End = h.Start
+				continue
+			}
 		}
-		blocks = append(blocks, Block{Start: h.Start, End: h.Start, Pace: pace, TooHot: tooHot})
+		blocks = append(blocks, b)
 	}
 	return blocks, nil
 }

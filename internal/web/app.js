@@ -91,7 +91,7 @@ function paceCard(adjustment) {
 	}
 
 	const table = document.createElement("table");
-	for (const block of adjustment.blocks) {
+	for (const block of adjustment.blocks.filter((b) => b.warm)) {
 		const row = table.insertRow();
 		const when = document.createElement("th");
 		when.scope = "row";
@@ -103,9 +103,23 @@ function paceCard(adjustment) {
 	return card;
 }
 
+// coolHoursText explains the hours that paceCard leaves out.
+function coolHoursText(blocks, allCool) {
+	if (allCool) {
+		return `Heat makes little or no difference in the next 24 hours. Run your target paces as they are.`;
+	}
+	if (blocks.some((b) => !b.warm)) {
+		return "Hours not listed are cool enough to run your target pace.";
+	}
+	return "";
+}
+
 function showPaces() {
 	$("city-name").textContent = profile.city;
-	$("pace-list").replaceChildren(...profile.adjustments.map(paceCard));
+	const blocks = profile.adjustments.flatMap((a) => a.blocks);
+	const allCool = blocks.length > 0 && !blocks.some((b) => b.warm);
+	$("cool-hours").textContent = coolHoursText(blocks, allCool);
+	$("pace-list").replaceChildren(...(allCool ? [] : profile.adjustments.map(paceCard)));
 	$("profile-form").hidden = true;
 	$("paces-view").hidden = false;
 }

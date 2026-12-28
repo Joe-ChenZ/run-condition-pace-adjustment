@@ -26,6 +26,7 @@ func (c Conditions) heatSum() float64 {
 	return c.TempF + c.DewPointF
 }
 
+// needsAlert reports whether the heat slows people down enough to mention it.
 func needsAlert(c Conditions) bool {
 	return c.heatSum() > alertAbove
 }

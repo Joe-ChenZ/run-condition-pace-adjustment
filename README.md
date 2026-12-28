@@ -49,7 +49,10 @@ You need Go and Docker.
    ```
    DATABASE_URL=postgres://postgres:dev@localhost:5432/heatpace?sslmode=disable
    TEST_DATABASE_URL=postgres://postgres:dev@localhost:5432/heatpace?sslmode=disable
+   WEB_DIR=internal/web
    ```
+
+   `WEB_DIR` is only for development: see [Web page](#web-page).
 
 2. Load `.env` into your shell. With [direnv](https://direnv.net), run this once and it loads whenever you enter the folder:
 
@@ -76,7 +79,9 @@ docker compose exec db psql -U postgres heatpace -c "SELECT * FROM hourly_foreca
 
 ## Web page
 
-The page is plain HTML, CSS and JavaScript in `internal/web`, with no build step. The files are built into the program, so restart it to see a change.
+The page is plain HTML, CSS and JavaScript in `internal/web`, with no build step. The files are built into the program.
+
+For development, set `WEB_DIR=internal/web` in `.env` and start the server from the project's root folder. It then reads the files from that folder, so you only need to refresh the browser to see a change. Don't set it on a real server.
 
 ## API
 
@@ -123,7 +128,8 @@ curl -X DELETE localhost:8080/profiles/<id>
           "end": "2026-07-01T07:00:00-05:00",
           "fast_secs": 494,
           "slow_secs": 502,
-          "too_hot": false
+          "too_hot": false,
+          "warm": true
         }
       ]
     }
@@ -132,6 +138,7 @@ curl -X DELETE localhost:8080/profiles/<id>
 ```
 
 - Times are in the city's time zone. `end` is the start of the last hour, so this block runs until 8 AM.
+- `warm` is false when temperature + dew point is 120 or less, so the slowdown is only a few seconds per mile. The page leaves those hours out and says so.
 - When `too_hot` is true, `fast_secs` and `slow_secs` are 0.
 - `blocks` is empty if the city has no forecast yet, such as when NWS was down when the profile was created. The hourly update tries again.
 
