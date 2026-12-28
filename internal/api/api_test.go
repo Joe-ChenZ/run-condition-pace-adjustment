@@ -309,6 +309,7 @@ func TestGetProfile(t *testing.T) {
 	require.NoError(t, json.NewDecoder(rec.Body).Decode(&resp))
 	assert.Equal(t, p.ID, resp.ID)
 	assert.Equal(t, "Houston, TX", resp.City)
+	require.NotNil(t, resp.ForecastAt)
 	assert.Equal(t, []int{480, 600}, resp.PacesSecs)
 
 	require.Len(t, resp.Adjustments, 2)
@@ -339,6 +340,7 @@ func TestGetProfileNoForecast(t *testing.T) {
 	rec := send(t, db, "GET", "/profiles/"+p.ID, "")
 	require.Equal(t, http.StatusOK, rec.Code)
 	assert.Contains(t, rec.Body.String(), `"blocks":[]`)
+	assert.Contains(t, rec.Body.String(), `"forecast_at":null`)
 }
 
 func TestGetProfileForecastError(t *testing.T) {
