@@ -192,7 +192,7 @@ function zoneName(zone) {
 
 function showAlertTime() {
 	// Without a time zone, the time is the server's default and nobody chose it.
-	$("alert-time").value = profile.timezone ? profile.notify_at : "20:00";
+	$("alert-time").value = profile.timezone ? profile.notify_at : "06:00";
 	$("alert-zone").textContent = zoneName(profile.timezone || browserZone);
 	updateSaveTime();
 }
