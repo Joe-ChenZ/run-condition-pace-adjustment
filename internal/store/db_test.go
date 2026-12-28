@@ -28,11 +28,17 @@ func testHours(temps ...float64) []pace.ForecastHour {
 	return hours
 }
 
-// testDB returns a temporary database with the tables from schema.sql.
+// testDB returns a temporary database with two cities: Houston has ID 1 and
+// Austin has ID 2.
 func testDB(t *testing.T) *pgxpool.Pool {
 	t.Helper()
 	pool := testdb.New(t)
 	require.NoError(t, CreateTables(t.Context(), pool))
+	_, err := pool.Exec(t.Context(), `
+		INSERT INTO cities (name, state, lat, lon, timezone) VALUES
+			('Houston', 'TX', 29.76, -95.37, 'America/Chicago'),
+			('Austin', 'TX', 30.27, -97.74, 'America/Chicago')`)
+	require.NoError(t, err)
 	return pool
 }
 
@@ -123,4 +129,60 @@ func TestLoadForecastsErrors(t *testing.T) {
 			assert.ErrorContains(t, err, tt.wantErr)
 		})
 	}
+}
+
+func TestGetCity(t *testing.T) {
+	db := testDB(t)
+
+	got, err := GetCity(t.Context(), db, 2)
+	require.NoError(t, err)
+	want := City{ID: 2, Name: "Austin", State: "TX", Lat: 30.27, Lon: -97.74, Timezone: "America/Chicago"}
+	assert.Equal(t, want, got)
+
+	_, err = GetCity(t.Context(), db, 999)
+	assert.ErrorContains(t, err, "get city 999")
+}
+
+func TestAddCities(t *testing.T) {
+	db := testDB(t) // already has Houston and Austin
+	count := func() (n int) {
+		require.NoError(t, db.QueryRow(t.Context(), `SELECT count(*) FROM cities`).Scan(&n))
+		return n
+	}
+
+	require.NoError(t, AddCities(t.Context(), db))
+	added := count()
+	assert.Greater(t, added, 3000)
+
+	// Every start runs it again, so it must not add anything twice.
+	require.NoError(t, AddCities(t.Context(), db))
+	assert.Equal(t, added, count())
+
+	// Check one city, in case the columns are mixed up.
+	var c City
+	err := db.QueryRow(t.Context(), `
+		SELECT name, state, lat, lon, timezone FROM cities WHERE name = 'Austin' AND state = 'MN'`).
+		Scan(&c.Name, &c.State, &c.Lat, &c.Lon, &c.Timezone)
+	require.NoError(t, err)
+	assert.Equal(t, City{Name: "Austin", State: "MN", Lat: 43.6666, Lon: -92.9746, Timezone: "America/Chicago"}, c)
+
+	// Go must know every time zone, or the profile can't show its paces.
+	rows, err := db.Query(t.Context(), `SELECT DISTINCT timezone FROM cities`)
+	require.NoError(t, err)
+	zones, err := pgx.CollectRows(rows, pgx.RowTo[string])
+	require.NoError(t, err)
+	for _, zone := range zones {
+		_, err := time.LoadLocation(zone)
+		assert.NoError(t, err)
+	}
+}
+
+func TestSameCityNameInTwoStates(t *testing.T) {
+	db := testDB(t) // already has Austin, TX
+	insert := `INSERT INTO cities (name, state, lat, lon, timezone) VALUES ('Austin', $1, 43.67, -92.97, 'America/Chicago')`
+
+	_, err := db.Exec(t.Context(), insert, "MN")
+	assert.NoError(t, err)
+	_, err = db.Exec(t.Context(), insert, "TX")
+	assert.Error(t, err)
 }

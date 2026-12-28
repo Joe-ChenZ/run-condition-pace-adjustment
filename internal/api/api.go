@@ -2,23 +2,28 @@
 package api
 
 import (
+	"context"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"log/slog"
 	"net/http"
+	"time"
 
 	"github.com/jackc/pgx/v5/pgxpool"
 
+	"github.com/Joe-ChenZ/run-condition-pace-adjustment/internal/pace"
 	"github.com/Joe-ChenZ/run-condition-pace-adjustment/internal/store"
 )
 
 type app struct {
-	pool *pgxpool.Pool
+	pool   *pgxpool.Pool
+	client store.Forecaster
 }
 
 // Handler returns every route of the program.
-func Handler(pool *pgxpool.Pool) http.Handler {
-	a := &app{pool: pool}
+func Handler(pool *pgxpool.Pool, client store.Forecaster) http.Handler {
+	a := &app{pool: pool, client: client}
 	mux := http.NewServeMux()
 	mux.HandleFunc("POST /profiles", a.createProfile)
 	mux.HandleFunc("GET /profiles/{id}", a.getProfile)
@@ -38,6 +43,24 @@ type profileResponse struct {
 	ID        string `json:"id"`
 	CityID    int    `json:"city_id"`
 	PacesSecs []int  `json:"paces_secs"`
+
+	City        string         `json:"city"`
+	Adjustments []adjustedPace `json:"adjustments"`
+}
+
+// adjustedPace is one target pace and what it becomes over the next 24 hours.
+type adjustedPace struct {
+	TargetSecs int         `json:"target_secs"`
+	Blocks     []paceBlock `json:"blocks"`
+}
+
+// paceBlock is a run of hours with the same adjusted pace.
+type paceBlock struct {
+	Start    time.Time `json:"start"`
+	End      time.Time `json:"end"` // the start of the last hour
+	FastSecs int       `json:"fast_secs"`
+	SlowSecs int       `json:"slow_secs"`
+	TooHot   bool      `json:"too_hot"`
 }
 
 func (r profileRequest) validate() error {
@@ -77,11 +100,23 @@ func (a *app) createProfile(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "something went wrong", http.StatusInternalServerError)
 		return
 	}
+	a.ensureForecast(r.Context(), req.CityID)
 
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(http.StatusCreated)
 	if err := json.NewEncoder(w).Encode(map[string]string{"id": p.ID}); err != nil {
 		slog.Error("write response", "error", err)
+	}
+}
+
+// ensureForecast gets the forecast for a city that was just picked, if it isn't
+// saved yet. A failure is only logged: the profile is already saved, and the
+// hourly job tries again.
+func (a *app) ensureForecast(ctx context.Context, cityID int) {
+	ctx, cancel := context.WithTimeout(ctx, 5*time.Second) // the user is waiting
+	defer cancel()
+	if err := store.EnsureForecast(ctx, a.pool, a.client, cityID); err != nil {
+		slog.Error("ensure forecast", "error", err)
 	}
 }
 
@@ -97,11 +132,63 @@ func (a *app) getProfile(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	resp, err := a.withAdjustments(r.Context(), p)
+	if err != nil {
+		slog.Error("adjust paces", "error", err)
+		http.Error(w, "something went wrong", http.StatusInternalServerError)
+		return
+	}
+
 	w.Header().Set("Content-Type", "application/json")
-	w.WriteHeader(http.StatusOK)
-	if err := json.NewEncoder(w).Encode(profileResponse{p.ID, p.CityID, p.PacesSecs}); err != nil {
+	if err := json.NewEncoder(w).Encode(resp); err != nil {
 		slog.Error("write response", "error", err)
 	}
+}
+
+// withAdjustments adds the adjusted paces for the next 24 hours to a profile.
+func (a *app) withAdjustments(ctx context.Context, p store.Profile) (profileResponse, error) {
+	city, err := store.GetCity(ctx, a.pool, p.CityID)
+	if err != nil {
+		return profileResponse{}, err
+	}
+	loc, err := time.LoadLocation(city.Timezone)
+	if err != nil {
+		return profileResponse{}, fmt.Errorf("time zone of %s: %w", city, err)
+	}
+	from := time.Now().Truncate(time.Hour)
+	hours, err := store.LoadForecasts(ctx, a.pool, p.CityID, from, from.Add(24*time.Hour))
+	if err != nil {
+		return profileResponse{}, err
+	}
+
+	resp := profileResponse{ID: p.ID, CityID: p.CityID, City: city.String(), PacesSecs: p.PacesSecs}
+	for _, secs := range p.PacesSecs {
+		adjusted, err := adjust(secs, hours, loc)
+		if err != nil {
+			return profileResponse{}, err
+		}
+		resp.Adjustments = append(resp.Adjustments, adjusted)
+	}
+	return resp, nil
+}
+
+func adjust(targetSecs int, hours []pace.ForecastHour, loc *time.Location) (adjustedPace, error) {
+	target := time.Duration(targetSecs) * time.Second
+	blocks, err := pace.Group(pace.Range{Fast: target, Slow: target}, hours)
+	if err != nil {
+		return adjustedPace{}, err
+	}
+	out := adjustedPace{TargetSecs: targetSecs, Blocks: []paceBlock{}} // [] and not null in the JSON
+	for _, b := range blocks {
+		out.Blocks = append(out.Blocks, paceBlock{
+			Start:    b.Start.In(loc),
+			End:      b.End.In(loc),
+			FastSecs: int(b.Pace.Fast.Round(time.Second).Seconds()),
+			SlowSecs: int(b.Pace.Slow.Round(time.Second).Seconds()),
+			TooHot:   b.TooHot,
+		})
+	}
+	return out, nil
 }
 
 func (a *app) deleteProfile(w http.ResponseWriter, r *http.Request) {
@@ -145,6 +232,7 @@ func (a *app) updateProfile(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "something went wrong", http.StatusInternalServerError)
 		return
 	}
+	a.ensureForecast(r.Context(), req.CityID)
 
 	w.WriteHeader(http.StatusOK)
 }

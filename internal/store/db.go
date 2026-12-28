@@ -36,19 +36,41 @@ func CreateTables(ctx context.Context, pool *pgxpool.Pool) error {
 	return nil
 }
 
-type city struct {
+type City struct {
 	ID       int
 	Name     string
+	State    string // such as TX
 	Lat, Lon float64
 	Timezone string
 }
 
-func listCities(ctx context.Context, pool *pgxpool.Pool) ([]city, error) {
-	rows, err := pool.Query(ctx, `SELECT id, name, lat, lon, timezone FROM cities`)
+// String returns the name with the state, such as "Austin, TX", because
+// several states have an Austin.
+func (c City) String() string {
+	return c.Name + ", " + c.State
+}
+
+// citiesInUse returns the cities that at least one profile uses.
+func citiesInUse(ctx context.Context, pool *pgxpool.Pool) ([]City, error) {
+	rows, err := pool.Query(ctx, `
+		SELECT id, name, state, lat, lon, timezone FROM cities
+		WHERE id IN (SELECT city_id FROM profiles)
+		ORDER BY id`)
 	if err != nil {
 		return nil, fmt.Errorf("query cities: %w", err)
 	}
-	return pgx.CollectRows(rows, pgx.RowToStructByPos[city])
+	return pgx.CollectRows(rows, pgx.RowToStructByPos[City])
+}
+
+// GetCity returns one city.
+func GetCity(ctx context.Context, pool *pgxpool.Pool, id int) (City, error) {
+	var c City
+	err := pool.QueryRow(ctx, `SELECT id, name, state, lat, lon, timezone FROM cities WHERE id = $1`, id).
+		Scan(&c.ID, &c.Name, &c.State, &c.Lat, &c.Lon, &c.Timezone)
+	if err != nil {
+		return City{}, fmt.Errorf("get city %d: %w", id, err)
+	}
+	return c, nil
 }
 
 const upsertForecast = `
@@ -68,9 +90,14 @@ func saveForecasts(ctx context.Context, pool *pgxpool.Pool, cityID int, hours []
 	return nil
 }
 
-// LoadForecasts returns a city's hours in order, starting at from and stopping
-// before to.
-func LoadForecasts(ctx context.Context, pool *pgxpool.Pool, cityID int, from time.Time, to time.Time) ([]pace.ForecastHour, error) {
+// LoadForecasts returns a city's hours in order, starting at from and stopping before to.
+func LoadForecasts(
+	ctx context.Context,
+	pool *pgxpool.Pool,
+	cityID int,
+	from time.Time,
+	to time.Time,
+) ([]pace.ForecastHour, error) {
 	query := `
 	SELECT start_time, temp_f, dew_point_f
 	FROM hourly_forecasts

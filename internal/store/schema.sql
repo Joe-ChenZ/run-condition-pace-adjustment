@@ -2,10 +2,12 @@
 
 CREATE TABLE IF NOT EXISTS cities (
 	id       INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-	name     TEXT NOT NULL UNIQUE,
+	name     TEXT NOT NULL,
+	state    TEXT NOT NULL, -- such as TX
 	lat      DOUBLE PRECISION NOT NULL,
 	lon      DOUBLE PRECISION NOT NULL,
-	timezone TEXT NOT NULL -- such as America/Chicago
+	timezone TEXT NOT NULL, -- such as America/Chicago
+	UNIQUE (name, state)
 );
 
 CREATE TABLE IF NOT EXISTS hourly_forecasts (
@@ -25,9 +27,5 @@ CREATE TABLE IF NOT EXISTS profiles (
 	paces_secs    INTEGER[] NOT NULL -- target paces, seconds per mile
 );
 
-
--- default cities 
-INSERT INTO cities (name, lat, lon, timezone) VALUES
-	('houston', 29.76, -95.37, 'America/Chicago'),
-	('austin', 30.27, -97.74, 'America/Chicago')
-ON CONFLICT (name) DO NOTHING;
+-- For finding the cities in use without reading every profile.
+CREATE INDEX IF NOT EXISTS profiles_city_id ON profiles (city_id);

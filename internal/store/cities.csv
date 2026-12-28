@@ -1,0 +1,3412 @@
+name,state,lat,lon,timezone
+Anchorage,AK,61.2181,-149.9003,America/Anchorage
+Badger,AK,64.8000,-147.5333,America/Anchorage
+Eagle River,AK,61.3214,-149.5678,America/Anchorage
+Fairbanks,AK,64.8378,-147.7164,America/Anchorage
+Juneau,AK,58.3019,-134.4197,America/Juneau
+Alabaster,AL,33.2443,-86.8164,America/Chicago
+Albertville,AL,34.2678,-86.2088,America/Chicago
+Anniston,AL,33.6598,-85.8316,America/Chicago
+Athens,AL,34.8024,-86.9722,America/Chicago
+Auburn,AL,32.6099,-85.4808,America/Chicago
+Bessemer,AL,33.4018,-86.9544,America/Chicago
+Birmingham,AL,33.5207,-86.8025,America/Chicago
+Center Point,AL,33.6457,-86.6836,America/Chicago
+Cullman,AL,34.1748,-86.8436,America/Chicago
+Daphne,AL,30.6035,-87.9036,America/Chicago
+Decatur,AL,34.6059,-86.9833,America/Chicago
+Dixiana,AL,33.7402,-86.6494,America/Chicago
+Dothan,AL,31.2232,-85.3905,America/Chicago
+East Florence,AL,34.8095,-87.6495,America/Chicago
+Enterprise,AL,31.3152,-85.8552,America/Chicago
+Fairhope,AL,30.5230,-87.9033,America/Chicago
+Florence,AL,34.7998,-87.6773,America/Chicago
+Foley,AL,30.4066,-87.6836,America/Chicago
+Gadsden,AL,34.0143,-86.0064,America/Chicago
+Helena,AL,33.2962,-86.8436,America/Chicago
+Homewood,AL,33.4718,-86.8008,America/Chicago
+Hoover,AL,33.4054,-86.8114,America/Chicago
+Hueytown,AL,33.4512,-86.9967,America/Chicago
+Huntsville,AL,34.7304,-86.5859,America/Chicago
+Madison,AL,34.6993,-86.7483,America/Chicago
+Millbrook,AL,32.4799,-86.3619,America/Chicago
+Mobile,AL,30.6944,-88.0430,America/Chicago
+Montgomery,AL,32.3668,-86.3000,America/Chicago
+Mountain Brook,AL,33.5009,-86.7522,America/Chicago
+Northport,AL,33.2290,-87.5772,America/Chicago
+Opelika,AL,32.6454,-85.3783,America/Chicago
+Oxford,AL,33.6143,-85.8350,America/Chicago
+Pelham,AL,33.2857,-86.8100,America/Chicago
+Phenix City,AL,32.4710,-85.0008,America/New_York
+Prattville,AL,32.4640,-86.4597,America/Chicago
+Prichard,AL,30.7388,-88.0789,America/Chicago
+Selma,AL,32.4074,-87.0211,America/Chicago
+Talladega,AL,33.4359,-86.1058,America/Chicago
+Tillmans Corner,AL,30.5890,-88.1820,America/Chicago
+Troy,AL,31.8088,-85.9699,America/Chicago
+Trussville,AL,33.6198,-86.6089,America/Chicago
+Tuscaloosa,AL,33.2098,-87.5692,America/Chicago
+Vestavia Hills,AL,33.4487,-86.7878,America/Chicago
+Bella Vista,AR,36.4807,-94.2713,America/Chicago
+Benton,AR,34.5645,-92.5868,America/Chicago
+Bentonville,AR,36.3728,-94.2088,America/Chicago
+Bryant,AR,34.5959,-92.4891,America/Chicago
+Cabot,AR,34.9745,-92.0165,America/Chicago
+Conway,AR,35.0887,-92.4421,America/Chicago
+El Dorado,AR,33.2076,-92.6663,America/Chicago
+Fayetteville,AR,36.0626,-94.1574,America/Chicago
+Fort Smith,AR,35.3859,-94.3986,America/Chicago
+Hot Springs,AR,34.5037,-93.0552,America/Chicago
+Jacksonville,AR,34.8662,-92.1102,America/Chicago
+Jonesboro,AR,35.8423,-90.7043,America/Chicago
+Little Rock,AR,34.7465,-92.2896,America/Chicago
+Maumelle,AR,34.8668,-92.4043,America/Chicago
+North Little Rock,AR,34.7695,-92.2671,America/Chicago
+Paragould,AR,36.0584,-90.4973,America/Chicago
+Pine Bluff,AR,34.2284,-92.0032,America/Chicago
+Rogers,AR,36.3320,-94.1185,America/Chicago
+Russellville,AR,35.2784,-93.1338,America/Chicago
+Searcy,AR,35.2506,-91.7362,America/Chicago
+Sherwood,AR,34.8151,-92.2243,America/Chicago
+Siloam Springs,AR,36.1881,-94.5405,America/Chicago
+Springdale,AR,36.1867,-94.1288,America/Chicago
+Texarkana,AR,33.4418,-94.0377,America/Chicago
+Van Buren,AR,35.4368,-94.3483,America/Chicago
+West Memphis,AR,35.1465,-90.1845,America/Chicago
+Ahwatukee Foothills,AZ,33.3417,-111.9840,America/Phoenix
+Alhambra,AZ,33.4984,-112.1343,America/Phoenix
+Anthem,AZ,33.8600,-112.1120,America/Phoenix
+Apache Junction,AZ,33.4151,-111.5496,America/Phoenix
+Avondale,AZ,33.4356,-112.3496,America/Phoenix
+Buckeye,AZ,33.3703,-112.5838,America/Phoenix
+Bullhead City,AZ,35.1478,-114.5683,America/Phoenix
+Casa Grande,AZ,32.8795,-111.7574,America/Phoenix
+Casas Adobes,AZ,32.3234,-110.9951,America/Phoenix
+Catalina Foothills,AZ,32.2978,-110.9187,America/Phoenix
+Central City,AZ,33.4400,-112.0580,America/Phoenix
+Chandler,AZ,33.3062,-111.8413,America/Phoenix
+Deer Valley,AZ,33.6839,-112.1349,America/Phoenix
+Douglas,AZ,31.3446,-109.5453,America/Phoenix
+Drexel Heights,AZ,32.1412,-111.0284,America/Phoenix
+El Mirage,AZ,33.6131,-112.3246,America/Phoenix
+Eloy,AZ,32.7559,-111.5548,America/Phoenix
+Encanto,AZ,33.4794,-112.0782,America/Phoenix
+Flagstaff,AZ,35.1981,-111.6513,America/Phoenix
+Florence,AZ,33.0314,-111.3873,America/Phoenix
+Flowing Wells,AZ,32.2940,-111.0098,America/Phoenix
+Fortuna Foothills,AZ,32.6578,-114.4119,America/Phoenix
+Fountain Hills,AZ,33.6117,-111.7174,America/Phoenix
+Gilbert,AZ,33.3528,-111.7890,America/Phoenix
+Glendale,AZ,33.5386,-112.1860,America/Phoenix
+Goodyear,AZ,33.4353,-112.3582,America/Phoenix
+Green Valley,AZ,31.8543,-110.9937,America/Phoenix
+Kingman,AZ,35.1894,-114.0530,America/Phoenix
+Lake Havasu City,AZ,34.4839,-114.3225,America/Phoenix
+Marana,AZ,32.4367,-111.2254,America/Phoenix
+Maricopa,AZ,33.0581,-112.0476,America/Phoenix
+Maryvale,AZ,33.5020,-112.1776,America/Phoenix
+Mesa,AZ,33.4223,-111.8226,America/Phoenix
+Nogales,AZ,31.3404,-110.9343,America/Phoenix
+Oro Valley,AZ,32.3909,-110.9665,America/Phoenix
+Payson,AZ,34.2309,-111.3251,America/Phoenix
+Peoria,AZ,33.5806,-112.2374,America/Phoenix
+Phoenix,AZ,33.4484,-112.0740,America/Phoenix
+Prescott,AZ,34.5400,-112.4685,America/Phoenix
+Prescott Valley,AZ,34.6100,-112.3157,America/Phoenix
+Queen Creek,AZ,33.2487,-111.6343,America/Phoenix
+Rio Rico,AZ,31.4715,-110.9765,America/Phoenix
+Sahuarita,AZ,31.9576,-110.9557,America/Phoenix
+San Luis,AZ,32.4870,-114.7822,America/Phoenix
+San Tan Valley,AZ,33.1911,-111.5280,America/Phoenix
+Scottsdale,AZ,33.5092,-111.8990,America/Phoenix
+Sierra Vista,AZ,31.5545,-110.3037,America/Phoenix
+Somerton,AZ,32.5964,-114.7097,America/Phoenix
+Sun City,AZ,33.5975,-112.2718,America/Phoenix
+Sun City West,AZ,33.6620,-112.3413,America/Phoenix
+Surprise,AZ,33.6306,-112.3332,America/Phoenix
+Tanque Verde,AZ,32.2517,-110.7373,America/Phoenix
+Tempe,AZ,33.4148,-111.9093,America/Phoenix
+Tempe Junction,AZ,33.4142,-111.9435,America/Phoenix
+Tucson,AZ,32.2217,-110.9265,America/Phoenix
+Yuma,AZ,32.7253,-114.6244,America/Phoenix
+Adelanto,CA,34.5828,-117.4092,America/Los_Angeles
+Agoura,CA,34.1431,-118.7379,America/Los_Angeles
+Agoura Hills,CA,34.1364,-118.7745,America/Los_Angeles
+Agua Caliente,CA,38.3241,-122.4880,America/Los_Angeles
+Alameda,CA,37.7710,-122.2609,America/Los_Angeles
+Albany,CA,37.8869,-122.2977,America/Los_Angeles
+Alhambra,CA,34.0953,-118.1270,America/Los_Angeles
+Aliso Viejo,CA,33.5650,-117.7271,America/Los_Angeles
+Altadena,CA,34.1897,-118.1312,America/Los_Angeles
+Alum Rock,CA,37.3661,-121.8272,America/Los_Angeles
+American Canyon,CA,38.1749,-122.2608,America/Los_Angeles
+Anaheim,CA,33.8353,-117.9145,America/Los_Angeles
+Antelope,CA,38.7082,-121.3299,America/Los_Angeles
+Antioch,CA,38.0049,-121.8058,America/Los_Angeles
+Apple Valley,CA,34.5008,-117.1859,America/Los_Angeles
+Arcadia,CA,34.1397,-118.0353,America/Los_Angeles
+Arcata,CA,40.8665,-124.0828,America/Los_Angeles
+Arden-Arcade,CA,38.6025,-121.3785,America/Los_Angeles
+Arroyo Grande,CA,35.1186,-120.5907,America/Los_Angeles
+Artesia,CA,33.8659,-118.0831,America/Los_Angeles
+Arvin,CA,35.2091,-118.8284,America/Los_Angeles
+Ashland,CA,37.6947,-122.1138,America/Los_Angeles
+Atascadero,CA,35.4894,-120.6707,America/Los_Angeles
+Atwater,CA,37.3477,-120.6091,America/Los_Angeles
+Atwater Village,CA,34.1164,-118.2565,America/Los_Angeles
+Avocado Heights,CA,34.0361,-117.9912,America/Los_Angeles
+Azusa,CA,34.1336,-117.9076,America/Los_Angeles
+Bakersfield,CA,35.3733,-119.0187,America/Los_Angeles
+Baldwin Park,CA,34.0853,-117.9609,America/Los_Angeles
+Banning,CA,33.9256,-116.8764,America/Los_Angeles
+Barstow,CA,34.8986,-117.0228,America/Los_Angeles
+Barstow Heights,CA,34.8697,-117.0562,America/Los_Angeles
+Bay Point,CA,38.0291,-121.9616,America/Los_Angeles
+Bayside,CA,40.8424,-124.0637,America/Los_Angeles
+Bayview-Hunters Point,CA,37.7285,-122.3811,America/Los_Angeles
+Beaumont,CA,33.9295,-116.9772,America/Los_Angeles
+Bell,CA,33.9775,-118.1870,America/Los_Angeles
+Bell Gardens,CA,33.9653,-118.1515,America/Los_Angeles
+Bellflower,CA,33.8817,-118.1170,America/Los_Angeles
+Belmont,CA,37.5202,-122.2758,America/Los_Angeles
+Benicia,CA,38.0494,-122.1586,America/Los_Angeles
+Berkeley,CA,37.8716,-122.2728,America/Los_Angeles
+Beverly Hills,CA,34.0736,-118.4004,America/Los_Angeles
+Bloomington,CA,34.0703,-117.3959,America/Los_Angeles
+Blythe,CA,33.6103,-114.5964,America/Los_Angeles
+Bostonia,CA,32.8130,-116.9440,America/Los_Angeles
+Boyle Heights,CA,34.0339,-118.2053,America/Los_Angeles
+Brawley,CA,32.9787,-115.5303,America/Los_Angeles
+Brea,CA,33.9167,-117.9001,America/Los_Angeles
+Brentwood,CA,37.9319,-121.6958,America/Los_Angeles
+Buena Park,CA,33.8675,-117.9981,America/Los_Angeles
+Burbank,CA,34.1808,-118.3090,America/Los_Angeles
+Burlingame,CA,37.5841,-122.3661,America/Los_Angeles
+Calabasas,CA,34.1578,-118.6384,America/Los_Angeles
+Calexico,CA,32.6790,-115.4989,America/Los_Angeles
+Camarillo,CA,34.2164,-119.0376,America/Los_Angeles
+Cameron Park,CA,38.6688,-120.9872,America/Los_Angeles
+Campbell,CA,37.2872,-121.9500,America/Los_Angeles
+Canoga Park,CA,34.2011,-118.5981,America/Los_Angeles
+Canyon Country,CA,34.4233,-118.4720,America/Los_Angeles
+Carlsbad,CA,33.1581,-117.3506,America/Los_Angeles
+Carmichael,CA,38.6171,-121.3283,America/Los_Angeles
+Carson,CA,33.8314,-118.2820,America/Los_Angeles
+Casa de Oro-Mount Helix,CA,32.7640,-116.9688,America/Los_Angeles
+Castaic,CA,34.4889,-118.6229,America/Los_Angeles
+Castro Valley,CA,37.6941,-122.0863,America/Los_Angeles
+Cathedral City,CA,33.7797,-116.4653,America/Los_Angeles
+Ceres,CA,37.5949,-120.9577,America/Los_Angeles
+Cerritos,CA,33.8584,-118.0648,America/Los_Angeles
+Chatsworth,CA,34.2572,-118.6012,America/Los_Angeles
+Chico,CA,39.7285,-121.8375,America/Los_Angeles
+Chinatown,CA,37.7966,-122.4086,America/Los_Angeles
+Chino,CA,34.0122,-117.6889,America/Los_Angeles
+Chino Hills,CA,33.9938,-117.7589,America/Los_Angeles
+Chowchilla,CA,37.1230,-120.2602,America/Los_Angeles
+Chula Vista,CA,32.6401,-117.0842,America/Los_Angeles
+Citrus Heights,CA,38.7071,-121.2811,America/Los_Angeles
+Claremont,CA,34.0967,-117.7198,America/Los_Angeles
+Clearlake,CA,38.9582,-122.6264,America/Los_Angeles
+Clovis,CA,36.8252,-119.7029,America/Los_Angeles
+Coachella,CA,33.6803,-116.1739,America/Los_Angeles
+Coalinga,CA,36.1397,-120.3602,America/Los_Angeles
+Colton,CA,34.0739,-117.3136,America/Los_Angeles
+Compton,CA,33.8959,-118.2201,America/Los_Angeles
+Concord,CA,37.9780,-122.0311,America/Los_Angeles
+Corcoran,CA,36.0980,-119.5604,America/Los_Angeles
+Corona,CA,33.8753,-117.5664,America/Los_Angeles
+Coronado,CA,32.6859,-117.1831,America/Los_Angeles
+Costa Mesa,CA,33.6411,-117.9187,America/Los_Angeles
+Covina,CA,34.0900,-117.8903,America/Los_Angeles
+Cudahy,CA,33.9606,-118.1853,America/Los_Angeles
+Culver City,CA,34.0211,-118.3965,America/Los_Angeles
+Cupertino,CA,37.3230,-122.0322,America/Los_Angeles
+Cypress,CA,33.8170,-118.0373,America/Los_Angeles
+Daly City,CA,37.7058,-122.4619,America/Los_Angeles
+Dana Point,CA,33.4670,-117.6981,America/Los_Angeles
+Danville,CA,37.8216,-122.0000,America/Los_Angeles
+Davis,CA,38.5449,-121.7405,America/Los_Angeles
+Delano,CA,35.7688,-119.2471,America/Los_Angeles
+Desert Hot Springs,CA,33.9617,-116.5035,America/Los_Angeles
+Diamond Bar,CA,34.0286,-117.8103,America/Los_Angeles
+Dinuba,CA,36.5433,-119.3871,America/Los_Angeles
+Dixon,CA,38.4455,-121.8233,America/Los_Angeles
+Downey,CA,33.9400,-118.1326,America/Los_Angeles
+Duarte,CA,34.1394,-117.9773,America/Los_Angeles
+Dublin,CA,37.7022,-121.9358,America/Los_Angeles
+East Hemet,CA,33.7400,-116.9389,America/Los_Angeles
+East Los Angeles,CA,34.0239,-118.1720,America/Los_Angeles
+East Palo Alto,CA,37.4688,-122.1411,America/Los_Angeles
+East Rancho Dominguez,CA,33.8981,-118.1954,America/Los_Angeles
+Eastvale,CA,33.9636,-117.5642,America/Los_Angeles
+Echo Park,CA,34.0781,-118.2607,America/Los_Angeles
+El Cajon,CA,32.7948,-116.9625,America/Los_Angeles
+El Camino Real,CA,33.6966,-117.7767,America/Los_Angeles
+El Centro,CA,32.7920,-115.5631,America/Los_Angeles
+El Cerrito,CA,37.9158,-122.3116,America/Los_Angeles
+El Dorado Hills,CA,38.6857,-121.0822,America/Los_Angeles
+El Monte,CA,34.0686,-118.0276,America/Los_Angeles
+El Segundo,CA,33.9192,-118.4165,America/Los_Angeles
+Elk Grove,CA,38.4088,-121.3716,America/Los_Angeles
+Encinitas,CA,33.0370,-117.2920,America/Los_Angeles
+Encino,CA,34.1592,-118.5012,America/Los_Angeles
+Escondido,CA,33.1192,-117.0864,America/Los_Angeles
+Eureka,CA,40.8021,-124.1637,America/Los_Angeles
+Fair Oaks,CA,38.6446,-121.2722,America/Los_Angeles
+Fairfield,CA,38.2494,-122.0400,America/Los_Angeles
+Fallbrook,CA,33.3764,-117.2511,America/Los_Angeles
+Fillmore,CA,34.3992,-118.9181,America/Los_Angeles
+Florence-Graham,CA,33.9677,-118.2444,America/Los_Angeles
+Florin,CA,38.4960,-121.4088,America/Los_Angeles
+Folsom,CA,38.6780,-121.1761,America/Los_Angeles
+Fontana,CA,34.0922,-117.4351,America/Los_Angeles
+Foothill Farms,CA,38.6788,-121.3511,America/Los_Angeles
+Foster City,CA,37.5585,-122.2711,America/Los_Angeles
+Fountain Valley,CA,33.7092,-117.9537,America/Los_Angeles
+Fremont,CA,37.5483,-121.9886,America/Los_Angeles
+Fresno,CA,36.7477,-119.7724,America/Los_Angeles
+Fullerton,CA,33.8703,-117.9253,America/Los_Angeles
+Galt,CA,38.2546,-121.2999,America/Los_Angeles
+Garden Grove,CA,33.7739,-117.9415,America/Los_Angeles
+Gardena,CA,33.8884,-118.3090,America/Los_Angeles
+Gilroy,CA,37.0058,-121.5683,America/Los_Angeles
+Glen Avon,CA,34.0117,-117.4848,America/Los_Angeles
+Glendale,CA,34.1425,-118.2551,America/Los_Angeles
+Glendora,CA,34.1361,-117.8653,America/Los_Angeles
+Goleta,CA,34.4358,-119.8276,America/Los_Angeles
+Granite Bay,CA,38.7632,-121.1638,America/Los_Angeles
+Greenfield,CA,36.3208,-121.2438,America/Los_Angeles
+Hacienda Heights,CA,33.9931,-117.9687,America/Los_Angeles
+Hanford,CA,36.3274,-119.6457,America/Los_Angeles
+Hawthorne,CA,33.9164,-118.3526,America/Los_Angeles
+Hayward,CA,37.6688,-122.0808,America/Los_Angeles
+Hemet,CA,33.7476,-116.9731,America/Los_Angeles
+Hercules,CA,38.0171,-122.2886,America/Los_Angeles
+Hermosa Beach,CA,33.8622,-118.3995,America/Los_Angeles
+Hesperia,CA,34.4264,-117.3009,America/Los_Angeles
+Highland,CA,34.1283,-117.2087,America/Los_Angeles
+Hollister,CA,36.8524,-121.4016,America/Los_Angeles
+Hollywood,CA,34.0983,-118.3267,America/Los_Angeles
+Huntington Beach,CA,33.6603,-117.9992,America/Los_Angeles
+Huntington Park,CA,33.9817,-118.2251,America/Los_Angeles
+Imperial,CA,32.8475,-115.5694,America/Los_Angeles
+Imperial Beach,CA,32.5839,-117.1131,America/Los_Angeles
+Indio,CA,33.7207,-116.2168,America/Los_Angeles
+Inglewood,CA,33.9617,-118.3531,America/Los_Angeles
+Irvine,CA,33.6695,-117.8231,America/Los_Angeles
+Isla Vista,CA,34.4133,-119.8610,America/Los_Angeles
+Jurupa Valley,CA,33.9925,-117.5164,America/Los_Angeles
+Koreatown,CA,34.0578,-118.3009,America/Los_Angeles
+La Cañada Flintridge,CA,34.1992,-118.1878,America/Los_Angeles
+La Crescenta-Montrose,CA,34.2322,-118.2353,America/Los_Angeles
+La Habra,CA,33.9320,-117.9462,America/Los_Angeles
+La Jolla,CA,32.8473,-117.2742,America/Los_Angeles
+La Mesa,CA,32.7678,-117.0231,America/Los_Angeles
+La Mirada,CA,33.9172,-118.0120,America/Los_Angeles
+La Palma,CA,33.8464,-118.0467,America/Los_Angeles
+La Presa,CA,32.7081,-116.9972,America/Los_Angeles
+La Puente,CA,34.0200,-117.9495,America/Los_Angeles
+La Quinta,CA,33.6634,-116.3100,America/Los_Angeles
+La Verne,CA,34.1008,-117.7678,America/Los_Angeles
+Ladera Ranch,CA,33.5709,-117.6356,America/Los_Angeles
+Lafayette,CA,37.8858,-122.1180,America/Los_Angeles
+Laguna,CA,38.4210,-121.4238,America/Los_Angeles
+Laguna Beach,CA,33.5423,-117.7831,America/Los_Angeles
+Laguna Hills,CA,33.6125,-117.7128,America/Los_Angeles
+Laguna Niguel,CA,33.5225,-117.7075,America/Los_Angeles
+Laguna Woods,CA,33.6103,-117.7253,America/Los_Angeles
+Lake Elsinore,CA,33.6681,-117.3273,America/Los_Angeles
+Lake Forest,CA,33.6470,-117.6892,America/Los_Angeles
+Lakeside,CA,32.8573,-116.9223,America/Los_Angeles
+Lakewood,CA,33.8536,-118.1340,America/Los_Angeles
+Lamont,CA,35.2597,-118.9143,America/Los_Angeles
+Lancaster,CA,34.6980,-118.1367,America/Los_Angeles
+Lathrop,CA,37.8227,-121.2766,America/Los_Angeles
+Lawndale,CA,33.8872,-118.3526,America/Los_Angeles
+Lemon Grove,CA,32.7426,-117.0314,America/Los_Angeles
+Lemoore,CA,36.3008,-119.7829,America/Los_Angeles
+Lennox,CA,33.9381,-118.3526,America/Los_Angeles
+Lincoln,CA,38.8916,-121.2930,America/Los_Angeles
+Linda,CA,39.1277,-121.5508,America/Los_Angeles
+Live Oak,CA,36.9836,-121.9805,America/Los_Angeles
+Livermore,CA,37.6819,-121.7680,America/Los_Angeles
+Lodi,CA,38.1302,-121.2725,America/Los_Angeles
+Loma Linda,CA,34.0483,-117.2612,America/Los_Angeles
+Lomita,CA,33.7922,-118.3151,America/Los_Angeles
+Lompoc,CA,34.6392,-120.4579,America/Los_Angeles
+Long Beach,CA,33.7670,-118.1892,America/Los_Angeles
+Los Altos,CA,37.3852,-122.1141,America/Los_Angeles
+Los Angeles,CA,34.0522,-118.2437,America/Los_Angeles
+Los Banos,CA,37.0583,-120.8499,America/Los_Angeles
+Los Gatos,CA,37.2266,-121.9747,America/Los_Angeles
+Lynwood,CA,33.9303,-118.2115,America/Los_Angeles
+Madera,CA,36.9613,-120.0607,America/Los_Angeles
+Manhattan Beach,CA,33.8847,-118.4109,America/Los_Angeles
+Manteca,CA,37.7974,-121.2160,America/Los_Angeles
+Marina,CA,36.6844,-121.8022,America/Los_Angeles
+Martinez,CA,38.0194,-122.1341,America/Los_Angeles
+Maywood,CA,33.9867,-118.1853,America/Los_Angeles
+McKinleyville,CA,40.9465,-124.1006,America/Los_Angeles
+Mead Valley,CA,33.8334,-117.2961,America/Los_Angeles
+Menifee,CA,33.7283,-117.1464,America/Los_Angeles
+Menlo Park,CA,37.4538,-122.1822,America/Los_Angeles
+Merced,CA,37.3022,-120.4830,America/Los_Angeles
+Mid-City,CA,34.0413,-118.3606,America/Los_Angeles
+Millbrae,CA,37.5986,-122.3872,America/Los_Angeles
+Milpitas,CA,37.4283,-121.9066,America/Los_Angeles
+Mira Mesa,CA,32.9156,-117.1439,America/Los_Angeles
+Mission District,CA,37.7599,-122.4191,America/Los_Angeles
+Mission Viejo,CA,33.6000,-117.6720,America/Los_Angeles
+Modesto,CA,37.6391,-120.9969,America/Los_Angeles
+Monrovia,CA,34.1481,-117.9989,America/Los_Angeles
+Montclair,CA,34.0775,-117.6898,America/Los_Angeles
+Montebello,CA,34.0095,-118.1054,America/Los_Angeles
+Monterey,CA,36.6002,-121.8947,America/Los_Angeles
+Monterey Park,CA,34.0625,-118.1228,America/Los_Angeles
+Moorpark,CA,34.2856,-118.8820,America/Los_Angeles
+Moraga,CA,37.8349,-122.1297,America/Los_Angeles
+Moreno Valley,CA,33.9375,-117.2306,America/Los_Angeles
+Morgan Hill,CA,37.1305,-121.6544,America/Los_Angeles
+Mountain View,CA,37.3860,-122.0838,America/Los_Angeles
+Murrieta,CA,33.5539,-117.2139,America/Los_Angeles
+Napa,CA,38.2971,-122.2855,America/Los_Angeles
+National City,CA,32.6781,-117.0992,America/Los_Angeles
+Newark,CA,37.5297,-122.0402,America/Los_Angeles
+Newport Beach,CA,33.6189,-117.9290,America/Los_Angeles
+Nipomo,CA,35.0427,-120.4760,America/Los_Angeles
+Noe Valley,CA,37.7502,-122.4337,America/Los_Angeles
+Norco,CA,33.9311,-117.5487,America/Los_Angeles
+North Highlands,CA,38.6857,-121.3722,America/Los_Angeles
+North Hills,CA,34.2364,-118.4847,America/Los_Angeles
+North Hollywood,CA,34.1722,-118.3790,America/Los_Angeles
+North Tustin,CA,33.7645,-117.7939,America/Los_Angeles
+Northridge,CA,34.2283,-118.5367,America/Los_Angeles
+Northwood,CA,33.7137,-117.7609,America/Los_Angeles
+Norwalk,CA,33.9022,-118.0817,America/Los_Angeles
+Novato,CA,38.1074,-122.5697,America/Los_Angeles
+Oakdale,CA,37.7666,-120.8471,America/Los_Angeles
+Oakland,CA,37.8044,-122.2708,America/Los_Angeles
+Oakley,CA,37.9974,-121.7125,America/Los_Angeles
+Oceanside,CA,33.1959,-117.3795,America/Los_Angeles
+Oildale,CA,35.4197,-119.0195,America/Los_Angeles
+Ontario,CA,34.0633,-117.6509,America/Los_Angeles
+Orange,CA,33.7878,-117.8531,America/Los_Angeles
+Orangevale,CA,38.6785,-121.2258,America/Los_Angeles
+Orcutt,CA,34.8653,-120.4360,America/Los_Angeles
+Orinda,CA,37.8772,-122.1797,America/Los_Angeles
+Oroville,CA,39.5139,-121.5578,America/Los_Angeles
+Oxnard,CA,34.1975,-119.1770,America/Los_Angeles
+Pacific Grove,CA,36.6177,-121.9166,America/Los_Angeles
+Pacific Palisades,CA,34.0481,-118.5265,America/Los_Angeles
+Pacifica,CA,37.6138,-122.4869,America/Los_Angeles
+Palm Desert,CA,33.7225,-116.3770,America/Los_Angeles
+Palm Springs,CA,33.8303,-116.5453,America/Los_Angeles
+Palmdale,CA,34.5794,-118.1165,America/Los_Angeles
+Palo Alto,CA,37.4419,-122.1430,America/Los_Angeles
+Paradise,CA,39.7596,-121.6219,America/Los_Angeles
+Paramount,CA,33.8895,-118.1598,America/Los_Angeles
+Parkside,CA,37.7420,-122.4863,America/Los_Angeles
+Parlier,CA,36.6116,-119.5271,America/Los_Angeles
+Pasadena,CA,34.1478,-118.1445,America/Los_Angeles
+Paso Robles,CA,35.6266,-120.6910,America/Los_Angeles
+Patterson,CA,37.4716,-121.1297,America/Los_Angeles
+Perris,CA,33.7825,-117.2287,America/Los_Angeles
+Petaluma,CA,38.2324,-122.6367,America/Los_Angeles
+Pico Rivera,CA,33.9831,-118.0967,America/Los_Angeles
+Pinole,CA,38.0044,-122.2989,America/Los_Angeles
+Pittsburg,CA,38.0280,-121.8847,America/Los_Angeles
+Placentia,CA,33.8722,-117.8703,America/Los_Angeles
+Pleasant Hill,CA,37.9480,-122.0608,America/Los_Angeles
+Pleasanton,CA,37.6624,-121.8747,America/Los_Angeles
+Pomona,CA,34.0553,-117.7523,America/Los_Angeles
+Port Hueneme,CA,34.1478,-119.1951,America/Los_Angeles
+Porterville,CA,36.0652,-119.0168,America/Los_Angeles
+Poway,CA,32.9628,-117.0359,America/Los_Angeles
+Prunedale,CA,36.7758,-121.6697,America/Los_Angeles
+Ramona,CA,33.0417,-116.8681,America/Los_Angeles
+Rancho Cordova,CA,38.5891,-121.3027,America/Los_Angeles
+Rancho Cucamonga,CA,34.1064,-117.5931,America/Los_Angeles
+Rancho Mirage,CA,33.7397,-116.4128,America/Los_Angeles
+Rancho Palos Verdes,CA,33.7445,-118.3870,America/Los_Angeles
+Rancho Penasquitos,CA,32.9595,-117.1153,America/Los_Angeles
+Rancho San Diego,CA,32.7473,-116.9353,America/Los_Angeles
+Rancho Santa Margarita,CA,33.6409,-117.6031,America/Los_Angeles
+Redding,CA,40.5865,-122.3917,America/Los_Angeles
+Redlands,CA,34.0556,-117.1825,America/Los_Angeles
+Redondo Beach,CA,33.8492,-118.3884,America/Los_Angeles
+Redwood City,CA,37.4852,-122.2364,America/Los_Angeles
+Reedley,CA,36.5963,-119.4504,America/Los_Angeles
+Reseda,CA,34.2011,-118.5365,America/Los_Angeles
+Rialto,CA,34.1064,-117.3703,America/Los_Angeles
+Richmond,CA,37.9358,-122.3478,America/Los_Angeles
+Ridgecrest,CA,35.6225,-117.6709,America/Los_Angeles
+Rio Linda,CA,38.6910,-121.4486,America/Los_Angeles
+Ripon,CA,37.7416,-121.1244,America/Los_Angeles
+Riverbank,CA,37.7360,-120.9355,America/Los_Angeles
+Riverside,CA,33.9534,-117.3962,America/Los_Angeles
+Rocklin,CA,38.7907,-121.2358,America/Los_Angeles
+Rohnert Park,CA,38.3396,-122.7011,America/Los_Angeles
+Rosamond,CA,34.8641,-118.1634,America/Los_Angeles
+Rosemead,CA,34.0806,-118.0729,America/Los_Angeles
+Rosemont,CA,38.5519,-121.3647,America/Los_Angeles
+Roseville,CA,38.7521,-121.2880,America/Los_Angeles
+Rowland Heights,CA,33.9761,-117.9053,America/Los_Angeles
+Rubidoux,CA,33.9961,-117.4056,America/Los_Angeles
+Sacramento,CA,38.5816,-121.4944,America/Los_Angeles
+Salinas,CA,36.6777,-121.6555,America/Los_Angeles
+San Bernardino,CA,34.1083,-117.2898,America/Los_Angeles
+San Bruno,CA,37.6305,-122.4111,America/Los_Angeles
+San Carlos,CA,37.5072,-122.2605,America/Los_Angeles
+San Clemente,CA,33.4270,-117.6120,America/Los_Angeles
+San Diego,CA,32.7157,-117.1647,America/Los_Angeles
+San Dimas,CA,34.1067,-117.8067,America/Los_Angeles
+San Fernando,CA,34.2820,-118.4390,America/Los_Angeles
+San Francisco,CA,37.7749,-122.4194,America/Los_Angeles
+San Gabriel,CA,34.0961,-118.1058,America/Los_Angeles
+San Jacinto,CA,33.7839,-116.9586,America/Los_Angeles
+San Jose,CA,37.3394,-121.8950,America/Los_Angeles
+San Juan Capistrano,CA,33.5017,-117.6625,America/Los_Angeles
+San Leandro,CA,37.7249,-122.1561,America/Los_Angeles
+San Lorenzo,CA,37.6741,-122.1332,America/Los_Angeles
+San Luis Obispo,CA,35.2828,-120.6596,America/Los_Angeles
+San Marcos,CA,33.1434,-117.1661,America/Los_Angeles
+San Mateo,CA,37.5630,-122.3255,America/Los_Angeles
+San Pablo,CA,37.9622,-122.3455,America/Los_Angeles
+San Pedro,CA,33.7358,-118.2923,America/Los_Angeles
+San Rafael,CA,37.9735,-122.5311,America/Los_Angeles
+San Ramon,CA,37.7799,-121.9780,America/Los_Angeles
+Sanger,CA,36.7080,-119.5560,America/Los_Angeles
+Santa Ana,CA,33.7456,-117.8678,America/Los_Angeles
+Santa Barbara,CA,34.4208,-119.6982,America/Los_Angeles
+Santa Clara,CA,37.3541,-121.9552,America/Los_Angeles
+Santa Clarita,CA,34.3917,-118.5426,America/Los_Angeles
+Santa Cruz,CA,36.9741,-122.0308,America/Los_Angeles
+Santa Fe Springs,CA,33.9472,-118.0854,America/Los_Angeles
+Santa Maria,CA,34.9530,-120.4357,America/Los_Angeles
+Santa Monica,CA,34.0195,-118.4914,America/Los_Angeles
+Santa Paula,CA,34.3542,-119.0593,America/Los_Angeles
+Santa Rosa,CA,38.4405,-122.7144,America/Los_Angeles
+Santee,CA,32.8384,-116.9739,America/Los_Angeles
+Saratoga,CA,37.2638,-122.0230,America/Los_Angeles
+Sawtelle,CA,34.0363,-118.4495,America/Los_Angeles
+Seal Beach,CA,33.7414,-118.1048,America/Los_Angeles
+Seaside,CA,36.6111,-121.8516,America/Los_Angeles
+Selma,CA,36.5708,-119.6121,America/Los_Angeles
+Shafter,CA,35.5005,-119.2718,America/Los_Angeles
+Sherman Oaks,CA,34.1511,-118.4493,America/Los_Angeles
+Silver Lake,CA,34.0867,-118.2702,America/Los_Angeles
+Simi Valley,CA,34.2694,-118.7815,America/Los_Angeles
+Soledad,CA,36.4247,-121.3263,America/Los_Angeles
+South El Monte,CA,34.0519,-118.0467,America/Los_Angeles
+South Gate,CA,33.9547,-118.2120,America/Los_Angeles
+South Lake Tahoe,CA,38.9332,-119.9844,America/Los_Angeles
+South Pasadena,CA,34.1161,-118.1504,America/Los_Angeles
+South San Francisco,CA,37.6547,-122.4077,America/Los_Angeles
+South San Jose Hills,CA,34.0128,-117.9048,America/Los_Angeles
+South Whittier,CA,33.9502,-118.0392,America/Los_Angeles
+South Yuba City,CA,39.1166,-121.6391,America/Los_Angeles
+Spring Valley,CA,32.7448,-116.9989,America/Los_Angeles
+Stanton,CA,33.8025,-117.9931,America/Los_Angeles
+Stevenson Ranch,CA,34.3905,-118.5737,America/Los_Angeles
+Stockton,CA,37.9577,-121.2908,America/Los_Angeles
+Stonegate,CA,33.7053,-117.7401,America/Los_Angeles
+Studio City,CA,34.1486,-118.3965,America/Los_Angeles
+Suisun,CA,38.2383,-122.0402,America/Los_Angeles
+Sun City,CA,33.7092,-117.1973,America/Los_Angeles
+Sunland,CA,34.2670,-118.3023,America/Los_Angeles
+Sunnyvale,CA,37.3688,-122.0363,America/Los_Angeles
+Susanville,CA,40.4163,-120.6530,America/Los_Angeles
+Sylmar,CA,34.3078,-118.4493,America/Los_Angeles
+Temecula,CA,33.4936,-117.1484,America/Los_Angeles
+Temple City,CA,34.1072,-118.0579,America/Los_Angeles
+Thousand Oaks,CA,34.1706,-118.8376,America/Los_Angeles
+Torrance,CA,33.8359,-118.3406,America/Los_Angeles
+Tracy,CA,37.7399,-121.4262,America/Los_Angeles
+Truckee,CA,39.3280,-120.1833,America/Los_Angeles
+Tujunga,CA,34.2522,-118.2884,America/Los_Angeles
+Tulare,CA,36.2077,-119.3473,America/Los_Angeles
+Turlock,CA,37.4947,-120.8466,America/Los_Angeles
+Tustin,CA,33.7458,-117.8262,America/Los_Angeles
+Tustin Legacy,CA,33.7001,-117.8259,America/Los_Angeles
+Twentynine Palms,CA,34.1356,-116.0542,America/Los_Angeles
+UC Irvine,CA,33.6397,-117.8416,America/Los_Angeles
+Ukiah,CA,39.1502,-123.2078,America/Los_Angeles
+Union City,CA,37.5958,-122.0191,America/Los_Angeles
+Universal City,CA,34.1389,-118.3534,America/Los_Angeles
+Upland,CA,34.0975,-117.6484,America/Los_Angeles
+Vacaville,CA,38.3566,-121.9877,America/Los_Angeles
+Valencia,CA,34.4436,-118.6095,America/Los_Angeles
+Valinda,CA,34.0453,-117.9437,America/Los_Angeles
+Vallejo,CA,38.1041,-122.2566,America/Los_Angeles
+Valley Glen,CA,34.1857,-118.4203,America/Los_Angeles
+Van Nuys,CA,34.1867,-118.4490,America/Los_Angeles
+Venice,CA,33.9908,-118.4601,America/Los_Angeles
+Ventura,CA,34.2783,-119.2932,America/Los_Angeles
+Vermont Square,CA,34.0020,-118.2990,America/Los_Angeles
+Victorville,CA,34.5361,-117.2912,America/Los_Angeles
+Vincent,CA,34.5005,-118.1165,America/Los_Angeles
+Vineyard,CA,38.4645,-121.3469,America/Los_Angeles
+Visalia,CA,36.3302,-119.2921,America/Los_Angeles
+Visitacion Valley,CA,37.7171,-122.4043,America/Los_Angeles
+Vista,CA,33.2000,-117.2425,America/Los_Angeles
+Walnut,CA,34.0203,-117.8653,America/Los_Angeles
+Walnut Creek,CA,37.9063,-122.0650,America/Los_Angeles
+Walnut Park,CA,33.9681,-118.2251,America/Los_Angeles
+Wasco,CA,35.5941,-119.3410,America/Los_Angeles
+Watsonville,CA,36.9102,-121.7569,America/Los_Angeles
+West Carson,CA,33.8217,-118.2926,America/Los_Angeles
+West Covina,CA,34.0686,-117.9390,America/Los_Angeles
+West Hills,CA,34.1973,-118.6440,America/Los_Angeles
+West Hollywood,CA,34.0900,-118.3617,America/Los_Angeles
+West Puente Valley,CA,34.0517,-117.9684,America/Los_Angeles
+West Sacramento,CA,38.5805,-121.5302,America/Los_Angeles
+West Whittier-Los Nietos,CA,33.9760,-118.0691,America/Los_Angeles
+Westminster,CA,33.7592,-118.0067,America/Los_Angeles
+Westmont,CA,33.9414,-118.3023,America/Los_Angeles
+Westpark,CA,33.6853,-117.8137,America/Los_Angeles
+Whittier,CA,33.9792,-118.0328,America/Los_Angeles
+Wildomar,CA,33.5989,-117.2800,America/Los_Angeles
+Willowbrook,CA,33.9170,-118.2551,America/Los_Angeles
+Wilmington,CA,33.7800,-118.2626,America/Los_Angeles
+Windsor,CA,38.5471,-122.8164,America/Los_Angeles
+Winnetka,CA,34.2133,-118.5720,America/Los_Angeles
+Winter Gardens,CA,32.8312,-116.9334,America/Los_Angeles
+Woodbridge,CA,33.6772,-117.7944,America/Los_Angeles
+Woodland,CA,38.6785,-121.7733,America/Los_Angeles
+Woodland Hills,CA,34.1683,-118.6059,America/Los_Angeles
+Yorba Linda,CA,33.8886,-117.8131,America/Los_Angeles
+Yuba City,CA,39.1405,-121.6169,America/Los_Angeles
+Yucaipa,CA,34.0336,-117.0431,America/Los_Angeles
+Yucca Valley,CA,34.1142,-116.4322,America/Los_Angeles
+Arvada,CO,39.8028,-105.0875,America/Denver
+Aurora,CO,39.7294,-104.8319,America/Denver
+Boulder,CO,40.0150,-105.2706,America/Denver
+Brighton,CO,39.9853,-104.8205,America/Denver
+Broomfield,CO,39.9205,-105.0867,America/Denver
+Castle Rock,CO,39.3722,-104.8561,America/Denver
+Castlewood,CO,39.5847,-104.9011,America/Denver
+Cañon City,CO,38.4410,-105.2425,America/Denver
+Centennial,CO,39.5792,-104.8769,America/Denver
+Cimarron Hills,CO,38.8586,-104.6989,America/Denver
+Clifton,CO,39.0919,-108.4490,America/Denver
+Colorado Springs,CO,38.8339,-104.8214,America/Denver
+Columbine,CO,39.5878,-105.0694,America/Denver
+Commerce City,CO,39.8083,-104.9339,America/Denver
+Dakota Ridge,CO,39.6164,-105.1393,America/Denver
+Denver,CO,39.7392,-104.9847,America/Denver
+Durango,CO,37.2753,-107.8801,America/Denver
+Englewood,CO,39.6478,-104.9878,America/Denver
+Erie,CO,40.0503,-105.0500,America/Denver
+Evans,CO,40.3764,-104.6922,America/Denver
+Fort Collins,CO,40.5853,-105.0844,America/Denver
+Fountain,CO,38.6822,-104.7008,America/Denver
+Golden,CO,39.7555,-105.2211,America/Denver
+Grand Junction,CO,39.0639,-108.5507,America/Denver
+Greeley,CO,40.4233,-104.7091,America/Denver
+Greenwood Village,CO,39.6172,-104.9508,America/Denver
+Highlands Ranch,CO,39.5539,-104.9694,America/Denver
+Ken Caryl,CO,39.5758,-105.1122,America/Denver
+Lafayette,CO,39.9936,-105.0897,America/Denver
+Lakewood,CO,39.7047,-105.0814,America/Denver
+Littleton,CO,39.6133,-105.0166,America/Denver
+Longmont,CO,40.1672,-105.1019,America/Denver
+Louisville,CO,39.9778,-105.1319,America/Denver
+Loveland,CO,40.3978,-105.0750,America/Denver
+Montrose,CO,38.4783,-107.8762,America/Denver
+Northglenn,CO,39.8855,-104.9872,America/Denver
+Parker,CO,39.5186,-104.7614,America/Denver
+Pueblo,CO,38.2544,-104.6091,America/Denver
+Pueblo West,CO,38.3500,-104.7228,America/Denver
+Security-Widefield,CO,38.7473,-104.7144,America/Denver
+Sherrelwood,CO,39.8378,-105.0014,America/Denver
+Southglenn,CO,39.5872,-104.9528,America/Denver
+Thornton,CO,39.8680,-104.9719,America/Denver
+Westminster,CO,39.8366,-105.0372,America/Denver
+Wheat Ridge,CO,39.7661,-105.0772,America/Denver
+Windsor,CO,40.4775,-104.9014,America/Denver
+Ansonia,CT,41.3462,-73.0790,America/New_York
+Avon,CT,41.8098,-72.8307,America/New_York
+Bloomfield,CT,41.8265,-72.7301,America/New_York
+Branford,CT,41.2795,-72.8151,America/New_York
+Bridgeport,CT,41.1792,-73.1894,America/New_York
+Bristol,CT,41.6718,-72.9493,America/New_York
+Cheshire,CT,41.4990,-72.9007,America/New_York
+City of Milford (balance),CT,41.2237,-73.0616,America/New_York
+Danbury,CT,41.3948,-73.4540,America/New_York
+Darien,CT,41.0787,-73.4693,America/New_York
+East Hartford,CT,41.7823,-72.6120,America/New_York
+East Haven,CT,41.2762,-72.8684,America/New_York
+East Norwalk,CT,41.1056,-73.3984,America/New_York
+Enfield,CT,41.9762,-72.5918,America/New_York
+Fairfield,CT,41.1412,-73.2637,America/New_York
+Farmington,CT,41.7198,-72.8320,America/New_York
+Glastonbury,CT,41.7123,-72.6081,America/New_York
+Guilford,CT,41.2890,-72.6818,America/New_York
+Hamden,CT,41.3959,-72.8968,America/New_York
+Hartford,CT,41.7637,-72.6851,America/New_York
+Killingly Center,CT,41.8387,-71.8692,America/New_York
+Ledyard,CT,41.4398,-72.0142,America/New_York
+Madison,CT,41.2795,-72.5984,America/New_York
+Manchester,CT,41.7759,-72.5215,America/New_York
+Mansfield City,CT,41.7659,-72.2337,America/New_York
+Meriden,CT,41.5382,-72.8070,America/New_York
+Middletown,CT,41.5623,-72.6506,America/New_York
+Milford,CT,41.2223,-73.0565,America/New_York
+Montville Center,CT,41.4790,-72.1512,America/New_York
+Naugatuck,CT,41.4859,-73.0507,America/New_York
+New Britain,CT,41.6612,-72.7795,America/New_York
+New Canaan,CT,41.1468,-73.4948,America/New_York
+New Haven,CT,41.3081,-72.9282,America/New_York
+New London,CT,41.3556,-72.0995,America/New_York
+Newington,CT,41.6979,-72.7237,America/New_York
+North Haven,CT,41.3909,-72.8595,America/New_York
+North Stamford,CT,41.1382,-73.5435,America/New_York
+Norwalk,CT,41.1176,-73.4079,America/New_York
+Norwich,CT,41.5243,-72.0759,America/New_York
+Plainfield,CT,41.6765,-71.9151,America/New_York
+Plainville,CT,41.6745,-72.8582,America/New_York
+Seymour,CT,41.3968,-73.0759,America/New_York
+Shelton,CT,41.3165,-73.0932,America/New_York
+South Windsor,CT,41.8237,-72.6212,America/New_York
+Southbury,CT,41.4815,-73.2132,America/New_York
+Southington,CT,41.5965,-72.8776,America/New_York
+Stamford,CT,41.0534,-73.5387,America/New_York
+Storrs,CT,41.8084,-72.2495,America/New_York
+Stratford,CT,41.1845,-73.1332,America/New_York
+Torrington,CT,41.8006,-73.1212,America/New_York
+Trumbull,CT,41.2429,-73.2007,America/New_York
+Wallingford,CT,41.4570,-72.8232,America/New_York
+Wallingford Center,CT,41.4499,-72.8189,America/New_York
+Waterbury,CT,41.5581,-73.0515,America/New_York
+Waterford,CT,41.3417,-72.1360,America/New_York
+West Hartford,CT,41.7620,-72.7420,America/New_York
+West Haven,CT,41.2707,-72.9471,America/New_York
+West Torrington,CT,41.8184,-73.1437,America/New_York
+Westport,CT,41.1415,-73.3579,America/New_York
+Wethersfield,CT,41.7143,-72.6526,America/New_York
+Willimantic,CT,41.7107,-72.2081,America/New_York
+Wilton,CT,41.1954,-73.4379,America/New_York
+Windham,CT,41.6998,-72.1570,America/New_York
+Windsor,CT,41.8526,-72.6437,America/New_York
+Wolcott,CT,41.6023,-72.9868,America/New_York
+Adams Morgan,DC,38.9215,-77.0422,America/New_York
+Brightwood,DC,38.9612,-77.0275,America/New_York
+Capitol Hill,DC,38.8890,-77.0002,America/New_York
+Capitol Riverfront,DC,38.8780,-77.0031,America/New_York
+Central 14th Street / Spring Road,DC,38.9371,-77.0327,America/New_York
+Columbia Heights,DC,38.9257,-77.0294,America/New_York
+Downtown DC,DC,38.8935,-77.0199,America/New_York
+Dupont Circle,DC,38.9110,-77.0430,America/New_York
+Foggy Bottom,DC,38.8990,-77.0530,America/New_York
+Golden Triangle,DC,38.9052,-77.0436,America/New_York
+H Street NE,DC,38.9001,-76.9959,America/New_York
+Kennedy Street,DC,38.9563,-77.0180,America/New_York
+Mount Pleasant,DC,38.9307,-77.0408,America/New_York
+Mount Vernon Triangle,DC,38.9023,-77.0169,America/New_York
+NoMa,DC,38.9037,-77.0060,America/New_York
+Northwest One,DC,38.9043,-77.0120,America/New_York
+Park View,DC,38.9321,-77.0236,America/New_York
+Petworth,DC,38.9459,-77.0250,America/New_York
+Pleasant Plains,DC,38.9270,-77.0230,America/New_York
+Shaw,DC,38.9121,-77.0214,America/New_York
+Southwest Waterfront,DC,38.8793,-77.0176,America/New_York
+Washington,DC,38.8951,-77.0364,America/New_York
+Bear,DE,39.6293,-75.6583,America/New_York
+Dover,DE,39.1582,-75.5244,America/New_York
+Middletown,DE,39.4496,-75.7163,America/New_York
+Newark,DE,39.6837,-75.7497,America/New_York
+Wilmington,DE,39.7460,-75.5466,America/New_York
+Alafaya,FL,28.5641,-81.2114,America/New_York
+Allapattah,FL,25.8145,-80.2239,America/New_York
+Altamonte Springs,FL,28.6611,-81.3656,America/New_York
+Apopka,FL,28.6762,-81.5119,America/New_York
+Auburndale,FL,28.0653,-81.7887,America/New_York
+Aventura,FL,25.9565,-80.1392,America/New_York
+Bartow,FL,27.8964,-81.8431,America/New_York
+Bayonet Point,FL,28.3267,-82.6834,America/New_York
+Bayshore Gardens,FL,27.4253,-82.5904,America/New_York
+Belle Glade,FL,26.6845,-80.6676,America/New_York
+Bellview,FL,30.4616,-87.3150,America/Chicago
+Bloomingdale,FL,27.8910,-82.2540,America/New_York
+Boca Del Mar,FL,26.3451,-80.1467,America/New_York
+Boca Raton,FL,26.3587,-80.0831,America/New_York
+Bonita Springs,FL,26.3398,-81.7787,America/New_York
+Boynton Beach,FL,26.5253,-80.0664,America/New_York
+Bradenton,FL,27.4989,-82.5748,America/New_York
+Brandon,FL,27.9378,-82.2859,America/New_York
+Brent,FL,30.4688,-87.2361,America/Chicago
+Brownsville,FL,25.8218,-80.2412,America/New_York
+Buenaventura Lakes,FL,28.3358,-81.3531,America/New_York
+Cantonment,FL,30.6085,-87.3400,America/Chicago
+Cape Coral,FL,26.5629,-81.9495,America/New_York
+Carol City,FL,25.9407,-80.2456,America/New_York
+Carrollwood,FL,28.0500,-82.4929,America/New_York
+Carrollwood Village,FL,28.0675,-82.5209,America/New_York
+Casselberry,FL,28.6778,-81.3278,America/New_York
+Citrus Park,FL,28.0784,-82.5698,America/New_York
+Clearwater,FL,27.9658,-82.8001,America/New_York
+Clermont,FL,28.5494,-81.7729,America/New_York
+Cocoa,FL,28.3861,-80.7420,America/New_York
+Coconut Creek,FL,26.2518,-80.1789,America/New_York
+Coconut Grove,FL,25.7126,-80.2570,America/New_York
+Cooper City,FL,26.0573,-80.2717,America/New_York
+Coral Gables,FL,25.7215,-80.2684,America/New_York
+Coral Springs,FL,26.2712,-80.2706,America/New_York
+Coral Terrace,FL,25.7459,-80.3045,America/New_York
+Country Club,FL,25.9481,-80.3170,America/New_York
+Country Walk,FL,25.6340,-80.4323,America/New_York
+Crestview,FL,30.7621,-86.5705,America/Chicago
+Cutler,FL,25.6151,-80.3106,America/New_York
+Cutler Bay,FL,25.5783,-80.3377,America/New_York
+Cutler Ridge,FL,25.5807,-80.3467,America/New_York
+Dania Beach,FL,26.0523,-80.1439,America/New_York
+Davie,FL,26.0629,-80.2331,America/New_York
+Daytona Beach,FL,29.2108,-81.0228,America/New_York
+DeBary,FL,28.8831,-81.3087,America/New_York
+DeLand,FL,29.0283,-81.3031,America/New_York
+Deerfield Beach,FL,26.3184,-80.0998,America/New_York
+Delray Beach,FL,26.4615,-80.0728,America/New_York
+Deltona,FL,28.9005,-81.2637,America/New_York
+Doral,FL,25.8195,-80.3553,America/New_York
+Dunedin,FL,28.0199,-82.7732,America/New_York
+East Lake,FL,28.1108,-82.6948,America/New_York
+East Lake-Orient Park,FL,27.9827,-82.3788,America/New_York
+East Naples,FL,26.1384,-81.7665,America/New_York
+East Pensacola Heights,FL,30.4288,-87.1800,America/Chicago
+Edgewater,FL,28.9889,-80.9023,America/New_York
+Egypt Lake-Leto,FL,28.0177,-82.5062,America/New_York
+Eloise,FL,27.9947,-81.7381,America/New_York
+Ensley,FL,30.5188,-87.2728,America/Chicago
+Estero,FL,26.4381,-81.8067,America/New_York
+Eustis,FL,28.8528,-81.6853,America/New_York
+Ferry Pass,FL,30.5102,-87.2125,America/Chicago
+Flagami,FL,25.7623,-80.3162,America/New_York
+Fleming Island,FL,30.0933,-81.7190,America/New_York
+Florida Ridge,FL,27.5803,-80.3867,America/New_York
+Fort Lauderdale,FL,26.1223,-80.1434,America/New_York
+Fort Myers,FL,26.6217,-81.8406,America/New_York
+Fort Pierce,FL,27.4467,-80.3256,America/New_York
+Fort Walton Beach,FL,30.4206,-86.6171,America/Chicago
+Fountainebleau,FL,25.7729,-80.3478,America/New_York
+Four Corners,FL,28.3329,-81.6474,America/New_York
+Fruit Cove,FL,30.1111,-81.6418,America/New_York
+Gainesville,FL,29.6516,-82.3248,America/New_York
+Glenvar Heights,FL,25.7076,-80.3256,America/New_York
+Golden Gate,FL,26.1879,-81.6951,America/New_York
+Golden Glades,FL,25.9118,-80.2003,America/New_York
+Greater Northdale,FL,28.1055,-82.5259,America/New_York
+Greenacres City,FL,26.6237,-80.1253,America/New_York
+Haines City,FL,28.1145,-81.6201,America/New_York
+Hallandale Beach,FL,25.9812,-80.1484,America/New_York
+Hialeah,FL,25.8576,-80.2781,America/New_York
+Hialeah Gardens,FL,25.8651,-80.3245,America/New_York
+Holiday,FL,28.1878,-82.7395,America/New_York
+Hollywood,FL,26.0112,-80.1495,America/New_York
+Homestead,FL,25.4687,-80.4776,America/New_York
+Immokalee,FL,26.4187,-81.4173,America/New_York
+Iona,FL,26.5204,-81.9640,America/New_York
+Ives Estates,FL,25.9623,-80.1767,America/New_York
+Jacksonville,FL,30.3322,-81.6556,America/New_York
+Jacksonville Beach,FL,30.2947,-81.3931,America/New_York
+Jasmine Estates,FL,28.2931,-82.6901,America/New_York
+Jupiter,FL,26.9342,-80.0942,America/New_York
+Kendale Lakes,FL,25.7082,-80.4070,America/New_York
+Kendall,FL,25.6793,-80.3173,America/New_York
+Kendall West,FL,25.7065,-80.4388,America/New_York
+Key West,FL,24.5552,-81.7816,America/New_York
+Keystone,FL,28.1559,-82.6212,America/New_York
+Kissimmee,FL,28.3047,-81.4167,America/New_York
+Lake Butler,FL,28.5010,-81.5680,America/New_York
+Lake Magdalene,FL,28.0742,-82.4718,America/New_York
+Lake Mary,FL,28.7589,-81.3178,America/New_York
+Lake Wales,FL,27.9014,-81.5859,America/New_York
+Lake Worth Beach,FL,26.6171,-80.0723,America/New_York
+Lake Worth Corridor,FL,26.6165,-80.1010,America/New_York
+Lakeland,FL,28.0395,-81.9498,America/New_York
+Lakeside,FL,30.1300,-81.7682,America/New_York
+Land O' Lakes,FL,28.2189,-82.4576,America/New_York
+Largo,FL,27.9098,-82.7884,America/New_York
+Lauderdale Lakes,FL,26.1665,-80.2084,America/New_York
+Lauderhill,FL,26.1404,-80.2134,America/New_York
+Lealman,FL,27.8211,-82.6793,America/New_York
+Leesburg,FL,28.8108,-81.8779,America/New_York
+Lehigh Acres,FL,26.6254,-81.6248,America/New_York
+Leisure City,FL,25.4954,-80.4292,America/New_York
+Little Havana,FL,25.7681,-80.2331,America/New_York
+Lutz,FL,28.1511,-82.4615,America/New_York
+Lynn Haven,FL,30.2455,-85.6483,America/Chicago
+Maitland,FL,28.6278,-81.3631,America/New_York
+Marco Island,FL,25.9412,-81.7184,America/New_York
+Margate,FL,26.2445,-80.2064,America/New_York
+Marion Oaks,FL,29.0086,-82.1831,America/New_York
+Meadow Woods,FL,28.3856,-81.3665,America/New_York
+Melbourne,FL,28.0836,-80.6081,America/New_York
+Merritt Island,FL,28.3590,-80.6900,America/New_York
+Miami,FL,25.7743,-80.1937,America/New_York
+Miami Beach,FL,25.7906,-80.1300,America/New_York
+Miami Gardens,FL,25.9420,-80.2456,America/New_York
+Miami Lakes,FL,25.9087,-80.3087,America/New_York
+Midway,FL,30.4065,-87.0055,America/Chicago
+Miramar,FL,25.9873,-80.2323,America/New_York
+Myrtle Grove,FL,30.4210,-87.3075,America/Chicago
+Naples,FL,26.1423,-81.7960,America/New_York
+Navarre,FL,30.4016,-86.8636,America/Chicago
+New Port Richey,FL,28.2442,-82.7193,America/New_York
+New Smyrna Beach,FL,29.0258,-80.9270,America/New_York
+Norland,FL,25.9490,-80.2123,America/New_York
+North Fort Myers,FL,26.6673,-81.8801,America/New_York
+North Lauderdale,FL,26.2173,-80.2259,America/New_York
+North Miami,FL,25.8901,-80.1867,America/New_York
+North Miami Beach,FL,25.9332,-80.1625,America/New_York
+North Port,FL,27.0442,-82.2359,America/New_York
+Northdale,FL,28.0939,-82.5056,America/New_York
+Oak Ridge,FL,28.4711,-81.4245,America/New_York
+Oakland Park,FL,26.1723,-80.1320,America/New_York
+Oakleaf Plantation,FL,30.1708,-81.8355,America/New_York
+Ocala,FL,29.1872,-82.1401,America/New_York
+Ocoee,FL,28.5692,-81.5440,America/New_York
+Ojus,FL,25.9484,-80.1506,America/New_York
+Opa-locka,FL,25.9023,-80.2503,America/New_York
+Orlando,FL,28.5383,-81.3792,America/New_York
+Ormond Beach,FL,29.2858,-81.0559,America/New_York
+Oviedo,FL,28.6700,-81.2081,America/New_York
+Pace,FL,30.5994,-87.1611,America/Chicago
+Palm Bay,FL,28.0345,-80.5887,America/New_York
+Palm Beach Gardens,FL,26.8234,-80.1386,America/New_York
+Palm City,FL,27.1678,-80.2662,America/New_York
+Palm Coast,FL,29.5850,-81.2078,America/New_York
+Palm Harbor,FL,28.0781,-82.7637,America/New_York
+Palm River-Clair Mel,FL,27.9239,-82.3794,America/New_York
+Palm Springs,FL,26.6359,-80.0961,America/New_York
+Palm Valley,FL,30.1775,-81.3876,America/New_York
+Palmetto Bay,FL,25.6218,-80.3248,America/New_York
+Panama City,FL,30.1595,-85.6598,America/Chicago
+Parkland,FL,26.3101,-80.2373,America/New_York
+Pembroke Pines,FL,26.0032,-80.2239,America/New_York
+Pensacola,FL,30.4213,-87.2169,America/Chicago
+Pine Hills,FL,28.5578,-81.4534,America/New_York
+Pinecrest,FL,25.6670,-80.3081,America/New_York
+Pinellas Park,FL,27.8428,-82.6995,America/New_York
+Pinewood,FL,25.8690,-80.2170,America/New_York
+Plant City,FL,28.0189,-82.1147,America/New_York
+Plantation,FL,26.1342,-80.2318,America/New_York
+Poinciana,FL,28.1403,-81.4584,America/New_York
+Pompano Beach,FL,26.2379,-80.1248,America/New_York
+Ponte Vedra Beach,FL,30.2397,-81.3856,America/New_York
+Port Charlotte,FL,26.9762,-82.0906,America/New_York
+Port Orange,FL,29.1383,-80.9956,America/New_York
+Port Saint Lucie,FL,27.2939,-80.3503,America/New_York
+Princeton,FL,25.5384,-80.4089,America/New_York
+Punta Gorda,FL,26.9298,-82.0454,America/New_York
+Punta Gorda Isles,FL,26.9176,-82.0784,America/New_York
+Richmond West,FL,25.6105,-80.4297,America/New_York
+Riverview,FL,27.8661,-82.3265,America/New_York
+Riviera Beach,FL,26.7753,-80.0581,America/New_York
+Rockledge,FL,28.3508,-80.7253,America/New_York
+Royal Palm Beach,FL,26.7084,-80.2306,America/New_York
+Ruskin,FL,27.7209,-82.4331,America/New_York
+Safety Harbor,FL,27.9908,-82.6932,America/New_York
+Saint Cloud,FL,28.2489,-81.2812,America/New_York
+San Carlos Park,FL,26.4673,-81.8015,America/New_York
+Sandalfoot Cove,FL,26.3386,-80.1869,America/New_York
+Sanford,FL,28.8006,-81.2731,America/New_York
+Santa Rosa Beach,FL,30.3960,-86.2288,America/Chicago
+Sarasota,FL,27.3364,-82.5306,America/New_York
+Sebastian,FL,27.8164,-80.4706,America/New_York
+Seminole,FL,27.8397,-82.7912,America/New_York
+South Bradenton,FL,27.4631,-82.5818,America/New_York
+South Miami Heights,FL,25.5976,-80.3806,America/New_York
+Southchase,FL,28.3931,-81.3834,America/New_York
+Spring Hill,FL,28.4769,-82.5255,America/New_York
+St. Johns,FL,30.0815,-81.5477,America/New_York
+St. Petersburg,FL,27.7709,-82.6793,America/New_York
+Stuart,FL,27.1975,-80.2528,America/New_York
+Sun City Center,FL,27.7181,-82.3518,America/New_York
+Sunny Isles Beach,FL,25.9506,-80.1228,America/New_York
+Sunrise,FL,26.1340,-80.1131,America/New_York
+Sunset,FL,25.7059,-80.3523,America/New_York
+Sweetwater,FL,25.7634,-80.3731,America/New_York
+Tallahassee,FL,30.4383,-84.2807,America/New_York
+Tamarac,FL,26.2129,-80.2498,America/New_York
+Tamiami,FL,25.7587,-80.3984,America/New_York
+Tampa,FL,27.9475,-82.4584,America/New_York
+Tarpon Springs,FL,28.1461,-82.7568,America/New_York
+Tavares,FL,28.8042,-81.7256,America/New_York
+Temple Terrace,FL,28.0353,-82.3893,America/New_York
+The Acreage,FL,26.7940,-80.2675,America/New_York
+The Crossings,FL,25.6707,-80.4012,America/New_York
+The Hammocks,FL,25.6715,-80.4445,America/New_York
+The Villages,FL,28.9341,-81.9599,America/New_York
+Three Lakes,FL,25.6421,-80.3984,America/New_York
+Titusville,FL,28.6122,-80.8076,America/New_York
+Town 'n' Country,FL,28.0106,-82.5773,America/New_York
+University,FL,28.0739,-82.4390,America/New_York
+University Park,FL,25.7465,-80.3675,America/New_York
+Valrico,FL,27.9379,-82.2364,America/New_York
+Venice,FL,27.0998,-82.4543,America/New_York
+Vero Beach,FL,27.6386,-80.3973,America/New_York
+Vero Beach South,FL,27.6164,-80.4131,America/New_York
+Wekiwa Springs,FL,28.6986,-81.4256,America/New_York
+Wellington,FL,26.6587,-80.2414,America/New_York
+Wesley Chapel,FL,28.2397,-82.3279,America/New_York
+West Hollywood,FL,26.0206,-80.1839,America/New_York
+West Little River,FL,25.8570,-80.2370,America/New_York
+West Melbourne,FL,28.0717,-80.6534,America/New_York
+West Palm Beach,FL,26.7153,-80.0534,America/New_York
+West Park,FL,25.9845,-80.1989,America/New_York
+West Pensacola,FL,30.4266,-87.2797,America/Chicago
+West and East Lealman,FL,27.8199,-82.6894,America/New_York
+Westchase,FL,28.0550,-82.6098,America/New_York
+Westchester,FL,25.7548,-80.3273,America/New_York
+Weston,FL,26.1004,-80.3998,America/New_York
+Winter Garden,FL,28.5653,-81.5862,America/New_York
+Winter Haven,FL,28.0222,-81.7329,America/New_York
+Winter Park,FL,28.6000,-81.3392,America/New_York
+Winter Springs,FL,28.6989,-81.3081,America/New_York
+Wright,FL,30.4557,-86.6383,America/Chicago
+Acworth,GA,34.0663,-84.6784,America/New_York
+Albany,GA,31.5785,-84.1557,America/New_York
+Alpharetta,GA,34.0754,-84.2941,America/New_York
+Americus,GA,32.0724,-84.2327,America/New_York
+Athens,GA,33.9609,-83.3779,America/New_York
+Atlanta,GA,33.7490,-84.3880,America/New_York
+Augusta,GA,33.4710,-81.9748,America/New_York
+Belvedere Park,GA,33.7548,-84.2674,America/New_York
+Brookhaven,GA,33.8584,-84.3402,America/New_York
+Brunswick,GA,31.1501,-81.4915,America/New_York
+Calhoun,GA,34.5026,-84.9510,America/New_York
+Candler-McAfee,GA,33.7267,-84.2725,America/New_York
+Canton,GA,34.2368,-84.4908,America/New_York
+Carrollton,GA,33.5801,-85.0766,America/New_York
+Cartersville,GA,34.1653,-84.8023,America/New_York
+Chamblee,GA,33.8920,-84.2988,America/New_York
+Columbus,GA,32.4610,-84.9877,America/New_York
+Conyers,GA,33.6676,-84.0177,America/New_York
+Dalton,GA,34.7698,-84.9702,America/New_York
+Decatur,GA,33.7748,-84.2963,America/New_York
+Douglasville,GA,33.7515,-84.7477,America/New_York
+Dublin,GA,32.5404,-82.9038,America/New_York
+Duluth,GA,34.0029,-84.1446,America/New_York
+Dunwoody,GA,33.9462,-84.3346,America/New_York
+East Point,GA,33.6795,-84.4394,America/New_York
+Evans,GA,33.5337,-82.1307,America/New_York
+Fayetteville,GA,33.4487,-84.4549,America/New_York
+Forest Park,GA,33.6221,-84.3691,America/New_York
+Gainesville,GA,34.2979,-83.8241,America/New_York
+Griffin,GA,33.2468,-84.2641,America/New_York
+Hinesville,GA,31.8469,-81.5960,America/New_York
+Johns Creek,GA,34.0289,-84.1986,America/New_York
+Kennesaw,GA,34.0234,-84.6155,America/New_York
+Kingsland,GA,30.8000,-81.6898,America/New_York
+LaGrange,GA,33.0393,-85.0313,America/New_York
+Lawrenceville,GA,33.9562,-83.9880,America/New_York
+Lithia Springs,GA,33.7940,-84.6605,America/New_York
+Lost Mountain,GA,33.9407,-84.7024,America/New_York
+Mableton,GA,33.8187,-84.5824,America/New_York
+Macon,GA,32.8407,-83.6324,America/New_York
+Marietta,GA,33.9526,-84.5499,America/New_York
+Martinez,GA,33.5174,-82.0757,America/New_York
+McDonough,GA,33.4473,-84.1469,America/New_York
+Milledgeville,GA,33.0801,-83.2321,America/New_York
+Milton,GA,34.1322,-84.3007,America/New_York
+Newnan,GA,33.3807,-84.7997,America/New_York
+Norcross,GA,33.9412,-84.2135,America/New_York
+North Decatur,GA,33.7904,-84.3060,America/New_York
+North Druid Hills,GA,33.8168,-84.3133,America/New_York
+Peachtree City,GA,33.3968,-84.5958,America/New_York
+Peachtree Corners,GA,33.9701,-84.2216,America/New_York
+Perry,GA,32.4582,-83.7316,America/New_York
+Pooler,GA,32.1155,-81.2471,America/New_York
+Redan,GA,33.7370,-84.1570,America/New_York
+Riverdale,GA,33.5726,-84.4133,America/New_York
+Rome,GA,34.2570,-85.1647,America/New_York
+Roswell,GA,34.0232,-84.3616,America/New_York
+Sandy Springs,GA,33.9243,-84.3785,America/New_York
+Savannah,GA,32.0835,-81.0998,America/New_York
+Smyrna,GA,33.8840,-84.5144,America/New_York
+Snellville,GA,33.8573,-84.0199,America/New_York
+South Fulton,GA,33.5926,-84.6729,America/New_York
+St. Marys,GA,30.7305,-81.5465,America/New_York
+Statesboro,GA,32.4488,-81.7832,America/New_York
+Stockbridge,GA,33.5443,-84.2338,America/New_York
+Stonecrest,GA,33.7085,-84.1349,America/New_York
+Sugar Hill,GA,34.1065,-84.0335,America/New_York
+Suwanee,GA,34.0515,-84.0713,America/New_York
+Thomasville,GA,30.8366,-83.9788,America/New_York
+Tifton,GA,31.4505,-83.5085,America/New_York
+Tucker,GA,33.8546,-84.2171,America/New_York
+Union City,GA,33.5871,-84.5424,America/New_York
+Valdosta,GA,30.8333,-83.2803,America/New_York
+Warner Robins,GA,32.6157,-83.6266,America/New_York
+Wilmington Island,GA,32.0035,-80.9737,America/New_York
+Winder,GA,33.9926,-83.7202,America/New_York
+Woodstock,GA,34.1015,-84.5194,America/New_York
+Airport,HI,21.3399,-157.9284,Pacific/Honolulu
+Ala Moana - Kakaʻako,HI,21.2965,-157.8567,Pacific/Honolulu
+Aliamanu / Salt Lakes / Foster Village,HI,21.3602,-157.9184,Pacific/Honolulu
+Diamond Head / Kapahulu / Saint Louis Heights,HI,21.2770,-157.8113,Pacific/Honolulu
+East Honolulu,HI,21.2891,-157.7173,Pacific/Honolulu
+Hawai‘i Kai,HI,21.2964,-157.7018,Pacific/Honolulu
+Hilo,HI,19.7299,-155.0907,Pacific/Honolulu
+Honolulu,HI,21.3069,-157.8583,Pacific/Honolulu
+Joint Base Pearl Harbor Hickam,HI,21.3491,-157.9471,Pacific/Honolulu
+Kahului,HI,20.8893,-156.4729,Pacific/Honolulu
+Kailua,HI,21.4024,-157.7405,Pacific/Honolulu
+Kaimukī,HI,21.2791,-157.8014,Pacific/Honolulu
+Kalihi Valley,HI,21.3637,-157.8429,Pacific/Honolulu
+Kalihi-Palama,HI,21.3261,-157.8759,Pacific/Honolulu
+Kaneohe,HI,21.3999,-157.7989,Pacific/Honolulu
+Kapolei,HI,21.3356,-158.0582,Pacific/Honolulu
+Kapolei Villages,HI,21.3360,-158.0670,Pacific/Honolulu
+Koolauloa,HI,21.6058,-157.9265,Pacific/Honolulu
+Kuliouou - Kalani Iki,HI,21.2971,-157.7450,Pacific/Honolulu
+Kīhei,HI,20.7646,-156.4458,Pacific/Honolulu
+Liliha - Kapalama,HI,21.3374,-157.8542,Pacific/Honolulu
+Makakilo,HI,21.3524,-158.0865,Pacific/Honolulu
+Makakilo / Kapolei / Honokai Hale,HI,21.3374,-158.0968,Pacific/Honolulu
+Makakilo City,HI,21.3469,-158.0858,Pacific/Honolulu
+Makakilo-Makaīwa Hills-Kunia,HI,21.3668,-158.0733,Pacific/Honolulu
+Makiki / Lower Punchbowl / Tantalus,HI,21.3176,-157.8312,Pacific/Honolulu
+Manoa,HI,21.3161,-157.8042,Pacific/Honolulu
+McCully - Moiliili,HI,21.2946,-157.8312,Pacific/Honolulu
+Mililani Mauka,HI,21.4779,-157.9945,Pacific/Honolulu
+Mililani Mauka / Launani Valley,HI,21.4789,-157.9880,Pacific/Honolulu
+Mililani Town,HI,21.4504,-158.0150,Pacific/Honolulu
+Mō‘ili‘ili,HI,21.2947,-157.8300,Pacific/Honolulu
+Niu Valley,HI,21.2843,-157.7371,Pacific/Honolulu
+Nuuanu - Punchbowl,HI,21.3422,-157.8285,Pacific/Honolulu
+Pearl City,HI,21.3973,-157.9752,Pacific/Honolulu
+Schofield Barracks,HI,21.4984,-158.0651,Pacific/Honolulu
+Schofield-Wheeler,HI,21.4839,-158.0468,Pacific/Honolulu
+Wahiawā,HI,21.5028,-158.0246,Pacific/Honolulu
+Wahiawā-Whitmore,HI,21.5056,-158.0335,Pacific/Honolulu
+Waiau-Pacific Palisades,HI,21.4002,-157.9545,Pacific/Honolulu
+Waikīkī,HI,21.2855,-157.8359,Pacific/Honolulu
+Wailuku,HI,20.8913,-156.5060,Pacific/Honolulu
+Waipahu,HI,21.3867,-158.0092,Pacific/Honolulu
+ʻEwa Beach-Iroquois Point,HI,21.3153,-157.9913,Pacific/Honolulu
+ʻEwa Gentry-West Loch,HI,21.3533,-158.0284,Pacific/Honolulu
+‘Ewa Beach,HI,21.3156,-158.0072,Pacific/Honolulu
+‘Ewa Gentry,HI,21.3400,-158.0304,Pacific/Honolulu
+Altoona,IA,41.6442,-93.4647,America/Chicago
+Ames,IA,42.0347,-93.6199,America/Chicago
+Ankeny,IA,41.7297,-93.6058,America/Chicago
+Bettendorf,IA,41.5245,-90.5157,America/Chicago
+Burlington,IA,40.8075,-91.1129,America/Chicago
+Cedar Falls,IA,42.5278,-92.4455,America/Chicago
+Cedar Rapids,IA,42.0083,-91.6441,America/Chicago
+Clinton,IA,41.8445,-90.1887,America/Chicago
+Clive,IA,41.6030,-93.7241,America/Chicago
+Coralville,IA,41.6764,-91.5804,America/Chicago
+Council Bluffs,IA,41.2619,-95.8608,America/Chicago
+Davenport,IA,41.5236,-90.5776,America/Chicago
+Des Moines,IA,41.6005,-93.6091,America/Chicago
+Dubuque,IA,42.5006,-90.6646,America/Chicago
+Fort Dodge,IA,42.4975,-94.1680,America/Chicago
+Indianola,IA,41.3580,-93.5574,America/Chicago
+Iowa City,IA,41.6611,-91.5302,America/Chicago
+Johnston,IA,41.6730,-93.6977,America/Chicago
+Marion,IA,42.0342,-91.5977,America/Chicago
+Marshalltown,IA,42.0494,-92.9080,America/Chicago
+Mason City,IA,43.1536,-93.2010,America/Chicago
+Muscatine,IA,41.4245,-91.0432,America/Chicago
+Newton,IA,41.6997,-93.0480,America/Chicago
+North Liberty,IA,41.7492,-91.5979,America/Chicago
+Ottumwa,IA,41.0200,-92.4113,America/Chicago
+Sioux City,IA,42.5000,-96.4003,America/Chicago
+Urbandale,IA,41.6267,-93.7122,America/Chicago
+Waterloo,IA,42.4928,-92.3430,America/Chicago
+Waukee,IA,41.6117,-93.8852,America/Chicago
+West Des Moines,IA,41.5772,-93.7113,America/Chicago
+Boise,ID,43.6135,-116.2035,America/Boise
+Caldwell,ID,43.6629,-116.6874,America/Boise
+Coeur d'Alene,ID,47.6777,-116.7805,America/Los_Angeles
+Conda,ID,42.7283,-111.5324,America/Boise
+Eagle,ID,43.6954,-116.3540,America/Boise
+Eagle Foothills,ID,43.7401,-116.3879,America/Boise
+Idaho Falls,ID,43.4666,-112.0341,America/Boise
+Kuna,ID,43.4918,-116.4201,America/Boise
+Lewiston,ID,46.4166,-117.0177,America/Los_Angeles
+Lewiston Orchards,ID,46.3804,-116.9754,America/Los_Angeles
+Meridian,ID,43.6121,-116.3915,America/Boise
+Moscow,ID,46.7324,-117.0002,America/Los_Angeles
+Nampa,ID,43.5407,-116.5635,America/Boise
+Pocatello,ID,42.8713,-112.4455,America/Boise
+Post Falls,ID,47.7180,-116.9516,America/Los_Angeles
+Rexburg,ID,43.8260,-111.7897,America/Boise
+Twin Falls,ID,42.5630,-114.4609,America/Boise
+Addison,IL,41.9317,-87.9890,America/Chicago
+Albany Park,IL,41.9684,-87.7234,America/Chicago
+Algonquin,IL,42.1656,-88.2943,America/Chicago
+Alsip,IL,41.6689,-87.7387,America/Chicago
+Alton,IL,38.8906,-90.1843,America/Chicago
+Arlington Heights,IL,42.0884,-87.9806,America/Chicago
+Ashburn,IL,41.7475,-87.7112,America/Chicago
+Auburn Gresham,IL,41.7418,-87.6532,America/Chicago
+Aurora,IL,41.7606,-88.3201,America/Chicago
+Avondale,IL,41.9389,-87.7112,America/Chicago
+Bartlett,IL,41.9950,-88.1856,America/Chicago
+Batavia,IL,41.8500,-88.3126,America/Chicago
+Belleville,IL,38.5200,-89.9840,America/Chicago
+Bellwood,IL,41.8814,-87.8831,America/Chicago
+Belmont Cragin,IL,41.9317,-87.7687,America/Chicago
+Belvidere,IL,42.2639,-88.8443,America/Chicago
+Bensenville,IL,41.9550,-87.9401,America/Chicago
+Berwyn,IL,41.8506,-87.7937,America/Chicago
+Bloomingdale,IL,41.9575,-88.0809,America/Chicago
+Bloomington,IL,40.4842,-88.9937,America/Chicago
+Blue Island,IL,41.6573,-87.6800,America/Chicago
+Bolingbrook,IL,41.6986,-88.0684,America/Chicago
+Bourbonnais,IL,41.1538,-87.8875,America/Chicago
+Bradley,IL,41.1420,-87.8611,America/Chicago
+Bridgeport,IL,41.8381,-87.6512,America/Chicago
+Bridgeview,IL,41.7500,-87.8042,America/Chicago
+Brighton Park,IL,41.8189,-87.6989,America/Chicago
+Brookfield,IL,41.8239,-87.8517,America/Chicago
+Buffalo Grove,IL,42.1514,-87.9598,America/Chicago
+Burbank,IL,41.7339,-87.7795,America/Chicago
+Calumet City,IL,41.6156,-87.5295,America/Chicago
+Carbondale,IL,37.7273,-89.2168,America/Chicago
+Carol Stream,IL,41.9125,-88.1348,America/Chicago
+Carpentersville,IL,42.1211,-88.2579,America/Chicago
+Cary,IL,42.2120,-88.2381,America/Chicago
+Champaign,IL,40.1164,-88.2434,America/Chicago
+Charleston,IL,39.4962,-88.1762,America/Chicago
+Chatham,IL,41.7411,-87.6125,America/Chicago
+Chicago,IL,41.8500,-87.6500,America/Chicago
+Chicago Heights,IL,41.5061,-87.6356,America/Chicago
+Chicago Lawn,IL,41.7750,-87.6964,America/Chicago
+Chicago Loop,IL,41.8841,-87.6333,America/Chicago
+Cicero,IL,41.8456,-87.7539,America/Chicago
+Collinsville,IL,38.6703,-89.9845,America/Chicago
+Country Club Hills,IL,41.5681,-87.7203,America/Chicago
+Crest Hill,IL,41.5547,-88.0987,America/Chicago
+Crystal Lake,IL,42.2411,-88.3162,America/Chicago
+Danville,IL,40.1245,-87.6300,America/Chicago
+Darien,IL,41.7520,-87.9740,America/Chicago
+DeKalb,IL,41.9295,-88.7504,America/Chicago
+Decatur,IL,39.8403,-88.9548,America/Chicago
+Deerfield,IL,42.1711,-87.8445,America/Chicago
+Des Plaines,IL,42.0334,-87.8834,America/Chicago
+Dixon,IL,41.8389,-89.4796,America/Chicago
+Dolton,IL,41.6389,-87.6073,America/Chicago
+Douglas,IL,41.8348,-87.6181,America/Chicago
+Downers Grove,IL,41.8089,-88.0112,America/Chicago
+East Garfield Park,IL,41.8809,-87.7028,America/Chicago
+East Moline,IL,41.5009,-90.4443,America/Chicago
+East Peoria,IL,40.6662,-89.5801,America/Chicago
+East Saint Louis,IL,38.6245,-90.1509,America/Chicago
+Edgewater,IL,41.9834,-87.6639,America/Chicago
+Edwardsville,IL,38.8114,-89.9532,America/Chicago
+Elgin,IL,42.0373,-88.2812,America/Chicago
+Elk Grove Village,IL,42.0039,-87.9703,America/Chicago
+Elmhurst,IL,41.8995,-87.9403,America/Chicago
+Elmwood Park,IL,41.9211,-87.8092,America/Chicago
+Englewood,IL,41.7798,-87.6459,America/Chicago
+Evanston,IL,42.0411,-87.6901,America/Chicago
+Evergreen Park,IL,41.7206,-87.7017,America/Chicago
+Fairview Heights,IL,38.5889,-89.9904,America/Chicago
+Frankfort,IL,41.4959,-87.8487,America/Chicago
+Franklin Park,IL,41.9353,-87.8656,America/Chicago
+Freeport,IL,42.2967,-89.6212,America/Chicago
+Gage Park,IL,41.7950,-87.6962,America/Chicago
+Galesburg,IL,40.9478,-90.3712,America/Chicago
+Geneva,IL,41.8875,-88.3054,America/Chicago
+Glen Ellyn,IL,41.8775,-88.0670,America/Chicago
+Glendale Heights,IL,41.9146,-88.0649,America/Chicago
+Glenview,IL,42.0697,-87.7878,America/Chicago
+Godfrey,IL,38.9556,-90.1868,America/Chicago
+Goodings Grove,IL,41.6292,-87.9309,America/Chicago
+Grand Boulevard,IL,41.8139,-87.6173,America/Chicago
+Granite City,IL,38.7014,-90.1487,America/Chicago
+Grayslake,IL,42.3445,-88.0417,America/Chicago
+Greater Grand Crossing,IL,41.7611,-87.6149,America/Chicago
+Gurnee,IL,42.3703,-87.9020,America/Chicago
+Hanover Park,IL,41.9995,-88.1451,America/Chicago
+Harvey,IL,41.6100,-87.6467,America/Chicago
+Highland Park,IL,42.1817,-87.8003,America/Chicago
+Hinsdale,IL,41.8009,-87.9370,America/Chicago
+Hoffman Estates,IL,42.0428,-88.0798,America/Chicago
+Homer Glen,IL,41.6000,-87.9381,America/Chicago
+Homewood,IL,41.5573,-87.6656,America/Chicago
+Huntley,IL,42.1681,-88.4281,America/Chicago
+Hyde Park,IL,41.7942,-87.5939,America/Chicago
+Irving Park,IL,41.9534,-87.7365,America/Chicago
+Jacksonville,IL,39.7339,-90.2290,America/Chicago
+Joliet,IL,41.5252,-88.0834,America/Chicago
+Kankakee,IL,41.1200,-87.8611,America/Chicago
+Kenwood,IL,41.8092,-87.5975,America/Chicago
+La Grange,IL,41.8050,-87.8692,America/Chicago
+Lake Forest,IL,42.2586,-87.8406,America/Chicago
+Lake Zurich,IL,42.1970,-88.0934,America/Chicago
+Lake in the Hills,IL,42.1817,-88.3304,America/Chicago
+Lansing,IL,41.5648,-87.5389,America/Chicago
+Lemont,IL,41.6736,-88.0017,America/Chicago
+Libertyville,IL,42.2831,-87.9531,America/Chicago
+Lincoln Park,IL,41.9217,-87.6478,America/Chicago
+Lincoln Square,IL,41.9759,-87.6892,America/Chicago
+Lisle,IL,41.8011,-88.0748,America/Chicago
+Lockport,IL,41.5895,-88.0578,America/Chicago
+Logan Square,IL,41.9234,-87.6992,America/Chicago
+Lombard,IL,41.8800,-88.0078,America/Chicago
+Loves Park,IL,42.3200,-89.0582,America/Chicago
+Lower West Side,IL,41.8542,-87.6656,America/Chicago
+Machesney Park,IL,42.3472,-89.0390,America/Chicago
+Macomb,IL,40.4592,-90.6718,America/Chicago
+Marion,IL,37.7306,-88.9331,America/Chicago
+Matteson,IL,41.5039,-87.7131,America/Chicago
+Mattoon,IL,39.4831,-88.3728,America/Chicago
+Maywood,IL,41.8792,-87.8431,America/Chicago
+McHenry,IL,42.3334,-88.2668,America/Chicago
+McKinley Park,IL,41.8317,-87.6737,America/Chicago
+Melrose Park,IL,41.9006,-87.8567,America/Chicago
+Mokena,IL,41.5261,-87.8892,America/Chicago
+Moline,IL,41.5067,-90.5151,America/Chicago
+Montgomery,IL,41.7306,-88.3459,America/Chicago
+Morgan Park,IL,41.6903,-87.6667,America/Chicago
+Morton,IL,40.6128,-89.4593,America/Chicago
+Morton Grove,IL,42.0406,-87.7826,America/Chicago
+Mount Greenwood,IL,41.6981,-87.7087,America/Chicago
+Mount Prospect,IL,42.0664,-87.9373,America/Chicago
+Mount Vernon,IL,38.3173,-88.9031,America/Chicago
+Mundelein,IL,42.2631,-88.0040,America/Chicago
+Naperville,IL,41.7859,-88.1473,America/Chicago
+Near North Side,IL,41.9000,-87.6345,America/Chicago
+Near South Side,IL,41.8567,-87.6248,America/Chicago
+New City,IL,41.8075,-87.6564,America/Chicago
+New Lenox,IL,41.5120,-87.9656,America/Chicago
+Niles,IL,42.0189,-87.8028,America/Chicago
+Normal,IL,40.5142,-88.9906,America/Chicago
+North Aurora,IL,41.8061,-88.3273,America/Chicago
+North Center,IL,41.9539,-87.6790,America/Chicago
+North Chicago,IL,42.3256,-87.8412,America/Chicago
+North Lawndale,IL,41.8600,-87.7184,America/Chicago
+North Peoria,IL,40.7175,-89.5843,America/Chicago
+Northbrook,IL,42.1275,-87.8290,America/Chicago
+O'Fallon,IL,38.5923,-89.9112,America/Chicago
+Oak Forest,IL,41.6028,-87.7439,America/Chicago
+Oak Lawn,IL,41.7109,-87.7581,America/Chicago
+Oak Park,IL,41.8850,-87.7845,America/Chicago
+Orland Park,IL,41.6303,-87.8539,America/Chicago
+Oswego,IL,41.6828,-88.3515,America/Chicago
+Ottawa,IL,41.3456,-88.8426,America/Chicago
+Palatine,IL,42.1103,-88.0342,America/Chicago
+Palos Hills,IL,41.6967,-87.8170,America/Chicago
+Park Forest,IL,41.4914,-87.6745,America/Chicago
+Park Ridge,IL,42.0111,-87.8406,America/Chicago
+Pekin,IL,40.5675,-89.6407,America/Chicago
+Peoria,IL,40.6936,-89.5890,America/Chicago
+Plainfield,IL,41.6270,-88.2040,America/Chicago
+Portage Park,IL,41.9578,-87.7651,America/Chicago
+Prospect Heights,IL,42.0953,-87.9376,America/Chicago
+Quincy,IL,39.9356,-91.4099,America/Chicago
+Rock Island,IL,41.5095,-90.5787,America/Chicago
+Rockford,IL,42.2711,-89.0940,America/Chicago
+Rogers Park,IL,42.0086,-87.6667,America/Chicago
+Rolling Meadows,IL,42.0842,-88.0131,America/Chicago
+Romeoville,IL,41.6475,-88.0895,America/Chicago
+Roselle,IL,41.9847,-88.0798,America/Chicago
+Round Lake,IL,42.3534,-88.0934,America/Chicago
+Round Lake Beach,IL,42.3717,-88.0901,America/Chicago
+Schaumburg,IL,42.0334,-88.0834,America/Chicago
+Shorewood,IL,41.5200,-88.2017,America/Chicago
+Skokie,IL,42.0334,-87.7334,America/Chicago
+South Chicago,IL,41.7398,-87.5542,America/Chicago
+South Elgin,IL,41.9942,-88.2923,America/Chicago
+South Holland,IL,41.6009,-87.6070,America/Chicago
+South Lawndale,IL,41.8436,-87.7125,America/Chicago
+South Shore,IL,41.7620,-87.5778,America/Chicago
+Springfield,IL,39.8017,-89.6437,America/Chicago
+St. Charles,IL,41.9142,-88.3087,America/Chicago
+Sterling,IL,41.7886,-89.6962,America/Chicago
+Streamwood,IL,42.0256,-88.1784,America/Chicago
+Sycamore,IL,41.9889,-88.6868,America/Chicago
+Tinley Park,IL,41.5734,-87.7845,America/Chicago
+Upper Alton,IL,38.9114,-90.1507,America/Chicago
+Uptown,IL,41.9659,-87.6526,America/Chicago
+Urbana,IL,40.1106,-88.2073,America/Chicago
+Vernon Hills,IL,42.2195,-87.9795,America/Chicago
+Villa Park,IL,41.8897,-87.9890,America/Chicago
+Wasco,IL,41.9381,-88.4045,America/Chicago
+Washington,IL,40.7037,-89.4073,America/Chicago
+Waukegan,IL,42.3636,-87.8448,America/Chicago
+West Chicago,IL,41.8847,-88.2040,America/Chicago
+West Elsdon,IL,41.7939,-87.7245,America/Chicago
+West Englewood,IL,41.7781,-87.6667,America/Chicago
+West Garfield Park,IL,41.8806,-87.7292,America/Chicago
+West Lawn,IL,41.7728,-87.7223,America/Chicago
+West Ridge,IL,41.9997,-87.6928,America/Chicago
+West Town,IL,41.8938,-87.6749,America/Chicago
+Westchester,IL,41.8506,-87.8820,America/Chicago
+Westmont,IL,41.7959,-87.9756,America/Chicago
+Wheaton,IL,41.8661,-88.1070,America/Chicago
+Wheeling,IL,42.1392,-87.9290,America/Chicago
+Wilmette,IL,42.0722,-87.7228,America/Chicago
+Woodlawn,IL,41.7795,-87.5995,America/Chicago
+Woodridge,IL,41.7470,-88.0503,America/Chicago
+Woodstock,IL,42.3147,-88.4487,America/Chicago
+Yorkville,IL,41.6411,-88.4473,America/Chicago
+Zion,IL,42.4461,-87.8328,America/Chicago
+Anderson,IN,40.1053,-85.6803,America/Indiana/Indianapolis
+Avon,IN,39.7628,-86.3997,America/Indiana/Indianapolis
+Bloomington,IN,39.1653,-86.5264,America/Indiana/Indianapolis
+Broad Ripple,IN,39.8667,-86.1416,America/Indiana/Indianapolis
+Brownsburg,IN,39.8434,-86.3978,America/Indiana/Indianapolis
+Carmel,IN,39.9784,-86.1180,America/Indiana/Indianapolis
+Clarksville,IN,38.2967,-85.7600,America/Kentucky/Louisville
+Columbus,IN,39.2014,-85.9214,America/Indiana/Indianapolis
+Crawfordsville,IN,40.0412,-86.8744,America/Indiana/Indianapolis
+Crown Point,IN,41.4170,-87.3653,America/Chicago
+Dyer,IN,41.4942,-87.5217,America/Chicago
+East Chicago,IN,41.6392,-87.4548,America/Chicago
+Elkhart,IN,41.6820,-85.9767,America/Indiana/Indianapolis
+Evansville,IN,37.9748,-87.5559,America/Chicago
+Fairfield Heights,IN,39.8286,-86.3822,America/Indiana/Indianapolis
+Fishers,IN,39.9556,-86.0139,America/Indiana/Indianapolis
+Fort Wayne,IN,41.1306,-85.1289,America/Indiana/Indianapolis
+Frankfort,IN,40.2795,-86.5108,America/Indiana/Indianapolis
+Franklin,IN,39.4806,-86.0550,America/Indiana/Indianapolis
+Gary,IN,41.5934,-87.3464,America/Chicago
+Goshen,IN,41.5823,-85.8344,America/Indiana/Indianapolis
+Granger,IN,41.7534,-86.1108,America/Indiana/Indianapolis
+Greenfield,IN,39.7850,-85.7694,America/Indiana/Indianapolis
+Greenwood,IN,39.6137,-86.1067,America/Indiana/Indianapolis
+Griffith,IN,41.5284,-87.4236,America/Chicago
+Hammond,IN,41.5834,-87.5000,America/Chicago
+Highland,IN,41.5536,-87.4520,America/Chicago
+Hobart,IN,41.5323,-87.2550,America/Chicago
+Huntington,IN,40.8831,-85.4975,America/Indiana/Indianapolis
+Indianapolis,IN,39.7684,-86.1580,America/Indiana/Indianapolis
+Jasper,IN,38.3914,-86.9311,America/Indiana/Vincennes
+Jeffersonville,IN,38.2776,-85.7372,America/Kentucky/Louisville
+Kokomo,IN,40.4864,-86.1336,America/Indiana/Indianapolis
+La Porte,IN,41.6077,-86.7139,America/Chicago
+Lafayette,IN,40.4167,-86.8753,America/Indiana/Indianapolis
+Lawrence,IN,39.8387,-86.0253,America/Indiana/Indianapolis
+Lebanon,IN,40.0484,-86.4692,America/Indiana/Indianapolis
+Logansport,IN,40.7545,-86.3567,America/Indiana/Indianapolis
+Marion,IN,40.5584,-85.6591,America/Indiana/Indianapolis
+Merrillville,IN,41.4828,-87.3328,America/Chicago
+Michigan City,IN,41.7075,-86.8950,America/Chicago
+Mishawaka,IN,41.6620,-86.1586,America/Indiana/Indianapolis
+Muncie,IN,40.1934,-85.3864,America/Indiana/Indianapolis
+Munster,IN,41.5645,-87.5125,America/Chicago
+New Albany,IN,38.2856,-85.8241,America/Kentucky/Louisville
+New Castle,IN,39.9289,-85.3702,America/Indiana/Indianapolis
+New Haven,IN,41.0706,-85.0144,America/Indiana/Indianapolis
+Noblesville,IN,40.0456,-86.0086,America/Indiana/Indianapolis
+Plainfield,IN,39.7042,-86.3994,America/Indiana/Indianapolis
+Portage,IN,41.5759,-87.1762,America/Chicago
+Richmond,IN,39.8289,-84.8902,America/Indiana/Indianapolis
+Schererville,IN,41.4789,-87.4548,America/Chicago
+Seymour,IN,38.9592,-85.8902,America/Indiana/Indianapolis
+Shelbyville,IN,39.5214,-85.7769,America/Indiana/Indianapolis
+South Bend,IN,41.6834,-86.2500,America/Indiana/Indianapolis
+Terre Haute,IN,39.4667,-87.4139,America/Indiana/Indianapolis
+Valparaiso,IN,41.4731,-87.0611,America/Chicago
+Vincennes,IN,38.6773,-87.5286,America/Chicago
+West Lafayette,IN,40.4259,-86.9081,America/Indiana/Indianapolis
+Westfield,IN,40.0428,-86.1275,America/Indiana/Indianapolis
+Zionsville,IN,39.9509,-86.2619,America/Indiana/Indianapolis
+Derby,KS,37.5456,-97.2689,America/Chicago
+Dodge City,KS,37.7528,-100.0171,America/Chicago
+Emporia,KS,38.4039,-96.1817,America/Chicago
+Garden City,KS,37.9717,-100.8727,America/Chicago
+Gardner,KS,38.8108,-94.9272,America/Chicago
+Great Bend,KS,38.3645,-98.7648,America/Chicago
+Hays,KS,38.8792,-99.3268,America/Chicago
+Hutchinson,KS,38.0608,-97.9298,America/Chicago
+Junction City,KS,39.0286,-96.8314,America/Chicago
+Kansas City,KS,39.1142,-94.6275,America/Chicago
+Lawrence,KS,38.9717,-95.2352,America/Chicago
+Leavenworth,KS,39.3111,-94.9225,America/Chicago
+Leawood,KS,38.9667,-94.6169,America/Chicago
+Lenexa,KS,38.9536,-94.7336,America/Chicago
+Liberal,KS,37.0431,-100.9210,America/Chicago
+Manhattan,KS,39.1836,-96.5717,America/Chicago
+Newton,KS,38.0467,-97.3450,America/Chicago
+Olathe,KS,38.8814,-94.8191,America/Chicago
+Overland Park,KS,38.9822,-94.6708,America/Chicago
+Pittsburg,KS,37.4109,-94.7050,America/Chicago
+Prairie Village,KS,38.9917,-94.6336,America/Chicago
+Salina,KS,38.8403,-97.6114,America/Chicago
+Shawnee,KS,39.0417,-94.7202,America/Chicago
+Topeka,KS,39.0483,-95.6780,America/Chicago
+Wichita,KS,37.6922,-97.3375,America/Chicago
+Ashland,KY,38.4784,-82.6379,America/New_York
+Bowling Green,KY,36.9903,-86.4436,America/Chicago
+Burlington,KY,39.0276,-84.7241,America/New_York
+Covington,KY,39.0837,-84.5085,America/New_York
+Danville,KY,37.6456,-84.7722,America/New_York
+Elizabethtown,KY,37.6940,-85.8591,America/New_York
+Erlanger,KY,39.0167,-84.6008,America/New_York
+Fern Creek,KY,38.1598,-85.5877,America/Kentucky/Louisville
+Florence,KY,38.9990,-84.6266,America/New_York
+Fort Thomas,KY,39.0751,-84.4472,America/New_York
+Frankfort,KY,38.2009,-84.8733,America/New_York
+Georgetown,KY,38.2098,-84.5588,America/New_York
+Henderson,KY,37.8362,-87.5900,America/Chicago
+Highview,KY,38.1429,-85.6241,America/Kentucky/Louisville
+Hopkinsville,KY,36.8656,-87.4912,America/Chicago
+Independence,KY,38.9431,-84.5441,America/New_York
+Jeffersontown,KY,38.1942,-85.5644,America/Kentucky/Louisville
+Lexington,KY,37.9887,-84.4777,America/New_York
+Lexington-Fayette,KY,38.0498,-84.4586,America/New_York
+Louisville,KY,38.2542,-85.7594,America/Kentucky/Louisville
+Madisonville,KY,37.3281,-87.4989,America/Chicago
+Meads,KY,38.4126,-82.7091,America/New_York
+Murray,KY,36.6103,-88.3148,America/Chicago
+Newburg,KY,38.1601,-85.6597,America/Kentucky/Louisville
+Newport,KY,39.0915,-84.4958,America/New_York
+Nicholasville,KY,37.8806,-84.5730,America/New_York
+Okolona,KY,38.1412,-85.6877,America/Kentucky/Louisville
+Owensboro,KY,37.7742,-87.1133,America/Chicago
+Paducah,KY,37.0834,-88.6000,America/Chicago
+Pleasure Ridge Park,KY,38.1454,-85.8583,America/Kentucky/Louisville
+Radcliff,KY,37.8404,-85.9491,America/New_York
+Richmond,KY,37.7479,-84.2947,America/New_York
+Saint Matthews,KY,38.2529,-85.6558,America/Kentucky/Louisville
+Shelbyville,KY,38.2120,-85.2236,America/New_York
+Shively,KY,38.2001,-85.8227,America/Kentucky/Louisville
+Valley Station,KY,38.1112,-85.8702,America/Kentucky/Louisville
+Winchester,KY,37.9901,-84.1796,America/New_York
+Alexandria,LA,31.3113,-92.4451,America/Chicago
+Baton Rouge,LA,30.4433,-91.1875,America/Chicago
+Bayou Cane,LA,29.6241,-90.7512,America/Chicago
+Bossier City,LA,32.5160,-93.7321,America/Chicago
+Central,LA,30.5543,-91.0368,America/Chicago
+Chalmette,LA,29.9430,-89.9654,America/Chicago
+Estelle,LA,29.8458,-90.1067,America/Chicago
+Gretna,LA,29.9147,-90.0540,America/Chicago
+Hammond,LA,30.5046,-90.4629,America/Chicago
+Harvey,LA,29.9035,-90.0773,America/Chicago
+Houma,LA,29.5958,-90.7195,America/Chicago
+Kenner,LA,29.9941,-90.2417,America/Chicago
+Lafayette,LA,30.2241,-92.0198,America/Chicago
+Lake Charles,LA,30.2131,-93.2044,America/Chicago
+Laplace,LA,30.0670,-90.4815,America/Chicago
+Marrero,LA,29.8994,-90.1004,America/Chicago
+Metairie,LA,29.9841,-90.1529,America/Chicago
+Metairie Terrace,LA,29.9785,-90.1640,America/Chicago
+Monroe,LA,32.5093,-92.1193,America/Chicago
+Natchitoches,LA,31.7607,-93.0863,America/Chicago
+New Iberia,LA,30.0035,-91.8187,America/Chicago
+New Orleans,LA,29.9547,-90.0751,America/Chicago
+Opelousas,LA,30.5335,-92.0815,America/Chicago
+Prairieville,LA,30.3030,-90.9720,America/Chicago
+Ruston,LA,32.5232,-92.6379,America/Chicago
+Shenandoah,LA,30.4013,-91.0009,America/Chicago
+Shreveport,LA,32.5251,-93.7502,America/Chicago
+Slidell,LA,30.2752,-89.7812,America/Chicago
+Sulphur,LA,30.2366,-93.3774,America/Chicago
+Terrytown,LA,29.9102,-90.0326,America/Chicago
+Zachary,LA,30.6485,-91.1565,America/Chicago
+Abington,MA,42.1048,-70.9453,America/New_York
+Acton,MA,42.4851,-71.4328,America/New_York
+Agawam,MA,42.0695,-72.6148,America/New_York
+Allston,MA,42.3584,-71.1259,America/New_York
+Amesbury,MA,42.8584,-70.9300,America/New_York
+Amherst,MA,42.3672,-72.5185,America/New_York
+Amherst Center,MA,42.3754,-72.5192,America/New_York
+Arlington,MA,42.4154,-71.1564,America/New_York
+Ashland,MA,42.2612,-71.4634,America/New_York
+Ashmont,MA,42.2834,-71.0689,America/New_York
+Attleboro,MA,41.9445,-71.2856,America/New_York
+Auburn,MA,42.1945,-71.8356,America/New_York
+Back Bay,MA,42.3501,-71.0870,America/New_York
+Barnstable,MA,41.7001,-70.2995,America/New_York
+Belmont,MA,42.3959,-71.1787,America/New_York
+Beverly,MA,42.5584,-70.8800,America/New_York
+Beverly Cove,MA,42.5534,-70.8537,America/New_York
+Billerica,MA,42.5584,-71.2690,America/New_York
+Boston,MA,42.3584,-71.0598,America/New_York
+Braintree,MA,42.2038,-71.0022,America/New_York
+Brighton,MA,42.3501,-71.1564,America/New_York
+Brockton,MA,42.0834,-71.0184,America/New_York
+Brookline,MA,42.3318,-71.1212,America/New_York
+Burlington,MA,42.5048,-71.1956,America/New_York
+Cambridge,MA,42.3751,-71.1056,America/New_York
+Canton,MA,42.1584,-71.1448,America/New_York
+Charlestown,MA,42.3779,-71.0620,America/New_York
+Chelmsford,MA,42.5998,-71.3673,America/New_York
+Chelsea,MA,42.3918,-71.0328,America/New_York
+Chestnut Hill,MA,42.3306,-71.1662,America/New_York
+Chicopee,MA,42.1487,-72.6079,America/New_York
+Concord,MA,42.4604,-71.3490,America/New_York
+Danvers,MA,42.5751,-70.9300,America/New_York
+Dedham,MA,42.2418,-71.1662,America/New_York
+Dorchester,MA,42.2973,-71.0745,America/New_York
+Dracut,MA,42.6704,-71.3020,America/New_York
+Duxbury,MA,42.0418,-70.6723,America/New_York
+East Boston,MA,42.3751,-71.0392,America/New_York
+East Longmeadow,MA,42.0645,-72.5126,America/New_York
+Easthampton,MA,42.2668,-72.6690,America/New_York
+Easton,MA,42.0245,-71.1287,America/New_York
+Everett,MA,42.4084,-71.0537,America/New_York
+Fairhaven,MA,41.6376,-70.9036,America/New_York
+Fall River,MA,41.7015,-71.1551,America/New_York
+Fenway/Kenmore,MA,42.3449,-71.1002,America/New_York
+Fitchburg,MA,42.5834,-71.8023,America/New_York
+Framingham,MA,42.2793,-71.4162,America/New_York
+Framingham Center,MA,42.2973,-71.4370,America/New_York
+Franklin,MA,42.0834,-71.3967,America/New_York
+Gardner,MA,42.5751,-71.9981,America/New_York
+Gloucester,MA,42.6140,-70.6631,America/New_York
+Grafton,MA,42.2070,-71.6856,America/New_York
+Greenfield,MA,42.5876,-72.5995,America/New_York
+Hanover,MA,42.1132,-70.8120,America/New_York
+Haverhill,MA,42.7762,-71.0773,America/New_York
+Holden,MA,42.3518,-71.8634,America/New_York
+Holyoke,MA,42.2043,-72.6162,America/New_York
+Hyde Park,MA,42.2557,-71.1245,America/New_York
+Jamaica Plain,MA,42.3098,-71.1203,America/New_York
+Lawrence,MA,42.7070,-71.1631,America/New_York
+Leominster,MA,42.5251,-71.7598,America/New_York
+Lexington,MA,42.4473,-71.2245,America/New_York
+Longmeadow,MA,42.0501,-72.5829,America/New_York
+Lowell,MA,42.6334,-71.3162,America/New_York
+Ludlow,MA,42.1601,-72.4759,America/New_York
+Lynn,MA,42.4668,-70.9495,America/New_York
+Malden,MA,42.4251,-71.0662,America/New_York
+Mansfield,MA,42.0334,-71.2189,America/New_York
+Marblehead,MA,42.5001,-70.8578,America/New_York
+Marlborough,MA,42.3459,-71.5523,America/New_York
+Mattapan,MA,42.2723,-71.0870,America/New_York
+Medford,MA,42.4184,-71.1062,America/New_York
+Melrose,MA,42.4584,-71.0662,America/New_York
+Methuen,MA,42.7262,-71.1909,America/New_York
+Middleborough,MA,41.8932,-70.9112,America/New_York
+Milford,MA,42.1398,-71.5162,America/New_York
+Milton,MA,42.2495,-71.0662,America/New_York
+Mission Hill,MA,42.3344,-71.1085,America/New_York
+Natick,MA,42.2834,-71.3495,America/New_York
+Needham,MA,42.2834,-71.2328,America/New_York
+New Bedford,MA,41.6353,-70.9270,America/New_York
+Newburyport,MA,42.8126,-70.8773,America/New_York
+Newton,MA,42.3370,-71.2092,America/New_York
+North Andover,MA,42.6987,-71.1351,America/New_York
+North Attleborough Center,MA,41.9726,-71.3247,America/New_York
+North Chicopee,MA,42.1834,-72.5995,America/New_York
+Northampton,MA,42.3251,-72.6412,America/New_York
+Norton,MA,41.9668,-71.1870,America/New_York
+Norwood,MA,42.1945,-71.1995,America/New_York
+Orient Heights,MA,42.3876,-71.0037,America/New_York
+Palmer,MA,42.1584,-72.3287,America/New_York
+Peabody,MA,42.5279,-70.9287,America/New_York
+Pittsfield,MA,42.4501,-73.2454,America/New_York
+Quincy,MA,42.2529,-71.0023,America/New_York
+Randolph,MA,42.1626,-71.0412,America/New_York
+Reading,MA,42.5256,-71.0953,America/New_York
+Revere,MA,42.4084,-71.0120,America/New_York
+Rockland,MA,42.1307,-70.9162,America/New_York
+Roslindale,MA,42.2912,-71.1245,America/New_York
+Roxbury Crossing,MA,42.3306,-71.0912,America/New_York
+Salem,MA,42.5198,-70.8955,America/New_York
+Saugus,MA,42.4648,-71.0101,America/New_York
+Shrewsbury,MA,42.2959,-71.7129,America/New_York
+Somerset,MA,41.7696,-71.1287,America/New_York
+Somerville,MA,42.3876,-71.0995,America/New_York
+South Boston,MA,42.3334,-71.0495,America/New_York
+South Hadley,MA,42.2584,-72.5745,America/New_York
+South Peabody,MA,42.5098,-70.9495,America/New_York
+Southbridge,MA,42.0751,-72.0334,America/New_York
+Springfield,MA,42.1015,-72.5898,America/New_York
+Stoneham,MA,42.4801,-71.0995,America/New_York
+Stoughton,MA,42.1251,-71.1023,America/New_York
+Sudbury,MA,42.3834,-71.4162,America/New_York
+Swansea,MA,41.7482,-71.1898,America/New_York
+Taunton,MA,41.9001,-71.0898,America/New_York
+Tewksbury,MA,42.6106,-71.2342,America/New_York
+Wakefield,MA,42.5065,-71.0728,America/New_York
+Waltham,MA,42.3765,-71.2356,America/New_York
+Watertown,MA,42.3709,-71.1828,America/New_York
+Wellesley,MA,42.2965,-71.2926,America/New_York
+West Roxbury,MA,42.2793,-71.1495,America/New_York
+West Springfield,MA,42.1070,-72.6204,America/New_York
+Westfield,MA,42.1251,-72.7495,America/New_York
+Westford,MA,42.5793,-71.4378,America/New_York
+Weymouth,MA,42.2209,-70.9398,America/New_York
+Wilmington,MA,42.5465,-71.1737,America/New_York
+Winchester,MA,42.4523,-71.1370,America/New_York
+Winthrop,MA,42.3751,-70.9828,America/New_York
+Woburn,MA,42.4793,-71.1523,America/New_York
+Worcester,MA,42.2626,-71.8023,America/New_York
+Yarmouth,MA,41.7057,-70.2286,America/New_York
+Aberdeen,MD,39.5096,-76.1641,America/New_York
+Adelphi,MD,39.0032,-76.9719,America/New_York
+Annapolis,MD,38.9786,-76.4918,America/New_York
+Arbutus,MD,39.2546,-76.7000,America/New_York
+Arnold,MD,39.0321,-76.5027,America/New_York
+Aspen Hill,MD,39.0795,-77.0730,America/New_York
+Ballenger Creek,MD,39.3726,-77.4353,America/New_York
+Baltimore,MD,39.2904,-76.6122,America/New_York
+Bel Air North,MD,39.5543,-76.3731,America/New_York
+Bel Air South,MD,39.5051,-76.3198,America/New_York
+Beltsville,MD,39.0348,-76.9075,America/New_York
+Bethesda,MD,38.9807,-77.1003,America/New_York
+Bowie,MD,38.9428,-76.7303,America/New_York
+Calverton,MD,39.0576,-76.9358,America/New_York
+Camp Springs,MD,38.8040,-76.9066,America/New_York
+Carney,MD,39.3943,-76.5236,America/New_York
+Catonsville,MD,39.2721,-76.7319,America/New_York
+Chillum,MD,38.9637,-76.9908,America/New_York
+Clinton,MD,38.7651,-76.8983,America/New_York
+Cloverly,MD,39.1082,-76.9977,America/New_York
+Cockeysville,MD,39.4812,-76.6439,America/New_York
+College Park,MD,38.9807,-76.9369,America/New_York
+Columbia,MD,39.2404,-76.8394,America/New_York
+Crofton,MD,39.0018,-76.6875,America/New_York
+Cumberland,MD,39.6529,-78.7625,America/New_York
+Damascus,MD,39.2884,-77.2039,America/New_York
+Dundalk,MD,39.2507,-76.5205,America/New_York
+East Riverdale,MD,38.9580,-76.9110,America/New_York
+Easton,MD,38.7743,-76.0763,America/New_York
+Edgewood,MD,39.4187,-76.2944,America/New_York
+Eldersburg,MD,39.4037,-76.9503,America/New_York
+Elkridge,MD,39.2126,-76.7136,America/New_York
+Elkton,MD,39.6068,-75.8333,America/New_York
+Ellicott City,MD,39.2673,-76.7983,America/New_York
+Essex,MD,39.3093,-76.4750,America/New_York
+Fairland,MD,39.0762,-76.9578,America/New_York
+Ferndale,MD,39.1832,-76.6402,America/New_York
+Fort Washington,MD,38.7073,-77.0230,America/New_York
+Frankford,MD,39.3293,-76.5446,America/New_York
+Frederick,MD,39.4143,-77.4105,America/New_York
+Gaithersburg,MD,39.1434,-77.2014,America/New_York
+Germantown,MD,39.1732,-77.2716,America/New_York
+Glassmanor,MD,38.8190,-76.9986,America/New_York
+Glen Burnie,MD,39.1626,-76.6247,America/New_York
+Greater Upper Marlboro,MD,38.8314,-76.7483,America/New_York
+Green Haven,MD,39.1395,-76.5477,America/New_York
+Greenbelt,MD,39.0046,-76.8755,America/New_York
+Gwynn Oak,MD,39.3326,-76.6928,America/New_York
+Hagerstown,MD,39.6418,-77.7200,America/New_York
+Hanover,MD,39.1929,-76.7241,America/New_York
+Hillcrest Heights,MD,38.8329,-76.9594,America/New_York
+Hunt Valley,MD,39.4998,-76.6411,America/New_York
+Hyattsville,MD,38.9559,-76.9455,America/New_York
+Ilchester,MD,39.2260,-76.7890,America/New_York
+Lake Shore,MD,39.1071,-76.4850,America/New_York
+Landover,MD,38.9340,-76.8966,America/New_York
+Langley Park,MD,38.9887,-76.9814,America/New_York
+Lanham-Seabrook,MD,38.9684,-76.8511,America/New_York
+Laurel,MD,39.0993,-76.8483,America/New_York
+Lochearn,MD,39.3407,-76.7222,America/New_York
+Lutherville-Timonium,MD,39.4400,-76.6110,America/New_York
+Maryland City,MD,39.0921,-76.8178,America/New_York
+Middle River,MD,39.3343,-76.4394,America/New_York
+Milford Mill,MD,39.3479,-76.7700,America/New_York
+Montgomery Village,MD,39.1768,-77.1953,America/New_York
+North Bel Air,MD,39.5398,-76.3550,America/New_York
+North Bethesda,MD,39.0446,-77.1189,America/New_York
+North Potomac,MD,39.1010,-77.2440,America/New_York
+Odenton,MD,39.0840,-76.7002,America/New_York
+Olney,MD,39.1532,-77.0669,America/New_York
+Owings Mills,MD,39.4196,-76.7802,America/New_York
+Oxon Hill,MD,38.8034,-76.9897,America/New_York
+Oxon Hill-Glassmanor,MD,38.7961,-76.9750,America/New_York
+Parkville,MD,39.3773,-76.5397,America/New_York
+Parole,MD,38.9810,-76.5450,America/New_York
+Pasadena,MD,39.1190,-76.5711,America/New_York
+Perry Hall,MD,39.4126,-76.4636,America/New_York
+Pikesville,MD,39.3743,-76.7225,America/New_York
+Potomac,MD,39.0182,-77.2086,America/New_York
+Randallstown,MD,39.3673,-76.7952,America/New_York
+Redland,MD,39.1454,-77.1441,America/New_York
+Reisterstown,MD,39.4698,-76.8319,America/New_York
+Rockville,MD,39.0840,-77.1528,America/New_York
+Rosedale,MD,39.3201,-76.5155,America/New_York
+Rossville,MD,39.3370,-76.4880,America/New_York
+Saint Charles,MD,38.6032,-76.9386,America/New_York
+Salisbury,MD,38.3607,-75.5994,America/New_York
+Scaggsville,MD,39.1451,-76.9002,America/New_York
+Seabrook,MD,38.9740,-76.8490,America/New_York
+Severn,MD,39.1371,-76.6983,America/New_York
+Severna Park,MD,39.0704,-76.5452,America/New_York
+Silver Spring,MD,38.9907,-77.0261,America/New_York
+South Bel Air,MD,39.5332,-76.3375,America/New_York
+South Gate,MD,39.1290,-76.6258,America/New_York
+South Laurel,MD,39.0698,-76.8503,America/New_York
+St. Charles,MD,38.6073,-76.9248,America/New_York
+Suitland,MD,38.8487,-76.9239,America/New_York
+Suitland-Silver Hill,MD,38.8469,-76.9259,America/New_York
+Takoma Park,MD,38.9779,-77.0075,America/New_York
+Towson,MD,39.4015,-76.6019,America/New_York
+Waldorf,MD,38.6246,-76.9391,America/New_York
+West Elkridge,MD,39.2071,-76.7269,America/New_York
+Westminster,MD,39.5754,-76.9958,America/New_York
+Wheaton,MD,39.0398,-77.0553,America/New_York
+White Oak,MD,39.0398,-76.9930,America/New_York
+Woodlawn,MD,39.3229,-76.7280,America/New_York
+Auburn,ME,44.0979,-70.2312,America/New_York
+Augusta,ME,44.3106,-69.7795,America/New_York
+Bangor,ME,44.7988,-68.7726,America/New_York
+Biddeford,ME,43.4926,-70.4534,America/New_York
+Brunswick,ME,43.9145,-69.9653,America/New_York
+Lewiston,ME,44.1003,-70.2148,America/New_York
+Portland,ME,43.6574,-70.2589,America/New_York
+Saco,ME,43.5009,-70.4428,America/New_York
+Sanford,ME,43.4393,-70.7742,America/New_York
+South Portland,ME,43.6415,-70.2409,America/New_York
+South Portland Gardens,ME,43.6390,-70.3153,America/New_York
+Waterville,ME,44.5520,-69.6317,America/New_York
+West Scarborough,ME,43.5704,-70.3878,America/New_York
+Westbrook,ME,43.6770,-70.3712,America/New_York
+Adrian,MI,41.8976,-84.0372,America/Detroit
+Allen Park,MI,42.2575,-83.2110,America/Detroit
+Allendale,MI,42.9723,-85.9536,America/Detroit
+Ann Arbor,MI,42.2776,-83.7409,America/Detroit
+Auburn Hills,MI,42.6875,-83.2341,America/Detroit
+Battle Creek,MI,42.3173,-85.1782,America/Detroit
+Bay City,MI,43.5945,-83.8889,America/Detroit
+Berkley,MI,42.5031,-83.1835,America/Detroit
+Birmingham,MI,42.5467,-83.2113,America/Detroit
+Burton,MI,42.9995,-83.6163,America/Detroit
+Canton,MI,42.3087,-83.4822,America/Detroit
+Clinton Township,MI,42.5870,-82.9199,America/Detroit
+Dearborn,MI,42.3223,-83.1763,America/Detroit
+Dearborn Heights,MI,42.3370,-83.2733,America/Detroit
+Detroit,MI,42.3314,-83.0457,America/Detroit
+East Lansing,MI,42.7370,-84.4839,America/Detroit
+Eastpointe,MI,42.4684,-82.9555,America/Detroit
+Farmington Hills,MI,42.4853,-83.3772,America/Detroit
+Ferndale,MI,42.4606,-83.1346,America/Detroit
+Flint,MI,43.0125,-83.6875,America/Detroit
+Forest Hills,MI,42.9595,-85.4898,America/Detroit
+Garden City,MI,42.3256,-83.3310,America/Detroit
+Grand Rapids,MI,42.9634,-85.6681,America/Detroit
+Grandville,MI,42.9098,-85.7631,America/Detroit
+Grosse Pointe Woods,MI,42.4436,-82.9069,America/Detroit
+Hamtramck,MI,42.3928,-83.0496,America/Detroit
+Haslett,MI,42.7470,-84.4011,America/Detroit
+Hazel Park,MI,42.4625,-83.1041,America/Detroit
+Holland,MI,42.7875,-86.1089,America/Detroit
+Holt,MI,42.6406,-84.5152,America/Detroit
+Inkster,MI,42.2942,-83.3099,America/Detroit
+Jackson,MI,42.2459,-84.4013,America/Detroit
+Jenison,MI,42.9072,-85.7920,America/Detroit
+Kalamazoo,MI,42.2917,-85.5872,America/Detroit
+Kentwood,MI,42.8695,-85.6448,America/Detroit
+Lansing,MI,42.7325,-84.5555,America/Detroit
+Lincoln Park,MI,42.2506,-83.1785,America/Detroit
+Livonia,MI,42.3684,-83.3527,America/Detroit
+Madison Heights,MI,42.4859,-83.1052,America/Detroit
+Marquette,MI,46.5435,-87.3954,America/Detroit
+Midland,MI,43.6156,-84.2472,America/Detroit
+Monroe,MI,41.9164,-83.3977,America/Detroit
+Mount Clemens,MI,42.5973,-82.8780,America/Detroit
+Mount Pleasant,MI,43.5978,-84.7675,America/Detroit
+Muskegon,MI,43.2342,-86.2484,America/Detroit
+Norton Shores,MI,43.1689,-86.2639,America/Detroit
+Novi,MI,42.4806,-83.4755,America/Detroit
+Oak Park,MI,42.4595,-83.1827,America/Detroit
+Okemos,MI,42.7223,-84.4275,America/Detroit
+Pontiac,MI,42.6389,-83.2910,America/Detroit
+Port Huron,MI,42.9709,-82.4249,America/Detroit
+Portage,MI,42.2011,-85.5800,America/Detroit
+Redford,MI,42.3834,-83.2966,America/Detroit
+Redford DUPLICATE OF https://www.geonames.org/5006917/redford.html,MI,42.3948,-83.2955,America/Detroit
+Rochester Hills,MI,42.6584,-83.1499,America/Detroit
+Romulus,MI,42.2223,-83.3966,America/Detroit
+Roseville,MI,42.4973,-82.9371,America/Detroit
+Royal Oak,MI,42.4895,-83.1446,America/Detroit
+Saginaw,MI,43.4195,-83.9508,America/Detroit
+Saginaw Township North,MI,43.4600,-84.0067,America/Detroit
+Saint Clair Shores,MI,42.4970,-82.8888,America/Detroit
+Shelby,MI,42.6709,-83.0330,America/Detroit
+Southfield,MI,42.4734,-83.2219,America/Detroit
+Southgate,MI,42.2139,-83.1938,America/Detroit
+Sterling Heights,MI,42.5803,-83.0302,America/Detroit
+Taylor,MI,42.2409,-83.2696,America/Detroit
+Traverse City,MI,44.7631,-85.6206,America/Detroit
+Trenton,MI,42.1395,-83.1783,America/Detroit
+Troy,MI,42.6056,-83.1499,America/Detroit
+Walker,MI,43.0014,-85.7681,America/Detroit
+Warren,MI,42.4904,-83.0130,America/Detroit
+Waterford,MI,42.6930,-83.4118,America/Detroit
+Waverly,MI,42.7392,-84.6208,America/Detroit
+Wayne,MI,42.2814,-83.3863,America/Detroit
+West Bloomfield Township,MI,42.5689,-83.3836,America/Detroit
+Westland,MI,42.3242,-83.4002,America/Detroit
+Wyandotte,MI,42.2142,-83.1499,America/Detroit
+Wyoming,MI,42.9134,-85.7053,America/Detroit
+Ypsilanti,MI,42.2411,-83.6130,America/Detroit
+Albert Lea,MN,43.6480,-93.3683,America/Chicago
+Andover,MN,45.2333,-93.2913,America/Chicago
+Anoka,MN,45.1977,-93.3872,America/Chicago
+Apple Valley,MN,44.7319,-93.2177,America/Chicago
+Austin,MN,43.6666,-92.9746,America/Chicago
+Blaine,MN,45.1608,-93.2349,America/Chicago
+Bloomington,MN,44.8408,-93.2983,America/Chicago
+Brooklyn Center,MN,45.0761,-93.3327,America/Chicago
+Brooklyn Park,MN,45.0941,-93.3563,America/Chicago
+Buffalo,MN,45.1719,-93.8747,America/Chicago
+Burnsville,MN,44.7677,-93.2777,America/Chicago
+Champlin,MN,45.1889,-93.3975,America/Chicago
+Chanhassen,MN,44.8622,-93.5308,America/Chicago
+Chaska,MN,44.7894,-93.6022,America/Chicago
+Columbia Heights,MN,45.0408,-93.2630,America/Chicago
+Coon Rapids,MN,45.1200,-93.2877,America/Chicago
+Cottage Grove,MN,44.8277,-92.9438,America/Chicago
+Crystal,MN,45.0327,-93.3602,America/Chicago
+Duluth,MN,46.7833,-92.1066,America/Chicago
+Eagan,MN,44.8041,-93.1669,America/Chicago
+Eden Prairie,MN,44.8547,-93.4708,America/Chicago
+Edina,MN,44.8897,-93.3500,America/Chicago
+Elk River,MN,45.3038,-93.5672,America/Chicago
+Faribault,MN,44.2950,-93.2688,America/Chicago
+Farmington,MN,44.6402,-93.1436,America/Chicago
+Forest Lake,MN,45.2789,-92.9852,America/Chicago
+Fridley,MN,45.0861,-93.2633,America/Chicago
+Golden Valley,MN,45.0097,-93.3491,America/Chicago
+Ham Lake,MN,45.2502,-93.2499,America/Chicago
+Hastings,MN,44.7433,-92.8524,America/Chicago
+Hibbing,MN,47.4271,-92.9377,America/Chicago
+Hopkins,MN,44.9250,-93.4627,America/Chicago
+Inver Grove Heights,MN,44.8480,-93.0427,America/Chicago
+Lakeville,MN,44.6497,-93.2427,America/Chicago
+Lino Lakes,MN,45.1602,-93.0888,America/Chicago
+Longfellow Community,MN,44.9426,-93.2256,America/Chicago
+Mankato,MN,44.1591,-94.0092,America/Chicago
+Maple Grove,MN,45.0725,-93.4558,America/Chicago
+Maplewood,MN,44.9530,-92.9952,America/Chicago
+Minneapolis,MN,44.9800,-93.2638,America/Chicago
+Minnetonka,MN,44.9133,-93.5033,America/Chicago
+Minnetonka Mills,MN,44.9411,-93.4419,America/Chicago
+Moorhead,MN,46.8739,-96.7695,America/Chicago
+New Brighton,MN,45.0655,-93.2019,America/Chicago
+New Hope,MN,45.0380,-93.3866,America/Chicago
+Northfield,MN,44.4583,-93.1616,America/Chicago
+Oakdale,MN,44.9630,-92.9649,America/Chicago
+Otsego,MN,45.2741,-93.5914,America/Chicago
+Owatonna,MN,44.0838,-93.2260,America/Chicago
+Plymouth,MN,45.0105,-93.4555,America/Chicago
+Prior Lake,MN,44.7133,-93.4227,America/Chicago
+Ramsey,MN,45.2611,-93.4500,America/Chicago
+Red Wing,MN,44.5625,-92.5338,America/Chicago
+Richfield,MN,44.8833,-93.2830,America/Chicago
+Rochester,MN,44.0216,-92.4699,America/Chicago
+Rosemount,MN,44.7394,-93.1258,America/Chicago
+Roseville,MN,45.0061,-93.1566,America/Chicago
+Saint Cloud,MN,45.5608,-94.1625,America/Chicago
+Saint Louis Park,MN,44.9483,-93.3480,America/Chicago
+Saint Michael,MN,45.2100,-93.6650,America/Chicago
+Saint Paul,MN,44.9444,-93.0933,America/Chicago
+Sartell,MN,45.6216,-94.2069,America/Chicago
+Savage,MN,44.7791,-93.3363,America/Chicago
+Shakopee,MN,44.7980,-93.5269,America/Chicago
+Shoreview,MN,45.0791,-93.1472,America/Chicago
+South Saint Paul,MN,44.8927,-93.0349,America/Chicago
+Stillwater,MN,45.0564,-92.8060,America/Chicago
+West Coon Rapids,MN,45.1597,-93.3497,America/Chicago
+West Saint Paul,MN,44.9161,-93.1016,America/Chicago
+White Bear Lake,MN,45.0847,-93.0099,America/Chicago
+Willmar,MN,45.1219,-95.0433,America/Chicago
+Winona,MN,44.0500,-91.6393,America/Chicago
+Woodbury,MN,44.9239,-92.9594,America/Chicago
+Affton,MO,38.5506,-90.3332,America/Chicago
+Arnold,MO,38.4328,-90.3776,America/Chicago
+Ballwin,MO,38.5951,-90.5462,America/Chicago
+Belton,MO,38.8120,-94.5319,America/Chicago
+Blue Springs,MO,39.0170,-94.2816,America/Chicago
+Cape Girardeau,MO,37.3059,-89.5182,America/Chicago
+Chesterfield,MO,38.6631,-90.5771,America/Chicago
+Clayton,MO,38.6425,-90.3237,America/Chicago
+Columbia,MO,38.9517,-92.3341,America/Chicago
+Concord,MO,38.5245,-90.3573,America/Chicago
+Creve Coeur,MO,38.6609,-90.4226,America/Chicago
+East Independence,MO,39.0956,-94.3552,America/Chicago
+Farmington,MO,37.7809,-90.4218,America/Chicago
+Ferguson,MO,38.7442,-90.3054,America/Chicago
+Florissant,MO,38.7892,-90.3226,America/Chicago
+Fort Leonard Wood,MO,37.7057,-92.1572,America/Chicago
+Gladstone,MO,39.2039,-94.5547,America/Chicago
+Grandview,MO,38.8858,-94.5330,America/Chicago
+Hannibal,MO,39.7084,-91.3585,America/Chicago
+Hazelwood,MO,38.7714,-90.3709,America/Chicago
+Independence,MO,39.0911,-94.4155,America/Chicago
+Jefferson City,MO,38.5767,-92.1735,America/Chicago
+Joplin,MO,37.0842,-94.5133,America/Chicago
+Kansas City,MO,39.0997,-94.5786,America/Chicago
+Kirksville,MO,40.1947,-92.5833,America/Chicago
+Kirkwood,MO,38.5834,-90.4068,America/Chicago
+Lee's Summit,MO,38.9108,-94.3822,America/Chicago
+Lemay,MO,38.5334,-90.2793,America/Chicago
+Liberty,MO,39.2461,-94.4191,America/Chicago
+Manchester,MO,38.5970,-90.5093,America/Chicago
+Maryland Heights,MO,38.7131,-90.4298,America/Chicago
+Mehlville,MO,38.5084,-90.3229,America/Chicago
+Nixa,MO,37.0434,-93.2943,America/Chicago
+O'Fallon,MO,38.8106,-90.6998,America/Chicago
+Oakville,MO,38.4701,-90.3046,America/Chicago
+Old Jamestown,MO,38.8349,-90.2851,America/Chicago
+Overland,MO,38.7012,-90.3623,America/Chicago
+Ozark,MO,37.0209,-93.2060,America/Chicago
+Poplar Bluff,MO,36.7570,-90.3929,America/Chicago
+Raymore,MO,38.8019,-94.4527,America/Chicago
+Raytown,MO,39.0086,-94.4636,America/Chicago
+Republic,MO,37.1200,-93.4802,America/Chicago
+Rolla,MO,37.9514,-91.7713,America/Chicago
+Saint Charles,MO,38.7839,-90.4812,America/Chicago
+Saint Joseph,MO,39.7686,-94.8466,America/Chicago
+Saint Peters,MO,38.8003,-90.6265,America/Chicago
+Sedalia,MO,38.7045,-93.2283,America/Chicago
+Sikeston,MO,36.8767,-89.5879,America/Chicago
+Spanish Lake,MO,38.7878,-90.2159,America/Chicago
+Springfield,MO,37.2153,-93.2982,America/Chicago
+St. Louis,MO,38.6273,-90.1979,America/Chicago
+University City,MO,38.6559,-90.3093,America/Chicago
+Warrensburg,MO,38.7628,-93.7361,America/Chicago
+Webster Groves,MO,38.5926,-90.3573,America/Chicago
+Wentzville,MO,38.8114,-90.8529,America/Chicago
+Wildwood,MO,38.5828,-90.6629,America/Chicago
+Biloxi,MS,30.3960,-88.8853,America/Chicago
+Brandon,MS,32.2732,-89.9859,America/Chicago
+Clarksdale,MS,34.2001,-90.5709,America/Chicago
+Clinton,MS,32.3415,-90.3218,America/Chicago
+Columbus,MS,33.4957,-88.4273,America/Chicago
+Gautier,MS,30.3858,-88.6117,America/Chicago
+Greenville,MS,33.4090,-91.0598,America/Chicago
+Greenwood,MS,33.5162,-90.1795,America/Chicago
+Gulfport,MS,30.3674,-89.0928,America/Chicago
+Hattiesburg,MS,31.3271,-89.2903,America/Chicago
+Hernando,MS,34.8240,-89.9937,America/Chicago
+Horn Lake,MS,34.9554,-90.0348,America/Chicago
+Jackson,MS,32.2988,-90.1848,America/Chicago
+Laurel,MS,31.6941,-89.1306,America/Chicago
+Long Beach,MS,30.3505,-89.1528,America/Chicago
+Madison,MS,32.4618,-90.1154,America/Chicago
+Meridian,MS,32.3643,-88.7037,America/Chicago
+Natchez,MS,31.5602,-91.4033,America/Chicago
+Ocean Springs,MS,30.4113,-88.8278,America/Chicago
+Olive Branch,MS,34.9618,-89.8295,America/Chicago
+Oxford,MS,34.3665,-89.5192,America/Chicago
+Pascagoula,MS,30.3658,-88.5561,America/Chicago
+Pearl,MS,32.2746,-90.1320,America/Chicago
+Ridgeland,MS,32.4285,-90.1323,America/Chicago
+Southaven,MS,34.9890,-90.0126,America/Chicago
+Starkville,MS,33.4505,-88.8196,America/Chicago
+Tupelo,MS,34.2581,-88.7046,America/Chicago
+Vicksburg,MS,32.3526,-90.8779,America/Chicago
+West Gulfport,MS,30.4041,-89.0942,America/Chicago
+Billings,MT,45.7833,-108.5007,America/Denver
+Bozeman,MT,45.6797,-111.0386,America/Denver
+Butte,MT,46.0038,-112.5347,America/Denver
+Great Falls,MT,47.5002,-111.3008,America/Denver
+Helena,MT,46.5927,-112.0361,America/Denver
+Kalispell,MT,48.1958,-114.3129,America/Denver
+Missoula,MT,46.8721,-113.9940,America/Denver
+Albemarle,NC,35.3501,-80.2001,America/New_York
+Apex,NC,35.7326,-78.8503,America/New_York
+Asheboro,NC,35.7079,-79.8136,America/New_York
+Asheville,NC,35.6009,-82.5540,America/New_York
+Boone,NC,36.2168,-81.6745,America/New_York
+Burlington,NC,36.0957,-79.4378,America/New_York
+Carrboro,NC,35.9101,-79.0753,America/New_York
+Cary,NC,35.7915,-78.7811,America/New_York
+Chapel Hill,NC,35.9132,-79.0558,America/New_York
+Charlotte,NC,35.2271,-80.8431,America/New_York
+Clayton,NC,35.6507,-78.4564,America/New_York
+Clemmons,NC,36.0215,-80.3820,America/New_York
+Concord,NC,35.4089,-80.5816,America/New_York
+Cornelius,NC,35.4868,-80.8601,America/New_York
+Durham,NC,35.9940,-78.8986,America/New_York
+Eden,NC,36.4885,-79.7667,America/New_York
+Elizabeth City,NC,36.2946,-76.2511,America/New_York
+Fayetteville,NC,35.0527,-78.8784,America/New_York
+Fort Bragg,NC,35.1390,-79.0060,America/New_York
+Fuquay-Varina,NC,35.5843,-78.8000,America/New_York
+Garner,NC,35.7113,-78.6142,America/New_York
+Gastonia,NC,35.2621,-81.1873,America/New_York
+Goldsboro,NC,35.3849,-77.9928,America/New_York
+Greensboro,NC,36.0726,-79.7920,America/New_York
+Greenville,NC,35.6127,-77.3663,America/New_York
+Havelock,NC,34.8790,-76.9013,America/New_York
+Henderson,NC,36.3296,-78.3992,America/New_York
+Hickory,NC,35.7332,-81.3412,America/New_York
+High Point,NC,35.9557,-80.0053,America/New_York
+Holly Springs,NC,35.6513,-78.8336,America/New_York
+Hope Mills,NC,34.9704,-78.9453,America/New_York
+Huntersville,NC,35.4107,-80.8428,America/New_York
+Indian Trail,NC,35.0768,-80.6692,America/New_York
+Jacksonville,NC,34.7540,-77.4302,America/New_York
+Kannapolis,NC,35.4874,-80.6217,America/New_York
+Kernersville,NC,36.1199,-80.0737,America/New_York
+Kinston,NC,35.2627,-77.5816,America/New_York
+Laurinburg,NC,34.7741,-79.4628,America/New_York
+Leland,NC,34.2563,-78.0447,America/New_York
+Lenoir,NC,35.9140,-81.5390,America/New_York
+Lexington,NC,35.8240,-80.2534,America/New_York
+Lumberton,NC,34.6183,-79.0105,America/New_York
+Matthews,NC,35.1168,-80.7237,America/New_York
+Mint Hill,NC,35.1796,-80.6473,America/New_York
+Monroe,NC,34.9854,-80.5495,America/New_York
+Mooresville,NC,35.5849,-80.8101,America/New_York
+Morganton,NC,35.7454,-81.6848,America/New_York
+Morrisville,NC,35.8235,-78.8256,America/New_York
+New Bern,NC,35.1085,-77.0441,America/New_York
+Pinehurst,NC,35.1954,-79.4695,America/New_York
+Raleigh,NC,35.7721,-78.6386,America/New_York
+Roanoke Rapids,NC,36.4615,-77.6542,America/New_York
+Rocky Mount,NC,35.9382,-77.7905,America/New_York
+Salisbury,NC,35.6710,-80.4742,America/New_York
+Sanford,NC,35.4799,-79.1803,America/New_York
+Shelby,NC,35.2923,-81.5357,America/New_York
+Stallings,NC,35.0907,-80.6862,America/New_York
+Statesville,NC,35.7826,-80.8873,America/New_York
+Thomasville,NC,35.8826,-80.0820,America/New_York
+Wake Forest,NC,35.9799,-78.5097,America/New_York
+West Raleigh,NC,35.7868,-78.6639,America/New_York
+Wilmington,NC,34.2356,-77.9460,America/New_York
+Wilson,NC,35.7213,-77.9155,America/New_York
+Winston-Salem,NC,36.0999,-80.2442,America/New_York
+Bismarck,ND,46.8083,-100.7837,America/Chicago
+Dickinson,ND,46.8792,-102.7896,America/Denver
+Fargo,ND,46.8772,-96.7898,America/Chicago
+Grand Forks,ND,47.9253,-97.0328,America/Chicago
+Jamestown,ND,46.9105,-98.7084,America/Chicago
+Mandan,ND,46.8267,-100.8896,America/North_Dakota/New_Salem
+Minot,ND,48.2325,-101.2963,America/Chicago
+West Fargo,ND,46.8750,-96.9004,America/Chicago
+Williston,ND,48.1470,-103.6180,America/Chicago
+Bellevue,NE,41.1367,-95.8908,America/Chicago
+Columbus,NE,41.4297,-97.3684,America/Chicago
+Fremont,NE,41.4333,-96.4981,America/Chicago
+Grand Island,NE,40.9250,-98.3420,America/Chicago
+Hastings,NE,40.5861,-98.3884,America/Chicago
+Kearney,NE,40.6995,-99.0815,America/Chicago
+La Vista,NE,41.1839,-96.0311,America/Chicago
+Lincoln,NE,40.8000,-96.6670,America/Chicago
+Norfolk,NE,42.0283,-97.4170,America/Chicago
+North Platte,NE,41.1239,-100.7654,America/Chicago
+Omaha,NE,41.2563,-95.9404,America/Chicago
+Papillion,NE,41.1544,-96.0422,America/Chicago
+Bedford,NH,42.9465,-71.5159,America/New_York
+Concord,NH,43.2081,-71.5376,America/New_York
+Derry,NH,42.8806,-71.3273,America/New_York
+Derry Village,NH,42.8918,-71.3120,America/New_York
+Dover,NH,43.1979,-70.8737,America/New_York
+East Concord,NH,43.2420,-71.5381,America/New_York
+Keene,NH,42.9337,-72.2781,America/New_York
+Laconia,NH,43.5279,-71.4703,America/New_York
+Manchester,NH,42.9956,-71.4548,America/New_York
+Merrimack,NH,42.8651,-71.4934,America/New_York
+Nashua,NH,42.7654,-71.4676,America/New_York
+Portsmouth,NH,43.0770,-70.7577,America/New_York
+Rochester,NH,43.3045,-70.9756,America/New_York
+Salem,NH,42.7884,-71.2009,America/New_York
+Asbury Park,NJ,40.2204,-74.0121,America/New_York
+Atlantic City,NJ,39.3642,-74.4231,America/New_York
+Avenel,NJ,40.5804,-74.2852,America/New_York
+Basking Ridge,NJ,40.7062,-74.5493,America/New_York
+Bayonne,NJ,40.6687,-74.1143,America/New_York
+Bayville,NJ,39.9093,-74.1549,America/New_York
+Belleville,NJ,40.7937,-74.1501,America/New_York
+Bergenfield,NJ,40.9276,-73.9974,America/New_York
+Bloomfield,NJ,40.8068,-74.1854,America/New_York
+Brick,NJ,40.0593,-74.1371,America/New_York
+Bridgeton,NJ,39.4273,-75.2341,America/New_York
+Bridgewater,NJ,40.6008,-74.6482,America/New_York
+Camden,NJ,39.9260,-75.1196,America/New_York
+Carteret,NJ,40.5773,-74.2282,America/New_York
+Cherry Hill,NJ,39.9348,-75.0307,America/New_York
+Cliffside Park,NJ,40.8215,-73.9876,America/New_York
+Clifton,NJ,40.8584,-74.1638,America/New_York
+Colonia,NJ,40.5746,-74.3021,America/New_York
+Cranford,NJ,40.6584,-74.2996,America/New_York
+Denville,NJ,40.8923,-74.4774,America/New_York
+Dover,NJ,40.8840,-74.5621,America/New_York
+Dumont,NJ,40.9406,-73.9968,America/New_York
+East Brunswick,NJ,40.4279,-74.4160,America/New_York
+East Orange,NJ,40.7673,-74.2049,America/New_York
+Edison,NJ,40.5187,-74.4121,America/New_York
+Elizabeth,NJ,40.6640,-74.2107,America/New_York
+Elmwood Park,NJ,40.9040,-74.1185,America/New_York
+Englewood,NJ,40.8929,-73.9726,America/New_York
+Ewing,NJ,40.2698,-74.7999,America/New_York
+Fair Lawn,NJ,40.9404,-74.1318,America/New_York
+Fords,NJ,40.5293,-74.3160,America/New_York
+Fort Lee,NJ,40.8509,-73.9701,America/New_York
+Garfield,NJ,40.8815,-74.1132,America/New_York
+Glassboro,NJ,39.7029,-75.1118,America/New_York
+Hackensack,NJ,40.8859,-74.0435,America/New_York
+Harrison,NJ,40.7465,-74.1563,America/New_York
+Hawthorne,NJ,40.9493,-74.1538,America/New_York
+Hillsborough,NJ,40.5060,-74.6740,America/New_York
+Hillside,NJ,40.7012,-74.2301,America/New_York
+Hoboken,NJ,40.7440,-74.0324,America/New_York
+Hopatcong Hills,NJ,40.9440,-74.6707,America/New_York
+Irvington,NJ,40.7323,-74.2349,America/New_York
+Iselin,NJ,40.5754,-74.3224,America/New_York
+Jackson,NJ,39.7765,-74.8624,America/New_York
+Jersey City,NJ,40.7282,-74.0776,America/New_York
+Kearny,NJ,40.7684,-74.1454,America/New_York
+Lakewood,NJ,40.0979,-74.2176,America/New_York
+Linden,NJ,40.6221,-74.2446,America/New_York
+Lindenwold,NJ,39.8243,-74.9977,America/New_York
+Livingston,NJ,40.7959,-74.3149,America/New_York
+Lodi,NJ,40.8823,-74.0832,America/New_York
+Long Branch,NJ,40.3043,-73.9924,America/New_York
+Lyndhurst,NJ,40.8120,-74.1243,America/New_York
+Madison,NJ,40.7598,-74.4171,America/New_York
+Mahwah,NJ,41.0887,-74.1438,America/New_York
+Maple Shade,NJ,39.9526,-74.9924,America/New_York
+Maplewood,NJ,40.7312,-74.2735,America/New_York
+Marlboro,NJ,40.3154,-74.2463,America/New_York
+Mercerville-Hamilton Square,NJ,40.2313,-74.6722,America/New_York
+Middletown,NJ,40.3943,-74.1171,America/New_York
+Millburn,NJ,40.7248,-74.3040,America/New_York
+Millville,NJ,39.4021,-75.0393,America/New_York
+Montclair,NJ,40.8259,-74.2090,America/New_York
+Morristown,NJ,40.7968,-74.4815,America/New_York
+Mount Laurel,NJ,39.9340,-74.8910,America/New_York
+New Brunswick,NJ,40.4862,-74.4518,America/New_York
+New Milford,NJ,40.9351,-74.0190,America/New_York
+Newark,NJ,40.7357,-74.1724,America/New_York
+North Arlington,NJ,40.7884,-74.1332,America/New_York
+North Bergen,NJ,40.8043,-74.0121,America/New_York
+North Brunswick,NJ,40.4540,-74.4820,America/New_York
+North Plainfield,NJ,40.6301,-74.4274,America/New_York
+Nutley,NJ,40.8223,-74.1599,America/New_York
+Ocean Acres,NJ,39.7435,-74.2810,America/New_York
+Old Bridge,NJ,40.4148,-74.3654,America/New_York
+Orange,NJ,40.7707,-74.2327,America/New_York
+Palisades Park,NJ,40.8482,-73.9976,America/New_York
+Paramus,NJ,40.9445,-74.0754,America/New_York
+Parsippany,NJ,40.8579,-74.4260,America/New_York
+Passaic,NJ,40.8568,-74.1285,America/New_York
+Paterson,NJ,40.9168,-74.1718,America/New_York
+Pennsauken,NJ,39.9562,-75.0580,America/New_York
+Perth Amboy,NJ,40.5068,-74.2654,America/New_York
+Piscataway,NJ,40.4993,-74.3990,America/New_York
+Plainfield,NJ,40.6337,-74.4074,America/New_York
+Pleasantville,NJ,39.3898,-74.5240,America/New_York
+Point Pleasant,NJ,40.0832,-74.0682,America/New_York
+Princeton,NJ,40.3487,-74.6590,America/New_York
+Rahway,NJ,40.6082,-74.2776,America/New_York
+Ramsey,NJ,41.0573,-74.1410,America/New_York
+Randolph,NJ,40.8483,-74.5815,America/New_York
+Ridgewood,NJ,40.9793,-74.1165,America/New_York
+Roselle,NJ,40.6522,-74.2588,America/New_York
+Rutherford,NJ,40.8265,-74.1068,America/New_York
+Sayreville,NJ,40.4593,-74.3610,America/New_York
+Sayreville Junction,NJ,40.4654,-74.3304,America/New_York
+Scotch Plains,NJ,40.6554,-74.3899,America/New_York
+Secaucus,NJ,40.7895,-74.0565,America/New_York
+Sewell,NJ,39.7665,-75.1443,America/New_York
+Sicklerville,NJ,39.7173,-74.9693,America/New_York
+Somerset,NJ,40.4976,-74.4885,America/New_York
+South Old Bridge,NJ,40.4082,-74.3543,America/New_York
+South Orange,NJ,40.7490,-74.2613,America/New_York
+South Plainfield,NJ,40.5793,-74.4115,America/New_York
+South River,NJ,40.4465,-74.3860,America/New_York
+South Vineland,NJ,39.4460,-75.0288,America/New_York
+Sparta,NJ,41.0334,-74.6385,America/New_York
+Springfield,NJ,40.6993,-74.3259,America/New_York
+Summit,NJ,40.7156,-74.3647,America/New_York
+Teaneck,NJ,40.8976,-74.0160,America/New_York
+Tinton Falls,NJ,40.3043,-74.1004,America/New_York
+Toms River,NJ,39.9537,-74.1979,America/New_York
+Trenton,NJ,40.2171,-74.7429,America/New_York
+Union,NJ,40.6976,-74.2632,America/New_York
+Union City,NJ,40.7796,-74.0238,America/New_York
+Vincentown,NJ,39.9340,-74.7485,America/New_York
+Vineland,NJ,39.4862,-75.0257,America/New_York
+Warren Township,NJ,40.6082,-74.5180,America/New_York
+Wayne,NJ,40.9254,-74.2765,America/New_York
+West Milford,NJ,41.1312,-74.3674,America/New_York
+West New York,NJ,40.7879,-74.0143,America/New_York
+West Orange,NJ,40.7987,-74.2390,America/New_York
+Westfield,NJ,40.6590,-74.3474,America/New_York
+Williamstown,NJ,39.6862,-74.9952,America/New_York
+Willingboro,NJ,40.0279,-74.8691,America/New_York
+Woodbridge,NJ,40.5576,-74.2846,America/New_York
+Wyckoff,NJ,41.0095,-74.1729,America/New_York
+Alamogordo,NM,32.8995,-105.9603,America/Denver
+Albuquerque,NM,35.0845,-106.6511,America/Denver
+Carlsbad,NM,32.4207,-104.2288,America/Denver
+Clovis,NM,34.4048,-103.2052,America/Denver
+Enchanted Hills,NM,35.3368,-106.5930,America/Denver
+Farmington,NM,36.7281,-108.2187,America/Denver
+Gallup,NM,35.5281,-108.7426,America/Denver
+Hobbs,NM,32.7026,-103.1360,America/Denver
+Las Cruces,NM,32.3123,-106.7783,America/Denver
+Los Lunas,NM,34.8062,-106.7334,America/Denver
+Rio Rancho,NM,35.2334,-106.6645,America/Denver
+Roswell,NM,33.3944,-104.5249,America/Denver
+Santa Fe,NM,35.6870,-105.9378,America/Denver
+South Valley,NM,35.0100,-106.6781,America/Denver
+Sunland Park,NM,31.7965,-106.5800,America/Denver
+Boulder City,NV,35.9786,-114.8325,America/Los_Angeles
+Carson City,NV,39.1638,-119.7674,America/Los_Angeles
+Elko,NV,40.8324,-115.7631,America/Los_Angeles
+Enterprise,NV,36.0252,-115.2419,America/Los_Angeles
+Fernley,NV,39.6080,-119.2518,America/Los_Angeles
+Henderson,NV,36.0397,-114.9819,America/Los_Angeles
+Las Vegas,NV,36.1750,-115.1372,America/Los_Angeles
+Mesquite,NV,36.8055,-114.0672,America/Los_Angeles
+North Las Vegas,NV,36.1989,-115.1175,America/Los_Angeles
+Pahrump,NV,36.2083,-115.9839,America/Los_Angeles
+Paradise,NV,36.0972,-115.1467,America/Los_Angeles
+Reno,NV,39.5296,-119.8138,America/Los_Angeles
+Spanish Springs,NV,39.6491,-119.7074,America/Los_Angeles
+Sparks,NV,39.5349,-119.7527,America/Los_Angeles
+Spring Valley,NV,36.1080,-115.2450,America/Los_Angeles
+Summerlin South,NV,36.1171,-115.3300,America/Los_Angeles
+Sun Valley,NV,39.5963,-119.7760,America/Los_Angeles
+Sunrise Manor,NV,36.2111,-115.0731,America/Los_Angeles
+Whitney,NV,36.0983,-115.0363,America/Los_Angeles
+Winchester,NV,36.1300,-115.1189,America/Los_Angeles
+Albany,NY,42.6526,-73.7562,America/New_York
+Amherst,NY,42.9784,-78.7998,America/New_York
+Amsterdam,NY,42.9387,-74.1882,America/New_York
+Astoria,NY,40.7721,-73.9301,America/New_York
+Auburn,NY,42.9317,-76.5661,America/New_York
+Baldwin,NY,40.6565,-73.6093,America/New_York
+Batavia,NY,42.9981,-78.1875,America/New_York
+Bath Beach,NY,40.6046,-74.0043,America/New_York
+Bay Shore,NY,40.7251,-73.2454,America/New_York
+Baychester,NY,40.8693,-73.8364,America/New_York
+Bayside,NY,40.7684,-73.7771,America/New_York
+Bellmore,NY,40.6687,-73.5271,America/New_York
+Bensonhurst,NY,40.6018,-73.9940,America/New_York
+Bethpage,NY,40.7443,-73.4821,America/New_York
+Binghamton,NY,42.0987,-75.9180,America/New_York
+Borough Park,NY,40.6340,-73.9968,America/New_York
+Brentwood,NY,40.7812,-73.2462,America/New_York
+Briarwood,NY,40.7094,-73.8153,America/New_York
+Brighton,NY,43.1476,-77.5506,America/New_York
+Brighton Beach,NY,40.5779,-73.9596,America/New_York
+Brooklyn,NY,40.6501,-73.9496,America/New_York
+Brooklyn Heights,NY,40.6954,-73.9938,America/New_York
+Brownsville,NY,40.6609,-73.9201,America/New_York
+Buffalo,NY,42.8865,-78.8784,America/New_York
+Bushwick,NY,40.6943,-73.9188,America/New_York
+Cambria Heights,NY,40.6945,-73.7385,America/New_York
+Canarsie,NY,40.6437,-73.9007,America/New_York
+Centereach,NY,40.8584,-73.0995,America/New_York
+Central Islip,NY,40.7906,-73.2018,America/New_York
+Cheektowaga,NY,42.9034,-78.7548,America/New_York
+Chinatown,NY,40.7165,-73.9963,America/New_York
+Cicero,NY,43.1756,-76.1194,America/New_York
+Clay,NY,43.1859,-76.1724,America/New_York
+Clifton Park,NY,42.8656,-73.7709,America/New_York
+Cohoes,NY,42.7742,-73.7001,America/New_York
+College Point,NY,40.7876,-73.8460,America/New_York
+Commack,NY,40.8429,-73.2929,America/New_York
+Coney Island,NY,40.5779,-73.9940,America/New_York
+Copiague,NY,40.6815,-73.3998,America/New_York
+Coram,NY,40.8687,-73.0015,America/New_York
+Corona,NY,40.7471,-73.8601,America/New_York
+Cortland,NY,42.6012,-76.1805,America/New_York
+Cortlandt Manor,NY,41.2800,-73.8716,America/New_York
+Cypress Hills,NY,40.6771,-73.8912,America/New_York
+Deer Park,NY,40.7618,-73.3293,America/New_York
+Depew,NY,42.9040,-78.6923,America/New_York
+Dix Hills,NY,40.8048,-73.3362,America/New_York
+Dyker Heights,NY,40.6215,-74.0096,America/New_York
+East Amherst,NY,43.0184,-78.6967,America/New_York
+East Elmhurst,NY,40.7612,-73.8651,America/New_York
+East Flatbush,NY,40.6537,-73.9304,America/New_York
+East Harlem,NY,40.7947,-73.9425,America/New_York
+East Massapequa,NY,40.6734,-73.4365,America/New_York
+East Meadow,NY,40.7140,-73.5590,America/New_York
+East New York,NY,40.6668,-73.8824,America/New_York
+East Northport,NY,40.8768,-73.3246,America/New_York
+East Patchogue,NY,40.7670,-72.9962,America/New_York
+East Setauket,NY,40.9390,-73.1030,America/New_York
+East Tremont,NY,40.8454,-73.8910,America/New_York
+East Village,NY,40.7293,-73.9874,America/New_York
+Eastchester,NY,40.9583,-73.8086,America/New_York
+Eggertsville,NY,42.9634,-78.8039,America/New_York
+Elmhurst,NY,40.7365,-73.8779,America/New_York
+Elmira,NY,42.0898,-76.8077,America/New_York
+Elmont,NY,40.7009,-73.7129,America/New_York
+Emerson Hill,NY,40.6087,-74.0960,America/New_York
+Far Rockaway,NY,40.6054,-73.7551,America/New_York
+Farmingville,NY,40.8312,-73.0296,America/New_York
+Financial District,NY,40.7079,-74.0086,America/New_York
+Flatbush,NY,40.6521,-73.9590,America/New_York
+Flatlands,NY,40.6212,-73.9349,America/New_York
+Floral Park,NY,40.7237,-73.7048,America/New_York
+Fordham,NY,40.8593,-73.8985,America/New_York
+Forest Hills,NY,40.7162,-73.8501,America/New_York
+Fort Hamilton,NY,40.6187,-74.0332,America/New_York
+Franklin Square,NY,40.7073,-73.6760,America/New_York
+Freeport,NY,40.6576,-73.5832,America/New_York
+Fresh Meadows,NY,40.7348,-73.7935,America/New_York
+Garden City,NY,40.7268,-73.6343,America/New_York
+Gates-North Gates,NY,43.1655,-77.7007,America/New_York
+Glen Cove,NY,40.8623,-73.6337,America/New_York
+Glendale,NY,40.7015,-73.8868,America/New_York
+Glenville,NY,42.9292,-74.0521,America/New_York
+Gloversville,NY,43.0528,-74.3438,America/New_York
+Gramercy Park,NY,40.7375,-73.9861,America/New_York
+Grand Island,NY,43.0331,-78.9625,America/New_York
+Graniteville,NY,40.6248,-74.1485,America/New_York
+Gravesend,NY,40.5976,-73.9651,America/New_York
+Great Kills,NY,40.5543,-74.1515,America/New_York
+Greenburgh,NY,41.0329,-73.8429,America/New_York
+Greenpoint,NY,40.7237,-73.9510,America/New_York
+Harlem,NY,40.8079,-73.9454,America/New_York
+Harrison,NY,40.9690,-73.7126,America/New_York
+Hauppauge,NY,40.8257,-73.2026,America/New_York
+Hell's Kitchen,NY,40.7650,-73.9909,America/New_York
+Hempstead,NY,40.7062,-73.6187,America/New_York
+Henrietta,NY,43.0592,-77.6122,America/New_York
+Hicksville,NY,40.7684,-73.5251,America/New_York
+Hillside,NY,40.7079,-73.7868,America/New_York
+Holbrook,NY,40.8123,-73.0784,America/New_York
+Hollis,NY,40.7134,-73.7671,America/New_York
+Holtsville,NY,40.8154,-73.0451,America/New_York
+Howard Beach,NY,40.6579,-73.8363,America/New_York
+Huntington,NY,40.8681,-73.4257,America/New_York
+Huntington Station,NY,40.8534,-73.4115,America/New_York
+Hunts Point,NY,40.8126,-73.8840,America/New_York
+Irondequoit,NY,43.2134,-77.5797,America/New_York
+Islip,NY,40.7298,-73.2104,America/New_York
+Ithaca,NY,42.4406,-76.4966,America/New_York
+Jackson Heights,NY,40.7557,-73.8854,America/New_York
+Jamaica,NY,40.6915,-73.8057,America/New_York
+Jamestown,NY,42.0970,-79.2353,America/New_York
+Kenmore,NY,42.9659,-78.8700,America/New_York
+Kensington,NY,40.6462,-73.9707,America/New_York
+Kew Gardens,NY,40.7143,-73.8310,America/New_York
+Kew Gardens Hills,NY,40.7300,-73.8234,America/New_York
+Kings Bridge,NY,40.8787,-73.9051,America/New_York
+Kings Park,NY,40.8862,-73.2573,America/New_York
+Kingston,NY,41.9270,-73.9974,America/New_York
+Kiryas Joel,NY,41.3420,-74.1679,America/New_York
+Lackawanna,NY,42.8256,-78.8234,America/New_York
+Lake Ronkonkoma,NY,40.8351,-73.1312,America/New_York
+Latham,NY,42.7470,-73.7590,America/New_York
+Laurelton,NY,40.6702,-73.7466,America/New_York
+Levittown,NY,40.7259,-73.5143,America/New_York
+Lindenhurst,NY,40.6868,-73.3735,America/New_York
+Lockport,NY,43.1706,-78.6903,America/New_York
+Long Beach,NY,40.5884,-73.6579,America/New_York
+Long Island City,NY,40.7448,-73.9488,America/New_York
+Lynbrook,NY,40.6548,-73.6718,America/New_York
+Mamaroneck,NY,40.9487,-73.7326,America/New_York
+Manhattan,NY,40.7834,-73.9663,America/New_York
+Manhattan Valley,NY,40.7939,-73.9650,America/New_York
+Mariners Harbor,NY,40.6368,-74.1587,America/New_York
+Maspeth,NY,40.7232,-73.9126,America/New_York
+Massapequa,NY,40.6807,-73.4743,America/New_York
+Massapequa Park,NY,40.6804,-73.4551,America/New_York
+Mastic,NY,40.8020,-72.8409,America/New_York
+Medford,NY,40.8176,-73.0001,America/New_York
+Melrose,NY,40.8246,-73.9104,America/New_York
+Melville,NY,40.7934,-73.4151,America/New_York
+Merrick,NY,40.6629,-73.5515,America/New_York
+Middle Village,NY,40.7165,-73.8812,America/New_York
+Middletown,NY,41.4459,-74.4229,America/New_York
+Mineola,NY,40.7493,-73.6407,America/New_York
+Monsey,NY,41.1112,-74.0685,America/New_York
+Morningside Heights,NY,40.8100,-73.9625,America/New_York
+Morris Heights,NY,40.8498,-73.9199,America/New_York
+Morrisania,NY,40.8293,-73.9065,America/New_York
+Mott Haven,NY,40.8090,-73.9229,America/New_York
+Mount Vernon,NY,40.9126,-73.8371,America/New_York
+Nanuet,NY,41.0887,-74.0135,America/New_York
+New City,NY,41.1476,-73.9893,America/New_York
+New Rochelle,NY,40.9115,-73.7823,America/New_York
+New Springville,NY,40.5934,-74.1632,America/New_York
+New York City,NY,40.7143,-74.0060,America/New_York
+Newburgh,NY,41.5034,-74.0104,America/New_York
+Niagara Falls,NY,43.0945,-79.0567,America/New_York
+North Amityville,NY,40.6976,-73.4251,America/New_York
+North Babylon,NY,40.7165,-73.3218,America/New_York
+North Bay Shore,NY,40.7530,-73.2602,America/New_York
+North Bellmore,NY,40.6915,-73.5335,America/New_York
+North Massapequa,NY,40.7009,-73.4621,America/New_York
+North Tonawanda,NY,43.0387,-78.8642,America/New_York
+North Valley Stream,NY,40.6851,-73.7018,America/New_York
+Oceanside,NY,40.6387,-73.6401,America/New_York
+Ossining,NY,41.1629,-73.8615,America/New_York
+Oswego,NY,43.4554,-76.5105,America/New_York
+Ozone Park,NY,40.6768,-73.8438,America/New_York
+Park Slope,NY,40.6701,-73.9860,America/New_York
+Parkchester,NY,40.8390,-73.8604,America/New_York
+Pearl River,NY,41.0590,-74.0218,America/New_York
+Peekskill,NY,41.2901,-73.9204,America/New_York
+Plainview,NY,40.7765,-73.4673,America/New_York
+Plattsburgh,NY,44.6995,-73.4529,America/New_York
+Port Chester,NY,41.0018,-73.6657,America/New_York
+Port Richmond,NY,40.6332,-74.1365,America/New_York
+Port Washington,NY,40.8257,-73.6982,America/New_York
+Poughkeepsie,NY,41.7004,-73.9210,America/New_York
+Queens,NY,40.6815,-73.8365,America/New_York
+Queens Village,NY,40.7268,-73.7415,America/New_York
+Queensbury,NY,43.3773,-73.6132,America/New_York
+Rego Park,NY,40.7265,-73.8526,America/New_York
+Richmond Hill,NY,40.6998,-73.8312,America/New_York
+Ridgewood,NY,40.7001,-73.9057,America/New_York
+Rochester,NY,43.1548,-77.6156,America/New_York
+Rockville Centre,NY,40.6587,-73.6412,America/New_York
+Rome,NY,43.2129,-75.4557,America/New_York
+Ronkonkoma,NY,40.8210,-73.1430,America/New_York
+Roosevelt,NY,40.6787,-73.5890,America/New_York
+Rosedale,NY,40.6621,-73.7354,America/New_York
+Rossville,NY,40.5493,-74.2102,America/New_York
+Rotterdam,NY,42.7870,-73.9710,America/New_York
+Rye,NY,40.9806,-73.6837,America/New_York
+Saratoga Springs,NY,43.0831,-73.7846,America/New_York
+Sayville,NY,40.7359,-73.0821,America/New_York
+Scarsdale,NY,41.0051,-73.7846,America/New_York
+Schenectady,NY,42.8142,-73.9396,America/New_York
+Seaford,NY,40.6659,-73.4882,America/New_York
+Selden,NY,40.8665,-73.0357,America/New_York
+Setauket-East Setauket,NY,40.9306,-73.1018,America/New_York
+Sheepshead Bay,NY,40.5912,-73.9446,America/New_York
+Shirley,NY,40.8015,-72.8676,America/New_York
+Smithtown,NY,40.8559,-73.2007,America/New_York
+South Ozone Park,NY,40.6701,-73.8190,America/New_York
+Spring Valley,NY,41.1131,-74.0438,America/New_York
+Springfield Gardens,NY,40.6631,-73.7622,America/New_York
+Staten Island,NY,40.5623,-74.1399,America/New_York
+Sunnyside,NY,40.7398,-73.9354,America/New_York
+Sunset Park,NY,40.6455,-74.0124,America/New_York
+Syosset,NY,40.8262,-73.5021,America/New_York
+Syracuse,NY,43.0481,-76.1474,America/New_York
+Terrace Heights,NY,40.7215,-73.7693,America/New_York
+The Bronx,NY,40.8499,-73.8664,America/New_York
+Throgs Neck,NY,40.8226,-73.8196,America/New_York
+Times Square,NY,40.7564,-73.9864,America/New_York
+Tremont,NY,40.8495,-73.9057,America/New_York
+Troy,NY,42.7284,-73.6918,America/New_York
+Uniondale,NY,40.7004,-73.5929,America/New_York
+Unionport,NY,40.8273,-73.8501,America/New_York
+University Heights,NY,40.8601,-73.9093,America/New_York
+Upper West Side,NY,40.7871,-73.9754,America/New_York
+Utica,NY,43.1009,-75.2327,America/New_York
+Valley Stream,NY,40.6643,-73.7085,America/New_York
+Van Nest,NY,40.8484,-73.8637,America/New_York
+Vestal,NY,42.0851,-76.0538,America/New_York
+Wakefield,NY,40.8979,-73.8524,America/New_York
+Wantagh,NY,40.6837,-73.5101,America/New_York
+Washington Heights,NY,40.8501,-73.9354,America/New_York
+Watertown,NY,43.9748,-75.9108,America/New_York
+West Albany,NY,42.6831,-73.7785,America/New_York
+West Babylon,NY,40.7182,-73.3543,America/New_York
+West Hempstead,NY,40.7048,-73.6501,America/New_York
+West Islip,NY,40.7062,-73.3062,America/New_York
+West Seneca,NY,42.8501,-78.7998,America/New_York
+West Village,NY,40.7336,-74.0092,America/New_York
+Westbury,NY,40.7557,-73.5876,America/New_York
+White Plains,NY,41.0340,-73.7629,America/New_York
+Whitestone,NY,40.7946,-73.8185,America/New_York
+Williamsburg,NY,40.7143,-73.9535,America/New_York
+Wilton,NY,43.1801,-73.7443,America/New_York
+Woodhaven,NY,40.6893,-73.8579,America/New_York
+Woodmere,NY,40.6320,-73.7126,America/New_York
+Woodrow,NY,40.5415,-74.1911,America/New_York
+Woodside,NY,40.7454,-73.9054,America/New_York
+Yonkers,NY,40.9304,-73.8979,America/New_York
+Akron,OH,41.0814,-81.5190,America/New_York
+Alliance,OH,40.9153,-81.1059,America/New_York
+Ashland,OH,40.8687,-82.3182,America/New_York
+Ashtabula,OH,41.8650,-80.7898,America/New_York
+Athens,OH,39.3292,-82.1013,America/New_York
+Aurora,OH,41.3175,-81.3454,America/New_York
+Austintown,OH,41.1017,-80.7645,America/New_York
+Avon,OH,41.4517,-82.0354,America/New_York
+Avon Center,OH,41.4598,-82.0196,America/New_York
+Avon Lake,OH,41.5053,-82.0282,America/New_York
+Barberton,OH,41.0128,-81.6051,America/New_York
+Bay Village,OH,41.4848,-81.9221,America/New_York
+Beavercreek,OH,39.7092,-84.0633,America/New_York
+Berea,OH,41.3662,-81.8543,America/New_York
+Boardman,OH,41.0242,-80.6629,America/New_York
+Bowling Green,OH,41.3748,-83.6513,America/New_York
+Broadview Heights,OH,41.3139,-81.6851,America/New_York
+Brook Park,OH,41.3984,-81.8046,America/New_York
+Brunswick,OH,41.2381,-81.8418,America/New_York
+Canton,OH,40.7989,-81.3785,America/New_York
+Centerville,OH,39.6284,-84.1594,America/New_York
+Chillicothe,OH,39.3331,-82.9824,America/New_York
+Cincinnati,OH,39.1271,-84.5144,America/New_York
+Clark-Fulton,OH,41.4640,-81.7098,America/New_York
+Cleveland,OH,41.4995,-81.6954,America/New_York
+Cleveland Heights,OH,41.5200,-81.5562,America/New_York
+Collinwood,OH,41.5584,-81.5693,America/New_York
+Columbus,OH,39.9612,-82.9988,America/New_York
+Cuyahoga Falls,OH,41.1339,-81.4846,America/New_York
+Dayton,OH,39.7589,-84.1916,America/New_York
+Defiance,OH,41.2845,-84.3558,America/New_York
+Delaware,OH,40.2987,-83.0680,America/New_York
+Detroit-Shoreway,OH,41.4777,-81.7299,America/New_York
+Dublin,OH,40.0992,-83.1141,America/New_York
+East Cleveland,OH,41.5331,-81.5790,America/New_York
+Eastlake,OH,41.6539,-81.4504,America/New_York
+Elyria,OH,41.3684,-82.1077,America/New_York
+Euclid,OH,41.5931,-81.5268,America/New_York
+Fairborn,OH,39.8209,-84.0194,America/New_York
+Fairfield,OH,39.3459,-84.5605,America/New_York
+Fairview Park,OH,41.4414,-81.8643,America/New_York
+Findlay,OH,41.0442,-83.6499,America/New_York
+Forest Park,OH,39.2903,-84.5041,America/New_York
+Fremont,OH,41.3503,-83.1219,America/New_York
+Gahanna,OH,40.0192,-82.8793,America/New_York
+Garfield Heights,OH,41.4170,-81.6060,America/New_York
+Glenville,OH,41.5334,-81.6174,America/New_York
+Green,OH,40.9459,-81.4832,America/New_York
+Grove City,OH,39.8815,-83.0930,America/New_York
+Hamilton,OH,39.3995,-84.5613,America/New_York
+Hilliard,OH,40.0334,-83.1582,America/New_York
+Hough,OH,41.5120,-81.6365,America/New_York
+Huber Heights,OH,39.8439,-84.1247,America/New_York
+Hudson,OH,41.2401,-81.4407,America/New_York
+Kent,OH,41.1537,-81.3579,America/New_York
+Kettering,OH,39.6895,-84.1688,America/New_York
+Lakewood,OH,41.4820,-81.7982,America/New_York
+Lancaster,OH,39.7137,-82.5993,America/New_York
+Lebanon,OH,39.4353,-84.2030,America/New_York
+Lima,OH,40.7426,-84.1052,America/New_York
+Lorain,OH,41.4528,-82.1824,America/New_York
+Mansfield,OH,40.7584,-82.5155,America/New_York
+Maple Heights,OH,41.4153,-81.5660,America/New_York
+Marion,OH,40.5887,-83.1285,America/New_York
+Marysville,OH,40.2364,-83.3671,America/New_York
+Mason,OH,39.3601,-84.3099,America/New_York
+Massillon,OH,40.7967,-81.5215,America/New_York
+Mayfield Heights,OH,41.5192,-81.4579,America/New_York
+Medina,OH,41.1384,-81.8637,America/New_York
+Mentor,OH,41.6662,-81.3396,America/New_York
+Miamisburg,OH,39.6428,-84.2866,America/New_York
+Middleburg Heights,OH,41.3614,-81.8129,America/New_York
+Middletown,OH,39.5151,-84.3983,America/New_York
+Mount Vernon,OH,40.3934,-82.4857,America/New_York
+New Philadelphia,OH,40.4898,-81.4457,America/New_York
+Newark,OH,40.0581,-82.4013,America/New_York
+Niles,OH,41.1828,-80.7654,America/New_York
+North Canton,OH,40.8759,-81.4023,America/New_York
+North Olmsted,OH,41.4156,-81.9235,America/New_York
+North Ridgeville,OH,41.3895,-82.0190,America/New_York
+North Royalton,OH,41.3137,-81.7246,America/New_York
+Norwalk,OH,41.2426,-82.6157,America/New_York
+Norwood,OH,39.1556,-84.4597,America/New_York
+Oregon,OH,41.6437,-83.4869,America/New_York
+Oxford,OH,39.5070,-84.7452,America/New_York
+Painesville,OH,41.7245,-81.2457,America/New_York
+Parma,OH,41.4048,-81.7229,America/New_York
+Parma Heights,OH,41.3901,-81.7596,America/New_York
+Pataskala,OH,39.9956,-82.6743,America/New_York
+Perrysburg,OH,41.5570,-83.6272,America/New_York
+Pickerington,OH,39.8842,-82.7535,America/New_York
+Piqua,OH,40.1448,-84.2424,America/New_York
+Portsmouth,OH,38.7317,-82.9977,America/New_York
+Reynoldsburg,OH,39.9548,-82.8121,America/New_York
+Riverside,OH,39.7798,-84.1241,America/New_York
+Rocky River,OH,41.4756,-81.8393,America/New_York
+Sandusky,OH,41.4489,-82.7080,America/New_York
+Shaker Heights,OH,41.4739,-81.5371,America/New_York
+Sidney,OH,40.2842,-84.1555,America/New_York
+Solon,OH,41.3898,-81.4412,America/New_York
+South Euclid,OH,41.5231,-81.5185,America/New_York
+Springboro,OH,39.5523,-84.2333,America/New_York
+Springfield,OH,39.9242,-83.8088,America/New_York
+Steubenville,OH,40.3698,-80.6340,America/New_York
+Stow,OH,41.1595,-81.4404,America/New_York
+Streetsboro,OH,41.2392,-81.3459,America/New_York
+Strongsville,OH,41.3145,-81.8357,America/New_York
+Sylvania,OH,41.7189,-83.7130,America/New_York
+Tallmadge,OH,41.1014,-81.4418,America/New_York
+Tiffin,OH,41.1145,-83.1780,America/New_York
+Toledo,OH,41.6639,-83.5552,America/New_York
+Trotwood,OH,39.7973,-84.3113,America/New_York
+Troy,OH,40.0395,-84.2033,America/New_York
+Twinsburg,OH,41.3126,-81.4401,America/New_York
+Upper Arlington,OH,39.9945,-83.0624,America/New_York
+Vandalia,OH,39.8906,-84.1988,America/New_York
+Wadsworth,OH,41.0256,-81.7298,America/New_York
+Warren,OH,41.2376,-80.8184,America/New_York
+Westerville,OH,40.1262,-82.9291,America/New_York
+Westlake,OH,41.4553,-81.9179,America/New_York
+White Oak,OH,39.2131,-84.5994,America/New_York
+Whitehall,OH,39.9667,-82.8855,America/New_York
+Willoughby,OH,41.6398,-81.4065,America/New_York
+Wooster,OH,40.8052,-81.9365,America/New_York
+Xenia,OH,39.6848,-83.9296,America/New_York
+Youngstown,OH,41.0998,-80.6495,America/New_York
+Zanesville,OH,39.9404,-82.0132,America/New_York
+Ada,OK,34.7745,-96.6783,America/Chicago
+Altus,OK,34.6381,-99.3340,America/Chicago
+Ardmore,OK,34.1743,-97.1436,America/Chicago
+Bartlesville,OK,36.7473,-95.9808,America/Chicago
+Bethany,OK,35.5187,-97.6323,America/Chicago
+Bixby,OK,35.9420,-95.8833,America/Chicago
+Broken Arrow,OK,36.0526,-95.7908,America/Chicago
+Chickasha,OK,35.0526,-97.9364,America/Chicago
+Claremore,OK,36.3126,-95.6161,America/Chicago
+Del City,OK,35.4420,-97.4409,America/Chicago
+Duncan,OK,34.5023,-97.9578,America/Chicago
+Durant,OK,33.9940,-96.3708,America/Chicago
+Edmond,OK,35.6528,-97.4781,America/Chicago
+El Reno,OK,35.5323,-97.9550,America/Chicago
+Enid,OK,36.3956,-97.8784,America/Chicago
+Jenks,OK,36.0229,-95.9683,America/Chicago
+Lawton,OK,34.6087,-98.3903,America/Chicago
+McAlester,OK,34.9334,-95.7697,America/Chicago
+Midwest City,OK,35.4495,-97.3967,America/Chicago
+Moore,OK,35.3395,-97.4867,America/Chicago
+Muskogee,OK,35.7479,-95.3697,America/Chicago
+Mustang,OK,35.3842,-97.7245,America/Chicago
+Norman,OK,35.2226,-97.4395,America/Chicago
+Oklahoma City,OK,35.4676,-97.5164,America/Chicago
+Owasso,OK,36.2695,-95.8547,America/Chicago
+Ponca City,OK,36.7070,-97.0856,America/Chicago
+Sand Springs,OK,36.1398,-96.1089,America/Chicago
+Sapulpa,OK,35.9987,-96.1142,America/Chicago
+Shawnee,OK,35.3273,-96.9253,America/Chicago
+Stillwater,OK,36.1156,-97.0584,America/Chicago
+Tahlequah,OK,35.9154,-94.9700,America/Chicago
+Tulsa,OK,36.1540,-95.9928,America/Chicago
+Yukon,OK,35.5067,-97.7625,America/Chicago
+Albany,OR,44.6365,-123.1059,America/Los_Angeles
+Aloha,OR,45.4943,-122.8671,America/Los_Angeles
+Altamont,OR,42.2068,-121.7372,America/Los_Angeles
+Ashland,OR,42.1946,-122.7095,America/Los_Angeles
+Beaverton,OR,45.4871,-122.8037,America/Los_Angeles
+Bend,OR,44.0582,-121.3153,America/Los_Angeles
+Bethany,OR,45.5560,-122.8340,America/Los_Angeles
+Canby,OR,45.2629,-122.6926,America/Los_Angeles
+Central Point,OR,42.3760,-122.9164,America/Los_Angeles
+Coos Bay,OR,43.3665,-124.2179,America/Los_Angeles
+Corvallis,OR,44.5646,-123.2620,America/Los_Angeles
+Dallas,OR,44.9193,-123.3170,America/Los_Angeles
+Eugene,OR,44.0521,-123.0867,America/Los_Angeles
+Forest Grove,OR,45.5198,-123.1107,America/Los_Angeles
+Four Corners,OR,44.9279,-122.9837,America/Los_Angeles
+Grants Pass,OR,42.4393,-123.3307,America/Los_Angeles
+Gresham,OR,45.4982,-122.4315,America/Los_Angeles
+Happy Valley,OR,45.4468,-122.5304,America/Los_Angeles
+Hayesville,OR,44.9860,-122.9829,America/Los_Angeles
+Hermiston,OR,45.8404,-119.2895,America/Los_Angeles
+Hillsboro,OR,45.5229,-122.9898,America/Los_Angeles
+Keizer,OR,44.9901,-123.0262,America/Los_Angeles
+Klamath Falls,OR,42.2249,-121.7817,America/Los_Angeles
+Lake Oswego,OR,45.4207,-122.6706,America/Los_Angeles
+Lebanon,OR,44.5365,-122.9070,America/Los_Angeles
+Lents,OR,45.4798,-122.5673,America/Los_Angeles
+McMinnville,OR,45.2101,-123.1987,America/Los_Angeles
+Medford,OR,42.3265,-122.8756,America/Los_Angeles
+Milwaukie,OR,45.4462,-122.6393,America/Los_Angeles
+Newberg,OR,45.3001,-122.9732,America/Los_Angeles
+Oak Grove,OR,45.4168,-122.6401,America/Los_Angeles
+Oregon City,OR,45.3573,-122.6068,America/Los_Angeles
+Pendleton,OR,45.6721,-118.7886,America/Los_Angeles
+Portland,OR,45.5234,-122.6762,America/Los_Angeles
+Redmond,OR,44.2726,-121.1739,America/Los_Angeles
+Roseburg,OR,43.2165,-123.3417,America/Los_Angeles
+Salem,OR,44.9429,-123.0351,America/Los_Angeles
+Sherwood,OR,45.3565,-122.8401,America/Los_Angeles
+Springfield,OR,44.0462,-123.0220,America/Los_Angeles
+The Dalles,OR,45.5946,-121.1787,America/Los_Angeles
+Tigard,OR,45.4312,-122.7715,America/Los_Angeles
+Troutdale,OR,45.5393,-122.3873,America/Los_Angeles
+Tualatin,OR,45.3840,-122.7640,America/Los_Angeles
+West Linn,OR,45.3657,-122.6123,America/Los_Angeles
+Wilsonville,OR,45.2998,-122.7737,America/Los_Angeles
+Woodburn,OR,45.1437,-122.8554,America/Los_Angeles
+Abington,PA,40.1207,-75.1179,America/New_York
+Allentown,PA,40.6084,-75.4902,America/New_York
+Allison Park,PA,40.5595,-79.9587,America/New_York
+Altoona,PA,40.5187,-78.3947,America/New_York
+Back Mountain,PA,41.3359,-75.9963,America/New_York
+Baldwin,PA,40.3381,-79.9789,America/New_York
+Bensalem,PA,40.1046,-74.9513,America/New_York
+Bethel Park,PA,40.3276,-80.0395,America/New_York
+Bethlehem,PA,40.6259,-75.3705,America/New_York
+Bustleton,PA,40.0826,-75.0316,America/New_York
+Carlisle,PA,40.2015,-77.1889,America/New_York
+Center City,PA,39.9512,-75.1592,America/New_York
+Chambersburg,PA,39.9376,-77.6611,America/New_York
+Chester,PA,39.8475,-75.3578,America/New_York
+Cobbs Creek,PA,39.9476,-75.2402,America/New_York
+Cranberry Township,PA,40.6850,-80.1071,America/New_York
+Drexel Hill,PA,39.9471,-75.2921,America/New_York
+East Mount Airy,PA,40.0645,-75.1875,America/New_York
+Easton,PA,40.6884,-75.2207,America/New_York
+Elmwood,PA,39.9179,-75.2280,America/New_York
+Erie,PA,42.1292,-80.0851,America/New_York
+Fishtown,PA,39.9651,-75.1355,America/New_York
+Fox Chase,PA,40.0812,-75.0802,America/New_York
+Frankford,PA,40.0138,-75.0786,America/New_York
+Haddington,PA,39.9658,-75.2376,America/New_York
+Hanover,PA,39.8007,-76.9830,America/New_York
+Harrisburg,PA,40.2737,-76.8844,America/New_York
+Hartranft,PA,39.9848,-75.1471,America/New_York
+Havertown,PA,39.9809,-75.3085,America/New_York
+Hazleton,PA,40.9584,-75.9746,America/New_York
+Hermitage,PA,41.2334,-80.4487,America/New_York
+Holmesburg,PA,40.0415,-75.0280,America/New_York
+Hunting Park,PA,40.0165,-75.1438,America/New_York
+Johnstown,PA,40.3267,-78.9220,America/New_York
+Juniata Park,PA,40.0085,-75.1088,America/New_York
+King of Prussia,PA,40.0893,-75.3960,America/New_York
+Kingsessing,PA,39.9368,-75.2296,America/New_York
+Lancaster,PA,40.0379,-76.3055,America/New_York
+Lansdale,PA,40.2415,-75.2838,America/New_York
+Lawndale,PA,40.0504,-75.0916,America/New_York
+Lebanon,PA,40.3409,-76.4113,America/New_York
+Levittown,PA,40.1551,-74.8288,America/New_York
+Limerick,PA,40.2309,-75.5221,America/New_York
+Logan,PA,40.0284,-75.1516,America/New_York
+Lower Moyamensing,PA,39.9196,-75.1647,America/New_York
+McKeesport,PA,40.3479,-79.8642,America/New_York
+Monroeville,PA,40.4212,-79.7881,America/New_York
+Mount Lebanon,PA,40.3554,-80.0495,America/New_York
+Murrysville,PA,40.4284,-79.6976,America/New_York
+New Castle,PA,41.0037,-80.3470,America/New_York
+Nicetown-Tioga,PA,40.0099,-75.1639,America/New_York
+Norristown,PA,40.1215,-75.3399,America/New_York
+Olney,PA,40.0412,-75.1238,America/New_York
+Overbrook,PA,39.9893,-75.2432,America/New_York
+Oxford Circle,PA,40.0501,-75.0718,America/New_York
+Parkwood Manor,PA,40.0934,-74.9680,America/New_York
+Penn Hills,PA,40.5012,-79.8392,America/New_York
+Pennsport,PA,39.9276,-75.1505,America/New_York
+Philadelphia,PA,39.9524,-75.1636,America/New_York
+Phoenixville,PA,40.1304,-75.5149,America/New_York
+Pittsburgh,PA,40.4406,-79.9959,America/New_York
+Plum,PA,40.5003,-79.7495,America/New_York
+Point Breeze,PA,39.9335,-75.1780,America/New_York
+Port Richmond,PA,39.9935,-75.1002,America/New_York
+Pottstown,PA,40.2454,-75.6496,America/New_York
+Radnor,PA,40.0462,-75.3599,America/New_York
+Reading,PA,40.3357,-75.9269,America/New_York
+Rhawnhurst,PA,40.0618,-75.0557,America/New_York
+Rittenhouse,PA,39.9485,-75.1721,America/New_York
+Scranton,PA,41.4092,-75.6649,America/New_York
+Somerton,PA,40.1234,-75.0149,America/New_York
+Springfield,PA,39.9279,-75.3361,America/New_York
+State College,PA,40.7934,-77.8600,America/New_York
+Strawberry Mansion,PA,39.9834,-75.1827,America/New_York
+Tacony,PA,40.0312,-75.0443,America/New_York
+University City,PA,39.9507,-75.1948,America/New_York
+Upper Saint Clair,PA,40.3359,-80.0834,America/New_York
+Wayne,PA,40.0440,-75.3877,America/New_York
+West Chester,PA,39.9610,-75.6080,America/New_York
+West Mifflin,PA,40.3634,-79.8664,America/New_York
+West Oak Lane,PA,40.0693,-75.1663,America/New_York
+Wexford,PA,40.6265,-80.0559,America/New_York
+Wharton,PA,39.9268,-75.1571,America/New_York
+Whitehall Township,PA,40.6668,-75.4999,America/New_York
+Whitman,PA,39.9168,-75.1555,America/New_York
+Wilkes-Barre,PA,41.2459,-75.8813,America/New_York
+Wilkinsburg,PA,40.4417,-79.8820,America/New_York
+Williamsport,PA,41.2412,-77.0011,America/New_York
+Willow Grove,PA,40.1440,-75.1157,America/New_York
+Wissinoming,PA,40.0223,-75.0632,America/New_York
+York,PA,39.9626,-76.7277,America/New_York
+Barrington,RI,41.7407,-71.3087,America/New_York
+Bristol,RI,41.6771,-71.2662,America/New_York
+Central Falls,RI,41.8907,-71.3923,America/New_York
+Coventry,RI,41.7001,-71.6828,America/New_York
+Cranston,RI,41.7798,-71.4373,America/New_York
+Cumberland,RI,41.9668,-71.4328,America/New_York
+East Providence,RI,41.8137,-71.3701,America/New_York
+Johnston,RI,41.8219,-71.5067,America/New_York
+Lincoln,RI,41.9211,-71.4350,America/New_York
+Middletown,RI,41.5457,-71.2914,America/New_York
+Narragansett,RI,41.4501,-71.4495,America/New_York
+Newport,RI,41.4901,-71.3128,America/New_York
+North Kingstown,RI,41.5501,-71.4662,America/New_York
+North Providence,RI,41.8501,-71.4662,America/New_York
+Pawtucket,RI,41.8787,-71.3826,America/New_York
+Portsmouth,RI,41.6023,-71.2503,America/New_York
+Providence,RI,41.8240,-71.4128,America/New_York
+Smithfield,RI,41.9220,-71.5495,America/New_York
+South Kingstown,RI,41.4472,-71.5249,America/New_York
+Warwick,RI,41.7001,-71.4162,America/New_York
+West Warwick,RI,41.6969,-71.5219,America/New_York
+Westerly,RI,41.3776,-71.8273,America/New_York
+Woonsocket,RI,42.0029,-71.5148,America/New_York
+Aiken,SC,33.5604,-81.7195,America/New_York
+Anderson,SC,34.5034,-82.6501,America/New_York
+Bluffton,SC,32.2371,-80.8604,America/New_York
+Charleston,SC,32.7763,-79.9327,America/New_York
+Clemson,SC,34.6834,-82.8374,America/New_York
+Columbia,SC,34.0007,-81.0348,America/New_York
+Conway,SC,33.8360,-79.0478,America/New_York
+Easley,SC,34.8298,-82.6015,America/New_York
+Florence,SC,34.1954,-79.7626,America/New_York
+Goose Creek,SC,32.9810,-80.0326,America/New_York
+Greenville,SC,34.8526,-82.3940,America/New_York
+Greenwood,SC,34.1954,-82.1618,America/New_York
+Greer,SC,34.9387,-82.2271,America/New_York
+Hanahan,SC,32.9185,-80.0220,America/New_York
+Hilton Head,SC,32.2163,-80.7526,America/New_York
+Hilton Head Island,SC,32.1938,-80.7382,America/New_York
+Lexington,SC,33.9815,-81.2362,America/New_York
+Mauldin,SC,34.7787,-82.3101,America/New_York
+Mount Pleasant,SC,32.7941,-79.8626,America/New_York
+Myrtle Beach,SC,33.6891,-78.8867,America/New_York
+North Augusta,SC,33.5018,-81.9651,America/New_York
+North Charleston,SC,32.8546,-79.9748,America/New_York
+North Myrtle Beach,SC,33.8160,-78.6800,America/New_York
+Rock Hill,SC,34.9249,-81.0251,America/New_York
+Saint Andrews,SC,34.0430,-81.1010,America/New_York
+Seven Oaks,SC,34.0488,-81.1465,America/New_York
+Simpsonville,SC,34.7371,-82.2543,America/New_York
+Socastee,SC,33.6835,-78.9984,America/New_York
+Spartanburg,SC,34.9496,-81.9321,America/New_York
+Summerville,SC,33.0185,-80.1757,America/New_York
+Sumter,SC,33.9204,-80.3415,America/New_York
+Taylors,SC,34.9204,-82.2962,America/New_York
+Wade Hampton,SC,34.9037,-82.3332,America/New_York
+West Columbia,SC,33.9935,-81.0740,America/New_York
+Aberdeen,SD,45.4647,-98.4865,America/Chicago
+Brookings,SD,44.3114,-96.7984,America/Chicago
+Mitchell,SD,43.7094,-98.0298,America/Chicago
+Rapid City,SD,44.0805,-103.2310,America/Denver
+Sioux Falls,SD,43.5437,-96.7280,America/Chicago
+Watertown,SD,44.8994,-97.1151,America/Chicago
+Bartlett,TN,35.2045,-89.8740,America/Chicago
+Brentwood,TN,36.0331,-86.7828,America/Chicago
+Brentwood Estates,TN,36.0251,-86.7792,America/Chicago
+Bristol,TN,36.5951,-82.1887,America/New_York
+Chattanooga,TN,35.0456,-85.3097,America/New_York
+Clarksville,TN,36.5298,-87.3594,America/Chicago
+Cleveland,TN,35.1595,-84.8766,America/New_York
+Collierville,TN,35.0420,-89.6645,America/Chicago
+Columbia,TN,35.6151,-87.0353,America/Chicago
+Cookeville,TN,36.1628,-85.5016,America/Chicago
+Cordova,TN,35.1557,-89.7762,America/Chicago
+Dickson,TN,36.0770,-87.3878,America/Chicago
+Dyersburg,TN,36.0345,-89.3856,America/Chicago
+East Brainerd,TN,34.9959,-85.1502,America/New_York
+East Chattanooga,TN,35.0654,-85.2491,America/New_York
+East Ridge,TN,35.0142,-85.2519,America/New_York
+Ellendale,TN,35.2306,-89.8259,America/Chicago
+Farragut,TN,35.8845,-84.1535,America/New_York
+Franklin,TN,35.9251,-86.8689,America/Chicago
+Gallatin,TN,36.3884,-86.4467,America/Chicago
+Germantown,TN,35.0868,-89.8101,America/Chicago
+Goodlettsville,TN,36.3231,-86.7133,America/Chicago
+Greeneville,TN,36.1632,-82.8310,America/New_York
+Hendersonville,TN,36.3048,-86.6200,America/Chicago
+Hermitage,TN,36.1962,-86.6225,America/Chicago
+Jackson,TN,35.6145,-88.8140,America/Chicago
+Johnson City,TN,36.3134,-82.3535,America/New_York
+Kingsport,TN,36.5484,-82.5618,America/New_York
+Knoxville,TN,35.9606,-83.9207,America/New_York
+La Vergne,TN,36.0156,-86.5819,America/Chicago
+Lebanon,TN,36.2081,-86.2911,America/Chicago
+Maryville,TN,35.7565,-83.9705,America/New_York
+Memphis,TN,35.1495,-90.0490,America/Chicago
+Morristown,TN,36.2140,-83.2949,America/New_York
+Mount Juliet,TN,36.2000,-86.5186,America/Chicago
+Murfreesboro,TN,35.8456,-86.3903,America/Chicago
+Nashville,TN,36.1659,-86.7844,America/Chicago
+New South Memphis,TN,35.0868,-90.0568,America/Chicago
+Oak Ridge,TN,36.0104,-84.2696,America/New_York
+Sevierville,TN,35.8681,-83.5618,America/New_York
+Shelbyville,TN,35.4834,-86.4603,America/Chicago
+Smyrna,TN,35.9828,-86.5186,America/Chicago
+Spring Hill,TN,35.7512,-86.9300,America/Chicago
+Springfield,TN,36.5092,-86.8850,America/Chicago
+Tullahoma,TN,35.3620,-86.2094,America/Chicago
+Abilene,TX,32.4487,-99.7331,America/Chicago
+Addison,TX,32.9618,-96.8292,America/Chicago
+Alamo,TX,26.1837,-98.1231,America/Chicago
+Aldine,TX,29.9324,-95.3802,America/Chicago
+Alice,TX,27.7523,-98.0697,America/Chicago
+Alief,TX,29.7111,-95.5963,America/Chicago
+Allen,TX,33.1032,-96.6706,America/Chicago
+Alton,TX,26.2873,-98.3133,America/Chicago
+Alvin,TX,29.4239,-95.2441,America/Chicago
+Amarillo,TX,35.2220,-101.8313,America/Chicago
+Angleton,TX,29.1694,-95.4319,America/Chicago
+Arlington,TX,32.7357,-97.1081,America/Chicago
+Atascocita,TX,29.9988,-95.1766,America/Chicago
+Austin,TX,30.2672,-97.7431,America/Chicago
+Balch Springs,TX,32.7287,-96.6228,America/Chicago
+Bay City,TX,28.9828,-95.9694,America/Chicago
+Baytown,TX,29.7355,-94.9774,America/Chicago
+Beaumont,TX,30.0861,-94.1018,America/Chicago
+Bedford,TX,32.8440,-97.1431,America/Chicago
+Bellaire,TX,29.7058,-95.4588,America/Chicago
+Belton,TX,31.0560,-97.4644,America/Chicago
+Benbrook,TX,32.6732,-97.4606,America/Chicago
+Big Spring,TX,32.2504,-101.4787,America/Chicago
+Brenham,TX,30.1669,-96.3977,America/Chicago
+Brownsville,TX,25.9017,-97.4975,America/Chicago
+Brownwood,TX,31.7093,-98.9912,America/Chicago
+Brushy Creek,TX,30.5135,-97.7397,America/Chicago
+Bryan,TX,30.6744,-96.3700,America/Chicago
+Burleson,TX,32.5421,-97.3208,America/Chicago
+Canyon Lake,TX,29.8752,-98.2625,America/Chicago
+Carrollton,TX,32.9537,-96.8903,America/Chicago
+Cedar Hill,TX,32.5885,-96.9561,America/Chicago
+Cedar Park,TX,30.5052,-97.8203,America/Chicago
+Celina,TX,33.3246,-96.7844,America/Chicago
+Channelview,TX,29.7761,-95.1146,America/Chicago
+Cibolo,TX,29.5616,-98.2270,America/Chicago
+Cinco Ranch,TX,29.7388,-95.7580,America/Chicago
+Cleburne,TX,32.3476,-97.3867,America/Chicago
+Cloverleaf,TX,29.7783,-95.1719,America/Chicago
+College Station,TX,30.6280,-96.3344,America/Chicago
+Colleyville,TX,32.8810,-97.1550,America/Chicago
+Conroe,TX,30.3119,-95.4561,America/Chicago
+Converse,TX,29.5180,-98.3161,America/Chicago
+Coppell,TX,32.9546,-97.0150,America/Chicago
+Copperas Cove,TX,31.1241,-97.9031,America/Chicago
+Corinth,TX,33.1540,-97.0647,America/Chicago
+Corpus Christi,TX,27.8006,-97.3964,America/Chicago
+Corsicana,TX,32.0954,-96.4689,America/Chicago
+Cypress,TX,29.9691,-95.6972,America/Chicago
+Dallas,TX,32.7831,-96.8067,America/Chicago
+DeSoto,TX,32.5899,-96.8569,America/Chicago
+Deer Park,TX,29.7052,-95.1238,America/Chicago
+Del Rio,TX,29.3627,-100.8968,America/Chicago
+Denison,TX,33.7557,-96.5367,America/Chicago
+Denton,TX,33.2148,-97.1331,America/Chicago
+Dickinson,TX,29.4608,-95.0513,America/Chicago
+Donna,TX,26.1703,-98.0520,America/Chicago
+Dumas,TX,35.8656,-101.9732,America/Chicago
+Duncanville,TX,32.6518,-96.9083,America/Chicago
+Eagle Pass,TX,28.7091,-100.4995,America/Chicago
+Edinburg,TX,26.3017,-98.1633,America/Chicago
+El Paso,TX,31.7587,-106.4869,America/Denver
+Ennis,TX,32.3293,-96.6253,America/Chicago
+Euless,TX,32.8371,-97.0820,America/Chicago
+Farmers Branch,TX,32.9265,-96.8961,America/Chicago
+Flower Mound,TX,33.0146,-97.0970,America/Chicago
+Forney,TX,32.7482,-96.4719,America/Chicago
+Fort Cavazos,TX,31.1349,-97.7756,America/Chicago
+Fort Worth,TX,32.7254,-97.3208,America/Chicago
+Fresno,TX,29.5389,-95.4474,America/Chicago
+Friendswood,TX,29.5294,-95.2010,America/Chicago
+Frisco,TX,33.1507,-96.8236,America/Chicago
+Gainesville,TX,33.6259,-97.1333,America/Chicago
+Galveston,TX,29.3013,-94.7977,America/Chicago
+Garland,TX,32.9126,-96.6389,America/Chicago
+Gatesville,TX,31.4352,-97.7439,America/Chicago
+Georgetown,TX,30.6327,-97.6772,America/Chicago
+Grand Prairie,TX,32.7460,-96.9978,America/Chicago
+Grapevine,TX,32.9343,-97.0781,America/Chicago
+Greenville,TX,33.1384,-96.1108,America/Chicago
+Groves,TX,29.9483,-93.9171,America/Chicago
+Haltom City,TX,32.7996,-97.2692,America/Chicago
+Harker Heights,TX,31.0835,-97.6597,America/Chicago
+Harlingen,TX,26.1906,-97.6961,America/Chicago
+Hereford,TX,34.8152,-102.3993,America/Chicago
+Highland Village,TX,33.0918,-97.0467,America/Chicago
+Horizon City,TX,31.6926,-106.2075,America/Denver
+Houston,TX,29.7633,-95.3633,America/Chicago
+Humble,TX,29.9988,-95.2622,America/Chicago
+Huntsville,TX,30.7235,-95.5508,America/Chicago
+Hurst,TX,32.8235,-97.1706,America/Chicago
+Hutto,TX,30.5427,-97.5467,America/Chicago
+Irving,TX,32.8140,-96.9489,America/Chicago
+Jollyville,TX,30.4427,-97.7750,America/Chicago
+Katy,TX,29.7858,-95.8244,America/Chicago
+Keller,TX,32.9346,-97.2517,America/Chicago
+Kerrville,TX,30.0474,-99.1403,America/Chicago
+Killeen,TX,31.1171,-97.7278,America/Chicago
+Kingsville,TX,27.5159,-97.8561,America/Chicago
+Klein,TX,30.0477,-95.5324,America/Chicago
+Kyle,TX,29.9891,-97.8772,America/Chicago
+La Marque,TX,29.3686,-94.9713,America/Chicago
+La Porte,TX,29.6658,-95.0194,America/Chicago
+Lake Jackson,TX,29.0339,-95.4344,America/Chicago
+Lancaster,TX,32.5921,-96.7561,America/Chicago
+Laredo,TX,27.5064,-99.5075,America/Chicago
+League City,TX,29.5074,-95.0949,America/Chicago
+Leander,TX,30.5788,-97.8531,America/Chicago
+Lewisville,TX,33.0462,-96.9942,America/Chicago
+Little Elm,TX,33.1626,-96.9375,America/Chicago
+Live Oak,TX,29.5652,-98.3364,America/Chicago
+Longview,TX,32.5007,-94.7405,America/Chicago
+Lubbock,TX,33.5779,-101.8552,America/Chicago
+Lufkin,TX,31.3382,-94.7291,America/Chicago
+Mansfield,TX,32.5632,-97.1417,America/Chicago
+Marshall,TX,32.5449,-94.3674,America/Chicago
+McAllen,TX,26.2034,-98.2300,America/Chicago
+McKinney,TX,33.1976,-96.6153,America/Chicago
+Mercedes,TX,26.1498,-97.9136,America/Chicago
+Mesquite,TX,32.7668,-96.5992,America/Chicago
+Midland,TX,31.9974,-102.0779,America/Chicago
+Midlothian,TX,32.4824,-96.9945,America/Chicago
+Mission,TX,26.2159,-98.3253,America/Chicago
+Mission Bend,TX,29.6938,-95.6650,America/Chicago
+Missouri City,TX,29.6186,-95.5377,America/Chicago
+Mount Pleasant,TX,33.1568,-94.9683,America/Chicago
+Murphy,TX,33.0151,-96.6131,America/Chicago
+Nacogdoches,TX,31.6035,-94.6555,America/Chicago
+Nederland,TX,29.9744,-93.9924,America/Chicago
+New Braunfels,TX,29.7030,-98.1244,America/Chicago
+New Caney,TX,30.1552,-95.2113,America/Chicago
+New Territory,TX,29.5941,-95.6808,America/Chicago
+North Richland Hills,TX,32.8343,-97.2289,America/Chicago
+Odessa,TX,31.8457,-102.3676,America/Chicago
+Orange,TX,30.0930,-93.7365,America/Chicago
+Palestine,TX,31.7621,-95.6308,America/Chicago
+Pampa,TX,35.5362,-100.9599,America/Chicago
+Paris,TX,33.6609,-95.5555,America/Chicago
+Pasadena,TX,29.6911,-95.2091,America/Chicago
+Pearland,TX,29.5636,-95.2861,America/Chicago
+Pecan Grove,TX,29.6261,-95.7316,America/Chicago
+Pflugerville,TX,30.4394,-97.6200,America/Chicago
+Pharr,TX,26.1948,-98.1836,America/Chicago
+Plainview,TX,34.1848,-101.7068,America/Chicago
+Plano,TX,33.0198,-96.6989,America/Chicago
+Port Arthur,TX,29.8852,-93.9423,America/Chicago
+Portland,TX,27.8773,-97.3239,America/Chicago
+Prosper,TX,33.2362,-96.8011,America/Chicago
+Richardson,TX,32.9482,-96.7297,America/Chicago
+Rockwall,TX,32.9312,-96.4597,America/Chicago
+Rosenberg,TX,29.5572,-95.8086,America/Chicago
+Round Rock,TX,30.5083,-97.6789,America/Chicago
+Rowlett,TX,32.9029,-96.5639,America/Chicago
+Sachse,TX,32.9762,-96.5953,America/Chicago
+Saginaw,TX,32.8601,-97.3639,America/Chicago
+San Angelo,TX,31.4638,-100.4370,America/Chicago
+San Antonio,TX,29.4241,-98.4936,America/Chicago
+San Benito,TX,26.1326,-97.6311,America/Chicago
+San Juan,TX,26.1892,-98.1553,America/Chicago
+San Marcos,TX,29.8833,-97.9414,America/Chicago
+Schertz,TX,29.5522,-98.2697,America/Chicago
+Seagoville,TX,32.6396,-96.5383,America/Chicago
+Seguin,TX,29.5688,-97.9647,America/Chicago
+Sherman,TX,33.6357,-96.6089,America/Chicago
+Socorro,TX,31.6546,-106.3033,America/Denver
+Socorro Mission Number 1 Colonia,TX,31.6362,-106.2905,America/Denver
+South Houston,TX,29.6630,-95.2355,America/Chicago
+Southlake,TX,32.9412,-97.1342,America/Chicago
+Spring,TX,30.0799,-95.4172,America/Chicago
+Stafford,TX,29.6161,-95.5577,America/Chicago
+Stephenville,TX,32.2207,-98.2023,America/Chicago
+Sugar Land,TX,29.6197,-95.6350,America/Chicago
+Sulphur Springs,TX,33.1384,-95.6011,America/Chicago
+Taylor,TX,30.5708,-97.4094,America/Chicago
+Temple,TX,31.0982,-97.3428,America/Chicago
+Terrell,TX,32.7360,-96.2753,America/Chicago
+Texarkana,TX,33.4251,-94.0477,America/Chicago
+Texas City,TX,29.3838,-94.9027,America/Chicago
+The Colony,TX,33.0890,-96.8864,America/Chicago
+The Trails of Frisco,TX,33.1609,-96.8718,America/Chicago
+The Woodlands,TX,30.1580,-95.4894,America/Chicago
+Tyler,TX,32.3513,-95.3011,America/Chicago
+Universal City,TX,29.5480,-98.2911,America/Chicago
+University Park,TX,32.8501,-96.8003,America/Chicago
+University of Texas,TX,30.2860,-97.7389,America/Chicago
+Uvalde,TX,29.2097,-99.7862,America/Chicago
+Victoria,TX,28.8053,-97.0036,America/Chicago
+Waco,TX,31.5493,-97.1467,America/Chicago
+Watauga,TX,32.8579,-97.2547,America/Chicago
+Waxahachie,TX,32.3865,-96.8483,America/Chicago
+Weatherford,TX,32.7593,-97.7973,America/Chicago
+Weslaco,TX,26.1595,-97.9908,America/Chicago
+West Odessa,TX,31.8423,-102.4988,America/Chicago
+West University Place,TX,29.7180,-95.4338,America/Chicago
+White Settlement,TX,32.7596,-97.4583,America/Chicago
+Wichita Falls,TX,33.9137,-98.4934,America/Chicago
+Wylie,TX,33.0151,-96.5389,America/Chicago
+American Fork,UT,40.3769,-111.7958,America/Denver
+Bountiful,UT,40.8894,-111.8808,America/Denver
+Brigham City,UT,41.5102,-112.0155,America/Denver
+Cedar City,UT,37.6775,-113.0619,America/Denver
+Centerville,UT,40.9180,-111.8722,America/Denver
+Clearfield,UT,41.1108,-112.0260,America/Denver
+Clinton,UT,41.1397,-112.0505,America/Denver
+Cottonwood Heights,UT,40.6197,-111.8102,America/Denver
+Draper,UT,40.5247,-111.8638,America/Denver
+Eagle Mountain,UT,40.3141,-112.0069,America/Denver
+East Millcreek,UT,40.7000,-111.8105,America/Denver
+Farmington,UT,40.9805,-111.8874,America/Denver
+Herriman,UT,40.5141,-112.0330,America/Denver
+Highland,UT,40.4255,-111.7945,America/Denver
+Holladay,UT,40.6688,-111.8247,America/Denver
+Hurricane,UT,37.1753,-113.2900,America/Denver
+Kaysville,UT,41.0352,-111.9386,America/Denver
+Kearns,UT,40.6600,-111.9963,America/Denver
+Layton,UT,41.0602,-111.9711,America/Denver
+Lehi,UT,40.3916,-111.8508,America/Denver
+Logan,UT,41.7355,-111.8344,America/Denver
+Magna,UT,40.7091,-112.1016,America/Denver
+Midvale,UT,40.6111,-111.8999,America/Denver
+Millcreek,UT,40.6869,-111.8755,America/Denver
+Murray,UT,40.6669,-111.8880,America/Denver
+North Ogden,UT,41.3072,-111.9602,America/Denver
+North Salt Lake,UT,40.8486,-111.9069,America/Denver
+Ogden,UT,41.2230,-111.9738,America/Denver
+Orem,UT,40.2969,-111.6946,America/Denver
+Payson,UT,40.0444,-111.7322,America/Denver
+Pleasant Grove,UT,40.3641,-111.7385,America/Denver
+Provo,UT,40.2338,-111.6585,America/Denver
+Riverton,UT,40.5219,-111.9391,America/Denver
+Roy,UT,41.1616,-112.0263,America/Denver
+Saint George,UT,37.1041,-113.5841,America/Denver
+Salt Lake City,UT,40.7608,-111.8911,America/Denver
+Sandy,UT,40.5916,-111.8841,America/Denver
+Sandy Hills,UT,40.5811,-111.8508,America/Denver
+Saratoga Springs,UT,40.3491,-111.9047,America/Denver
+South Jordan,UT,40.5622,-111.9297,America/Denver
+South Jordan Heights,UT,40.5638,-111.9494,America/Denver
+South Ogden,UT,41.1919,-111.9713,America/Denver
+South Salt Lake,UT,40.7188,-111.8883,America/Denver
+Spanish Fork,UT,40.1150,-111.6549,America/Denver
+Springville,UT,40.1652,-111.6107,America/Denver
+Syracuse,UT,41.0894,-112.0647,America/Denver
+Taylorsville,UT,40.6677,-111.9388,America/Denver
+Tooele,UT,40.5308,-112.2983,America/Denver
+Washington,UT,37.1305,-113.5083,America/Denver
+West Jordan,UT,40.6097,-111.9391,America/Denver
+West Valley City,UT,40.6916,-112.0011,America/Denver
+Alexandria,VA,38.8048,-77.0469,America/New_York
+Annandale,VA,38.8304,-77.1964,America/New_York
+Arlington,VA,38.8810,-77.1043,America/New_York
+Ashburn,VA,39.0437,-77.4875,America/New_York
+Baileys Crossroads,VA,38.8504,-77.1297,America/New_York
+Blacksburg,VA,37.2296,-80.4139,America/New_York
+Bon Air,VA,37.5249,-77.5578,America/New_York
+Bristol,VA,36.5965,-82.1885,America/New_York
+Buckhall,VA,38.7318,-77.4311,America/New_York
+Burke,VA,38.7934,-77.2716,America/New_York
+Cave Spring,VA,37.2276,-80.0128,America/New_York
+Centreville,VA,38.8404,-77.4289,America/New_York
+Chantilly,VA,38.8943,-77.4311,America/New_York
+Charlottesville,VA,38.0293,-78.4767,America/New_York
+Cherry Hill,VA,38.5698,-77.2669,America/New_York
+Chesapeake,VA,36.8190,-76.2749,America/New_York
+Chester,VA,37.3568,-77.4416,America/New_York
+Christiansburg,VA,37.1298,-80.4089,America/New_York
+Colonial Heights,VA,37.2680,-77.4073,America/New_York
+Culpeper,VA,38.4732,-77.9967,America/New_York
+Dale City,VA,38.6371,-77.3111,America/New_York
+Danville,VA,36.5860,-79.3950,America/New_York
+East Hampton,VA,37.0374,-76.3316,America/New_York
+Fairfax,VA,38.8462,-77.3064,America/New_York
+Fort Hunt,VA,38.7329,-77.0580,America/New_York
+Franconia,VA,38.7821,-77.1464,America/New_York
+Fredericksburg,VA,38.3032,-77.4605,America/New_York
+Front Royal,VA,38.9182,-78.1944,America/New_York
+Great Falls,VA,38.9982,-77.2883,America/New_York
+Hampton,VA,37.0299,-76.3452,America/New_York
+Harrisonburg,VA,38.4496,-78.8689,America/New_York
+Herndon,VA,38.9695,-77.3861,America/New_York
+Highland Springs,VA,37.5460,-77.3278,America/New_York
+Hopewell,VA,37.3043,-77.2872,America/New_York
+Hybla Valley,VA,38.7476,-77.0830,America/New_York
+Idylwood,VA,38.8951,-77.2117,America/New_York
+Lake Ridge,VA,38.6879,-77.2978,America/New_York
+Laurel,VA,37.6429,-77.5089,America/New_York
+Leesburg,VA,39.1157,-77.5636,America/New_York
+Lincolnia,VA,38.8184,-77.1433,America/New_York
+Linton Hall,VA,38.7598,-77.5750,America/New_York
+Lorton,VA,38.7043,-77.2278,America/New_York
+Lynchburg,VA,37.4138,-79.1423,America/New_York
+Manassas,VA,38.7510,-77.4753,America/New_York
+Manassas Park,VA,38.7840,-77.4697,America/New_York
+McLean,VA,38.9343,-77.1775,America/New_York
+Meadowbrook,VA,37.4488,-77.4735,America/New_York
+Mechanicsville,VA,37.6088,-77.3733,America/New_York
+Merrifield,VA,38.8743,-77.2269,America/New_York
+Midlothian,VA,37.5060,-77.6492,America/New_York
+Montclair,VA,38.6110,-77.3397,America/New_York
+Newport News,VA,36.9804,-76.4297,America/New_York
+Norfolk,VA,36.8468,-76.2852,America/New_York
+Oak Hill,VA,38.9258,-77.4016,America/New_York
+Oakton,VA,38.8809,-77.3008,America/New_York
+Petersburg,VA,37.2279,-77.4019,America/New_York
+Portsmouth,VA,36.8354,-76.2983,America/New_York
+Portsmouth Heights,VA,36.8210,-76.3688,America/New_York
+Radford,VA,37.1318,-80.5764,America/New_York
+Reston,VA,38.9687,-77.3411,America/New_York
+Richmond,VA,37.5538,-77.4603,America/New_York
+Roanoke,VA,37.2710,-79.9414,America/New_York
+Rose Hill,VA,38.7887,-77.1128,America/New_York
+Salem,VA,37.2935,-80.0548,America/New_York
+Short Pump,VA,37.6504,-77.6125,America/New_York
+South Riding,VA,38.9209,-77.5039,America/New_York
+South Suffolk,VA,36.7171,-76.5902,America/New_York
+Springfield,VA,38.7893,-77.1872,America/New_York
+Staunton,VA,38.1499,-79.0732,America/New_York
+Sterling,VA,39.0062,-77.4286,America/New_York
+Sudley,VA,38.7929,-77.4975,America/New_York
+Suffolk,VA,36.7284,-76.5850,America/New_York
+Tuckahoe,VA,37.5902,-77.5564,America/New_York
+Tysons,VA,38.9187,-77.2311,America/New_York
+Vienna,VA,38.9012,-77.2653,America/New_York
+Virginia Beach,VA,36.8529,-75.9780,America/New_York
+Waynesboro,VA,38.0685,-78.8895,America/New_York
+West Falls Church,VA,38.8648,-77.1879,America/New_York
+West Lynchburg,VA,37.4032,-79.1781,America/New_York
+West Springfield,VA,38.7726,-77.2211,America/New_York
+Williamsburg,VA,37.2707,-76.7075,America/New_York
+Winchester,VA,39.1857,-78.1633,America/New_York
+Wolf Trap,VA,38.9398,-77.2861,America/New_York
+Woodlawn,VA,38.7310,-77.1170,America/New_York
+Burlington,VT,44.4759,-73.2121,America/New_York
+Colchester,VT,44.5439,-73.1479,America/New_York
+Rutland,VT,43.6106,-72.9726,America/New_York
+South Burlington,VT,44.4670,-73.1710,America/New_York
+Aberdeen,WA,46.9754,-123.8157,America/Los_Angeles
+Anacortes,WA,48.5126,-122.6127,America/Los_Angeles
+Arlington,WA,48.1987,-122.1251,America/Los_Angeles
+Auburn,WA,47.3073,-122.2284,America/Los_Angeles
+Bainbridge Island,WA,47.6262,-122.5212,America/Los_Angeles
+Battle Ground,WA,45.7809,-122.5334,America/Los_Angeles
+Bellevue,WA,47.6104,-122.2007,America/Los_Angeles
+Bellingham,WA,48.7595,-122.4882,America/Los_Angeles
+Bonney Lake,WA,47.1771,-122.1865,America/Los_Angeles
+Bothell,WA,47.7623,-122.2054,America/Los_Angeles
+Bothell West,WA,47.8053,-122.2406,America/Los_Angeles
+Bremerton,WA,47.5673,-122.6326,America/Los_Angeles
+Bryn Mawr-Skyway,WA,47.4943,-122.2409,America/Los_Angeles
+Burien,WA,47.4704,-122.3468,America/Los_Angeles
+Camas,WA,45.5871,-122.3995,America/Los_Angeles
+Centralia,WA,46.7162,-122.9543,America/Los_Angeles
+City of Sammamish,WA,47.6044,-122.0377,America/Los_Angeles
+Columbia City,WA,47.5640,-122.2754,America/Los_Angeles
+Cottage Lake,WA,47.7443,-122.0773,America/Los_Angeles
+Covington,WA,47.3582,-122.1222,America/Los_Angeles
+Des Moines,WA,47.4018,-122.3243,America/Los_Angeles
+East Hill-Meridian,WA,47.4105,-122.1737,America/Los_Angeles
+Eastmont,WA,47.8974,-122.1815,America/Los_Angeles
+Edmonds,WA,47.8107,-122.3774,America/Los_Angeles
+Ellensburg,WA,46.9965,-120.5478,America/Los_Angeles
+Everett,WA,47.9790,-122.2021,America/Los_Angeles
+Fairwood,WA,47.4484,-122.1573,America/Los_Angeles
+Federal Way,WA,47.3223,-122.3126,America/Los_Angeles
+Five Corners,WA,45.6846,-122.5751,America/Los_Angeles
+Frederickson,WA,47.0962,-122.3587,America/Los_Angeles
+Graham,WA,47.0529,-122.2943,America/Los_Angeles
+Hazel Dell,WA,45.6715,-122.6629,America/Los_Angeles
+Inglewood-Finn Hill,WA,47.7205,-122.2317,America/Los_Angeles
+Issaquah,WA,47.5301,-122.0326,America/Los_Angeles
+Kenmore,WA,47.7573,-122.2440,America/Los_Angeles
+Kennewick,WA,46.2112,-119.1372,America/Los_Angeles
+Kent,WA,47.3809,-122.2348,America/Los_Angeles
+Kirkland,WA,47.6815,-122.2087,America/Los_Angeles
+Lacey,WA,47.0343,-122.8232,America/Los_Angeles
+Lake Stevens,WA,48.0151,-122.0637,America/Los_Angeles
+Lakewood,WA,47.1718,-122.5185,America/Los_Angeles
+Longview,WA,46.1382,-122.9382,America/Los_Angeles
+Lynnwood,WA,47.8209,-122.3151,America/Los_Angeles
+Maple Valley,WA,47.3927,-122.0464,America/Los_Angeles
+Martha Lake,WA,47.8509,-122.2393,America/Los_Angeles
+Marysville,WA,48.0518,-122.1771,America/Los_Angeles
+Mercer Island,WA,47.5707,-122.2221,America/Los_Angeles
+Mill Creek,WA,47.8601,-122.2043,America/Los_Angeles
+Mill Creek East,WA,47.8360,-122.1877,America/Los_Angeles
+Monroe,WA,47.8554,-121.9710,America/Los_Angeles
+Moses Lake,WA,47.1301,-119.2781,America/Los_Angeles
+Mount Vernon,WA,48.4212,-122.3341,America/Los_Angeles
+Mountlake Terrace,WA,47.7882,-122.3087,America/Los_Angeles
+Mukilteo,WA,47.9445,-122.3046,America/Los_Angeles
+North Creek,WA,47.8195,-122.1762,America/Los_Angeles
+Oak Harbor,WA,48.2932,-122.6432,America/Los_Angeles
+Olympia,WA,47.0449,-122.9017,America/Los_Angeles
+Opportunity,WA,47.6499,-117.2399,America/Los_Angeles
+Orchards,WA,45.6665,-122.5609,America/Los_Angeles
+Parkland,WA,47.1554,-122.4340,America/Los_Angeles
+Pasco,WA,46.2396,-119.1006,America/Los_Angeles
+Picnic Point-North Lynnwood,WA,47.8628,-122.2950,America/Los_Angeles
+Port Angeles,WA,48.1181,-123.4307,America/Los_Angeles
+Pullman,WA,46.7313,-117.1796,America/Los_Angeles
+Puyallup,WA,47.1854,-122.2929,America/Los_Angeles
+Redmond,WA,47.6740,-122.1215,America/Los_Angeles
+Renton,WA,47.4829,-122.2171,America/Los_Angeles
+Richland,WA,46.2857,-119.2845,America/Los_Angeles
+Salmon Creek,WA,45.7107,-122.6490,America/Los_Angeles
+Sammamish,WA,47.6418,-122.0804,America/Los_Angeles
+SeaTac,WA,47.4485,-122.2922,America/Los_Angeles
+Seattle,WA,47.6062,-122.3321,America/Los_Angeles
+Shoreline,WA,47.7557,-122.3415,America/Los_Angeles
+Silver Firs,WA,47.8660,-122.1551,America/Los_Angeles
+Silverdale,WA,47.6445,-122.6949,America/Los_Angeles
+South Hill,WA,47.1412,-122.2701,America/Los_Angeles
+Spanaway,WA,47.1040,-122.4346,America/Los_Angeles
+Spokane,WA,47.6597,-117.4291,America/Los_Angeles
+Spokane Valley,WA,47.6732,-117.2394,America/Los_Angeles
+Sunnyside,WA,46.3237,-120.0087,America/Los_Angeles
+Tacoma,WA,47.2529,-122.4443,America/Los_Angeles
+Tri-Cities,WA,46.2454,-119.1962,America/Los_Angeles
+Tukwila,WA,47.4740,-122.2610,America/Los_Angeles
+Tumwater,WA,47.0073,-122.9093,America/Los_Angeles
+Union Hill-Novelty Hill,WA,47.6789,-122.0283,America/Los_Angeles
+University Place,WA,47.2356,-122.5504,America/Los_Angeles
+Vancouver,WA,45.6387,-122.6615,America/Los_Angeles
+Walla Walla,WA,46.0646,-118.3430,America/Los_Angeles
+Washougal,WA,45.5826,-122.3534,America/Los_Angeles
+Wenatchee,WA,47.4235,-120.3103,America/Los_Angeles
+West Lake Sammamish,WA,47.5776,-122.1012,America/Los_Angeles
+West Lake Stevens,WA,47.9934,-122.1018,America/Los_Angeles
+Yakima,WA,46.6021,-120.5059,America/Los_Angeles
+Appleton,WI,44.2619,-88.4154,America/Chicago
+Ashwaubenon,WI,44.4822,-88.0701,America/Chicago
+Beaver Dam,WI,43.4578,-88.8373,America/Chicago
+Bellevue,WI,44.4442,-87.9201,America/Chicago
+Beloit,WI,42.5084,-89.0318,America/Chicago
+Brookfield,WI,43.0606,-88.1065,America/Chicago
+Caledonia,WI,42.8078,-87.9243,America/Chicago
+Cudahy,WI,42.9597,-87.8615,America/Chicago
+De Pere,WI,44.4489,-88.0604,America/Chicago
+Eau Claire,WI,44.8113,-91.4985,America/Chicago
+Fitchburg,WI,42.9608,-89.4698,America/Chicago
+Fond du Lac,WI,43.7750,-88.4388,America/Chicago
+Franklin,WI,42.8886,-88.0384,America/Chicago
+Germantown,WI,43.2286,-88.1104,America/Chicago
+Green Bay,WI,44.5192,-88.0198,America/Chicago
+Greenfield,WI,42.9614,-88.0126,America/Chicago
+Howard,WI,44.5436,-88.0882,America/Chicago
+Janesville,WI,42.6828,-89.0187,America/Chicago
+Kaukauna,WI,44.2780,-88.2720,America/Chicago
+Kenosha,WI,42.5847,-87.8212,America/Chicago
+La Crosse,WI,43.8014,-91.2396,America/Chicago
+Madison,WI,43.0731,-89.4012,America/Chicago
+Manitowoc,WI,44.0886,-87.6576,America/Chicago
+Marshfield,WI,44.6688,-90.1718,America/Chicago
+Menasha,WI,44.2022,-88.4465,America/Chicago
+Menomonee Falls,WI,43.1789,-88.1173,America/Chicago
+Menomonie,WI,44.8755,-91.9193,America/Chicago
+Mequon,WI,43.2156,-88.0300,America/Chicago
+Middleton,WI,43.0972,-89.5043,America/Chicago
+Milwaukee,WI,43.0389,-87.9065,America/Chicago
+Mount Pleasant,WI,42.6974,-87.8558,America/Chicago
+Muskego,WI,42.9059,-88.1390,America/Chicago
+Neenah,WI,44.1858,-88.4626,America/Chicago
+New Berlin,WI,42.9764,-88.1084,America/Chicago
+North La Crosse,WI,43.8464,-91.2482,America/Chicago
+Oak Creek,WI,42.8858,-87.8631,America/Chicago
+Oconomowoc,WI,43.1117,-88.4993,America/Chicago
+Onalaska,WI,43.8844,-91.2351,America/Chicago
+Oshkosh,WI,44.0247,-88.5426,America/Chicago
+Pleasant Prairie,WI,42.5531,-87.9334,America/Chicago
+Racine,WI,42.7261,-87.7828,America/Chicago
+River Falls,WI,44.8614,-92.6238,America/Chicago
+Sheboygan,WI,43.7508,-87.7145,America/Chicago
+South Milwaukee,WI,42.9106,-87.8606,America/Chicago
+Stevens Point,WI,44.5236,-89.5746,America/Chicago
+Sun Prairie,WI,43.1836,-89.2137,America/Chicago
+Superior,WI,46.7208,-92.1041,America/Chicago
+Watertown,WI,43.1947,-88.7290,America/Chicago
+Waukesha,WI,43.0117,-88.2315,America/Chicago
+Wausau,WI,44.9591,-89.6301,America/Chicago
+Wauwatosa,WI,43.0495,-88.0076,America/Chicago
+West Allis,WI,43.0167,-88.0070,America/Chicago
+West Bend,WI,43.4253,-88.1834,America/Chicago
+Weston,WI,44.8908,-89.5476,America/Chicago
+Wisconsin Rapids,WI,44.3836,-89.8174,America/Chicago
+Beckley,WV,37.7782,-81.1882,America/New_York
+Charleston,WV,38.3498,-81.6326,America/New_York
+Clarksburg,WV,39.2807,-80.3445,America/New_York
+Fairmont,WV,39.4851,-80.1426,America/New_York
+Huntington,WV,38.4192,-82.4451,America/New_York
+Martinsburg,WV,39.4562,-77.9639,America/New_York
+Morgantown,WV,39.6295,-79.9559,America/New_York
+Parkersburg,WV,39.2667,-81.5615,America/New_York
+Weirton,WV,40.4190,-80.5895,America/New_York
+Weirton Heights,WV,40.4084,-80.5392,America/New_York
+Wheeling,WV,40.0640,-80.7209,America/New_York
+Casper,WY,42.8666,-106.3131,America/Denver
+Cheyenne,WY,41.1400,-104.8203,America/Denver
+Gillette,WY,44.2911,-105.5022,America/Denver
+Laramie,WY,41.3114,-105.5911,America/Denver
+Rock Springs,WY,41.5875,-109.2029,America/Denver
+Sheridan,WY,44.7972,-106.9562,America/Denver

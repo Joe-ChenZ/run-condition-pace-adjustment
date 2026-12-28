@@ -7,3 +7,18 @@ linters:
       # A failed Close after reading a response has nothing useful to do.
       exclude-functions:
         - (io.ReadCloser).Close
+
+# `golangci-lint fmt` applies these. `golangci-lint run` only reports them.
+formatters:
+  enable:
+    - gofmt
+    - golines
+  settings:
+    golines:
+      max-len: 120
+      tab-len: 4
+  exclusions:
+    paths:
+      # golines splits test tables into one value per line. The pre-commit hook
+      # and CI still run gofmt on these files.
+      - _test\.go$

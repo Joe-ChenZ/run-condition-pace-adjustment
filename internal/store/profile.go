@@ -28,7 +28,13 @@ func isUnknownCity(err error) bool {
 	return errors.As(err, &pgErr) && pgErr.Code == "23503" // foreign key violation
 }
 
-func CreateProfile(ctx context.Context, pool *pgxpool.Pool, cityID int, notifyAt string, pacesSecs []int) (Profile, error) {
+func CreateProfile(
+	ctx context.Context,
+	pool *pgxpool.Pool,
+	cityID int,
+	notifyAt string,
+	pacesSecs []int,
+) (Profile, error) {
 	p := Profile{
 		ID:        rand.Text(), // crypto/rand, not math/rand
 		CityID:    cityID,
