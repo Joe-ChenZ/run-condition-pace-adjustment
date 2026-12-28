@@ -80,7 +80,12 @@ const upsertForecast = `
         ON CONFLICT (city_id, start_time) DO UPDATE
         SET temp_f = excluded.temp_f, dew_point_f = excluded.dew_point_f`
 
-func saveForecasts(ctx context.Context, pool *pgxpool.Pool, cityID int, hours []pace.ForecastHour) error {
+func saveForecasts(
+	ctx context.Context,
+	pool *pgxpool.Pool,
+	cityID int,
+	hours []pace.ForecastHour,
+) error {
 	batch := &pgx.Batch{}
 	for _, h := range hours {
 		batch.Queue(upsertForecast, cityID, h.Start, h.TempF, h.DewPointF)
@@ -110,7 +115,13 @@ func LoadForecasts(
 	rows, err := pool.Query(ctx, query, cityID, from, to)
 
 	if err != nil {
-		return nil, fmt.Errorf("load forecast of city_id: %d from %s to %s: %w", cityID, from, to, err)
+		return nil, fmt.Errorf(
+			"load forecast of city_id: %d from %s to %s: %w",
+			cityID,
+			from,
+			to,
+			err,
+		)
 	}
 
 	hours, err := pgx.CollectRows(rows, pgx.RowToStructByPos[pace.ForecastHour])

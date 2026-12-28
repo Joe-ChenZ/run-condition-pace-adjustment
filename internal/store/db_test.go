@@ -62,7 +62,12 @@ func TestSaveForecasts(t *testing.T) {
 		{"overwrites the same hour", testHours(75), testHours(80), []float64{80}},
 		{"adds a new hour", testHours(75), testHours(75, 76), []float64{75, 76}},
 		// 80 overwrites 75, nothing overwrites 76, keep 76 -> (80, 76)
-		{"keeps hours not in the new forecast", testHours(75, 76), testHours(80), []float64{80, 76}},
+		{
+			"keeps hours not in the new forecast",
+			testHours(75, 76),
+			testHours(80),
+			[]float64{80, 76},
+		},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
@@ -95,8 +100,14 @@ func TestSaveForecastsErrors(t *testing.T) {
 
 func TestLoadForecasts(t *testing.T) {
 	db := testDB(t)
-	require.NoError(t, saveForecasts(t.Context(), db, 1, testHours(75, 76, 77, 78))) // houston, 5-8 AM
-	require.NoError(t, saveForecasts(t.Context(), db, 2, testHours(90, 91, 92, 93))) // austin, same hours
+	require.NoError(
+		t,
+		saveForecasts(t.Context(), db, 1, testHours(75, 76, 77, 78)),
+	) // houston, 5-8 AM
+	require.NoError(
+		t,
+		saveForecasts(t.Context(), db, 2, testHours(90, 91, 92, 93)),
+	) // austin, same hours
 
 	from := fakeTime.Add(time.Hour) // 6 AM
 	to := from.Add(2 * time.Hour)   // 8 AM, not included
@@ -116,7 +127,11 @@ func TestLoadForecastsErrors(t *testing.T) {
 		wantErr string
 	}{
 		{"query fails", `DROP TABLE hourly_forecasts`, "load forecast"},
-		{"row doesn't fit the struct", `ALTER TABLE hourly_forecasts ALTER COLUMN temp_f TYPE TEXT`, "read forecasts"},
+		{
+			"row doesn't fit the struct",
+			`ALTER TABLE hourly_forecasts ALTER COLUMN temp_f TYPE TEXT`,
+			"read forecasts",
+		},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
@@ -136,7 +151,14 @@ func TestGetCity(t *testing.T) {
 
 	got, err := GetCity(t.Context(), db, 2)
 	require.NoError(t, err)
-	want := City{ID: 2, Name: "Austin", State: "TX", Lat: 30.27, Lon: -97.74, Timezone: "America/Chicago"}
+	want := City{
+		ID:       2,
+		Name:     "Austin",
+		State:    "TX",
+		Lat:      30.27,
+		Lon:      -97.74,
+		Timezone: "America/Chicago",
+	}
 	assert.Equal(t, want, got)
 
 	_, err = GetCity(t.Context(), db, 999)
@@ -164,7 +186,11 @@ func TestAddCities(t *testing.T) {
 		SELECT name, state, lat, lon, timezone FROM cities WHERE name = 'Austin' AND state = 'MN'`).
 		Scan(&c.Name, &c.State, &c.Lat, &c.Lon, &c.Timezone)
 	require.NoError(t, err)
-	assert.Equal(t, City{Name: "Austin", State: "MN", Lat: 43.6666, Lon: -92.9746, Timezone: "America/Chicago"}, c)
+	assert.Equal(
+		t,
+		City{Name: "Austin", State: "MN", Lat: 43.6666, Lon: -92.9746, Timezone: "America/Chicago"},
+		c,
+	)
 
 	// Go must know every time zone, or the profile can't show its paces.
 	rows, err := db.Query(t.Context(), `SELECT DISTINCT timezone FROM cities`)
@@ -198,7 +224,10 @@ func TestSearchCities(t *testing.T) {
 		{"AUSTIN", []string{"Austin, MN", "Austin, TX", "Austintown, OH"}},
 		{"austin tx", []string{"Austin, TX"}},
 		{"Austin, TX", []string{"Austin, TX"}},
-		{"houston", []string{"Houston, TX", "South Houston, TX"}}, // starts with it, then contains it
+		{
+			"houston",
+			[]string{"Houston, TX", "South Houston, TX"},
+		}, // starts with it, then contains it
 		{"st paul", []string{"Saint Paul, MN", "South Saint Paul, MN", "West Saint Paul, MN"}},
 		{"saint louis, mo", []string{"St. Louis, MO"}},
 		{"%", []string{}}, // not a wildcard

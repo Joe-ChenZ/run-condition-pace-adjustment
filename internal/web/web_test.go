@@ -12,7 +12,10 @@ import (
 
 func TestFiles(t *testing.T) {
 	dir := t.TempDir()
-	require.NoError(t, os.WriteFile(filepath.Join(dir, "index.html"), []byte("from the folder"), 0o600))
+	require.NoError(
+		t,
+		os.WriteFile(filepath.Join(dir, "index.html"), []byte("from the folder"), 0o600),
+	)
 
 	t.Setenv("WEB_DIR", "")
 	builtIn, err := fs.ReadFile(Files(), "index.html")

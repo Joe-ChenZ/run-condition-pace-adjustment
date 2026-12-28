@@ -48,7 +48,13 @@ func Group(base Range, hours []ForecastHour) ([]Block, error) {
 			return nil, fmt.Errorf("adjust pace at %s: %w", h.Start, err)
 		}
 
-		b := Block{Start: h.Start, End: h.Start, Pace: pace, TooHot: tooHot, Warm: needsAlert(h.Conditions)}
+		b := Block{
+			Start:  h.Start,
+			End:    h.Start,
+			Pace:   pace,
+			TooHot: tooHot,
+			Warm:   needsAlert(h.Conditions),
+		}
 		// Same result as the previous hour: extend that block.
 		if n := len(blocks); n > 0 {
 			last := &blocks[n-1]

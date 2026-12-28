@@ -20,7 +20,10 @@ type fakeForecaster struct {
 	houstonErr error
 }
 
-func (f fakeForecaster) GetForecast(_ context.Context, lat, _ float64) ([]pace.ForecastHour, error) {
+func (f fakeForecaster) GetForecast(
+	_ context.Context,
+	lat, _ float64,
+) ([]pace.ForecastHour, error) {
 	if lat == 29.76 && f.houstonErr != nil { // Houston in testDB
 		return nil, f.houstonErr
 	}
@@ -80,8 +83,18 @@ func TestUpdateForecastsOneCityFails(t *testing.T) {
 		breakDB    string
 		wantErr    string
 	}{
-		{"forecast request fails", errors.New("status 500"), ``, "get forecast for Houston, TX: status 500"},
-		{"forecast can't be saved", nil, `ALTER TABLE hourly_forecasts ADD CHECK (city_id <> 1)`, "Houston, TX: save forecasts"},
+		{
+			"forecast request fails",
+			errors.New("status 500"),
+			``,
+			"get forecast for Houston, TX: status 500",
+		},
+		{
+			"forecast can't be saved",
+			nil,
+			`ALTER TABLE hourly_forecasts ADD CHECK (city_id <> 1)`,
+			"Houston, TX: save forecasts",
+		},
 	}
 
 	for _, tt := range tests {
@@ -114,7 +127,10 @@ func hoursFromNow(n int) []pace.ForecastHour {
 	var hours []pace.ForecastHour
 	for i := range n {
 		cond := pace.Conditions{TempF: 60, DewPointF: 50}
-		hours = append(hours, pace.ForecastHour{Start: now.Add(time.Duration(i) * time.Hour), Conditions: cond})
+		hours = append(
+			hours,
+			pace.ForecastHour{Start: now.Add(time.Duration(i) * time.Hour), Conditions: cond},
+		)
 	}
 	return hours
 }
@@ -132,7 +148,10 @@ func TestEnsureForecast(t *testing.T) {
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			db := testDB(t)
-			require.NoError(t, saveForecasts(t.Context(), db, 2, hoursFromNow(24))) // Austin's doesn't count
+			require.NoError(
+				t,
+				saveForecasts(t.Context(), db, 2, hoursFromNow(24)),
+			) // Austin's doesn't count
 			require.NoError(t, saveForecasts(t.Context(), db, 1, tt.saved))
 
 			require.NoError(t, EnsureForecast(t.Context(), db, fakeForecaster{}, 1))
@@ -162,7 +181,12 @@ func TestEnsureForecastErrors(t *testing.T) {
 			_, err := db.Exec(t.Context(), tt.breakDB)
 			require.NoError(t, err)
 
-			err = EnsureForecast(t.Context(), db, fakeForecaster{houstonErr: errors.New("status 500")}, tt.cityID)
+			err = EnsureForecast(
+				t.Context(),
+				db,
+				fakeForecaster{houstonErr: errors.New("status 500")},
+				tt.cityID,
+			)
 			assert.ErrorContains(t, err, tt.wantErr)
 		})
 	}

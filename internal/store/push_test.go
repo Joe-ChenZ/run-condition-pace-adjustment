@@ -38,11 +38,19 @@ func TestPushSubscriptions(t *testing.T) {
 	// One profile can have several browsers.
 	require.NoError(t, SavePushSubscription(ctx, db, first.ID, subscription("laptop", "a")))
 	require.NoError(t, SavePushSubscription(ctx, db, first.ID, subscription("phone", "b")))
-	assert.Equal(t, []string{first.ID + " laptop key a", first.ID + " phone key b"}, savedSubscriptions(t, db))
+	assert.Equal(
+		t,
+		[]string{first.ID + " laptop key a", first.ID + " phone key b"},
+		savedSubscriptions(t, db),
+	)
 
 	// Saving one again moves it.
 	require.NoError(t, SavePushSubscription(ctx, db, second.ID, subscription("phone", "c")))
-	assert.Equal(t, []string{first.ID + " laptop key a", second.ID + " phone key c"}, savedSubscriptions(t, db))
+	assert.Equal(
+		t,
+		[]string{first.ID + " laptop key a", second.ID + " phone key c"},
+		savedSubscriptions(t, db),
+	)
 
 	// Another profile can't turn it off.
 	require.NoError(t, DeletePushSubscription(ctx, db, first.ID, "phone"))

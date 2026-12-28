@@ -130,7 +130,12 @@ func TestSearchCities(t *testing.T) {
 		wantBody   string
 	}{
 		{"match", "/cities?q=aus", http.StatusOK, `[{"id":2,"name":"Austin","state":"TX"}]`},
-		{"with the state", "/cities?q=Austin,%20TX", http.StatusOK, `[{"id":2,"name":"Austin","state":"TX"}]`},
+		{
+			"with the state",
+			"/cities?q=Austin,%20TX",
+			http.StatusOK,
+			`[{"id":2,"name":"Austin","state":"TX"}]`,
+		},
 		{"no match", "/cities?q=zzz", http.StatusOK, `[]`},
 		{"missing", "/cities", http.StatusBadRequest, "q is missing"},
 		{"only spaces", "/cities?q=%20", http.StatusBadRequest, "q is missing"},
@@ -178,7 +183,11 @@ func TestCreateProfileErrors(t *testing.T) {
 		httpExpected int
 	}{
 		{"bad json", `{"city_id": 1, "paces_secs": [480, 540}`, http.StatusBadRequest},
-		{"input validation error", `{"city_id": 1, "paces_secs": [100, 540]}`, http.StatusBadRequest},
+		{
+			"input validation error",
+			`{"city_id": 1, "paces_secs": [100, 540]}`,
+			http.StatusBadRequest,
+		},
 		{"unknown city", `{"city_id": 1333, "paces_secs": [480, 540]}`, http.StatusBadRequest},
 	}
 
@@ -240,7 +249,14 @@ func TestPickCity(t *testing.T) {
 				require.Len(t, got.Adjustments, 1)
 			}
 
-			rec := sendWith(t, db, tt.client, "POST", "/profiles", `{"city_id": 1, "paces_secs": [480]}`)
+			rec := sendWith(
+				t,
+				db,
+				tt.client,
+				"POST",
+				"/profiles",
+				`{"city_id": 1, "paces_secs": [480]}`,
+			)
 			require.Equal(t, http.StatusCreated, rec.Code)
 			var created struct {
 				ID string `json:"id"`
@@ -250,7 +266,14 @@ func TestPickCity(t *testing.T) {
 			assert.Equal(t, "Houston, TX", got.City)
 			assert.Len(t, got.Adjustments[0].Blocks, tt.wantBlocks)
 
-			rec = sendWith(t, db, tt.client, "PUT", "/profiles/"+created.ID, `{"city_id": 2, "paces_secs": [480]}`)
+			rec = sendWith(
+				t,
+				db,
+				tt.client,
+				"PUT",
+				"/profiles/"+created.ID,
+				`{"city_id": 2, "paces_secs": [480]}`,
+			)
 			require.Equal(t, http.StatusOK, rec.Code)
 			get(created.ID)
 			assert.Equal(t, "Austin, TX", got.City)
@@ -266,11 +289,17 @@ func TestGetProfile(t *testing.T) {
 
 	now := time.Now().Truncate(time.Hour)
 	require.NoError(t, store.UpdateForecasts(t.Context(), db, fakeForecast{
-		{Start: now.Add(-time.Hour), Conditions: pace.Conditions{TempF: 50, DewPointF: 40}}, // over, left out
+		{
+			Start:      now.Add(-time.Hour),
+			Conditions: pace.Conditions{TempF: 50, DewPointF: 40},
+		}, // over, left out
 		{Start: now, Conditions: pace.Conditions{TempF: 78, DewPointF: 67}},
 		{Start: now.Add(time.Hour), Conditions: pace.Conditions{TempF: 78, DewPointF: 67}},
 		{Start: now.Add(2 * time.Hour), Conditions: pace.Conditions{TempF: 105, DewPointF: 80}},
-		{Start: now.Add(24 * time.Hour), Conditions: pace.Conditions{TempF: 50, DewPointF: 40}}, // too far ahead
+		{
+			Start:      now.Add(24 * time.Hour),
+			Conditions: pace.Conditions{TempF: 50, DewPointF: 40},
+		}, // too far ahead
 	}))
 
 	rec := send(t, db, "GET", "/profiles/"+p.ID, "")
@@ -290,7 +319,11 @@ func TestGetProfile(t *testing.T) {
 	assert.WithinDuration(t, now, blocks[0].Start, 0)
 	houston, err := time.LoadLocation("America/Chicago")
 	require.NoError(t, err)
-	assert.Equal(t, now.In(houston).Format(time.RFC3339), blocks[0].Start.Format(time.RFC3339)) // in Houston's time
+	assert.Equal(
+		t,
+		now.In(houston).Format(time.RFC3339),
+		blocks[0].Start.Format(time.RFC3339),
+	) // in Houston's time
 	assert.WithinDuration(t, now.Add(time.Hour), blocks[0].End, 0)
 	assert.Equal(t, 494, blocks[0].FastSecs) // 3% slower
 	assert.Equal(t, 502, blocks[0].SlowSecs) // 4.5% slower

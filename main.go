@@ -32,7 +32,13 @@ func runForecastJob(ctx context.Context, pool *pgxpool.Pool, client *nws.Client)
 		if err := store.UpdateForecasts(ctx, pool, client); err != nil {
 			slog.Error("update forecasts", "error", err)
 		}
-		slog.Info("update finished", "took", time.Since(start), "next", start.Add(time.Hour).Format("3:04 PM"))
+		slog.Info(
+			"update finished",
+			"took",
+			time.Since(start),
+			"next",
+			start.Add(time.Hour).Format("3:04 PM"),
+		)
 
 		select {
 		case <-ticker.C: // an hour passed, go around again

@@ -63,7 +63,8 @@ func GetProfile(ctx context.Context, pool *pgxpool.Pool, profileID string) (Prof
 		WHERE id = $1`
 
 	var p Profile
-	err := pool.QueryRow(ctx, query, profileID).Scan(&p.ID, &p.CityID, &p.Topic, &p.NotifyAt, &p.PacesSecs)
+	err := pool.QueryRow(ctx, query, profileID).
+		Scan(&p.ID, &p.CityID, &p.Topic, &p.NotifyAt, &p.PacesSecs)
 	if errors.Is(err, pgx.ErrNoRows) {
 		return Profile{}, ErrProfileNotFound
 	}
@@ -84,7 +85,13 @@ func DeleteProfile(ctx context.Context, pool *pgxpool.Pool, profileID string) er
 	return nil
 }
 
-func UpdateProfile(ctx context.Context, pool *pgxpool.Pool, profileID string, cityID int, paces []int) error {
+func UpdateProfile(
+	ctx context.Context,
+	pool *pgxpool.Pool,
+	profileID string,
+	cityID int,
+	paces []int,
+) error {
 
 	query := `UPDATE profiles SET city_id = $1, paces_secs = $2 WHERE id = $3`
 	result, err := pool.Exec(ctx, query, cityID, paces, profileID)

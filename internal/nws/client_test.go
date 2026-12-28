@@ -98,7 +98,14 @@ func TestGetForecastErrors(t *testing.T) {
 		{"points without url", 200, `{}`, 200, ``, "no hourly forecast URL"},
 		{"hourly server error", 200, goodPoints, 500, ``, "/hourly: status 500"},
 		{"hourly broken json", 200, goodPoints, 200, `{`, "/hourly: unexpected EOF"},
-		{"hourly bad unit", 200, goodPoints, 200, `{"properties": {"periods": [{"temperatureUnit": "C"}]}}`, "invalid temperature unit"},
+		{
+			"hourly bad unit",
+			200,
+			goodPoints,
+			200,
+			`{"properties": {"periods": [{"temperatureUnit": "C"}]}}`,
+			"invalid temperature unit",
+		},
 	}
 
 	for _, tt := range tests {
@@ -107,11 +114,14 @@ func TestGetForecastErrors(t *testing.T) {
 			srv := httptest.NewServer(mux)
 			t.Cleanup(srv.Close)
 
-			mux.HandleFunc("GET /points/29.7600,-95.3700", func(w http.ResponseWriter, r *http.Request) {
-				w.WriteHeader(tt.pointsStatus)
-				_, err := fmt.Fprint(w, strings.ReplaceAll(tt.pointsBody, "SERVER", srv.URL))
-				assert.NoError(t, err)
-			})
+			mux.HandleFunc(
+				"GET /points/29.7600,-95.3700",
+				func(w http.ResponseWriter, r *http.Request) {
+					w.WriteHeader(tt.pointsStatus)
+					_, err := fmt.Fprint(w, strings.ReplaceAll(tt.pointsBody, "SERVER", srv.URL))
+					assert.NoError(t, err)
+				},
+			)
 			mux.HandleFunc("GET /hourly", func(w http.ResponseWriter, r *http.Request) {
 				w.WriteHeader(tt.hourlyStatus)
 				_, err := fmt.Fprint(w, tt.hourlyBody)

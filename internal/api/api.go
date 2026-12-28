@@ -207,7 +207,8 @@ func (a *app) withAdjustments(ctx context.Context, p store.Profile) (profileResp
 		return profileResponse{}, err
 	}
 
-	resp := profileResponse{ID: p.ID, CityID: p.CityID, City: city.String(), PacesSecs: p.PacesSecs, ForecastAt: city.ForecastAt}
+	resp := profileResponse{
+		ID: p.ID, CityID: p.CityID, City: city.String(), PacesSecs: p.PacesSecs, ForecastAt: city.ForecastAt}
 	if city.ForecastAt != nil {
 		at := city.ForecastAt.In(loc) // in the city's time zone
 		resp.ForecastAt = &at
@@ -228,7 +229,10 @@ func adjust(targetSecs int, hours []pace.ForecastHour, loc *time.Location) (adju
 	if err != nil {
 		return adjustedPace{}, err
 	}
-	out := adjustedPace{TargetSecs: targetSecs, Blocks: []paceBlock{}} // [] and not null in the JSON
+	out := adjustedPace{
+		TargetSecs: targetSecs,
+		Blocks:     []paceBlock{},
+	} // [] and not null in the JSON
 	for _, b := range blocks {
 		out.Blocks = append(out.Blocks, paceBlock{
 			Start:    b.Start.In(loc),
