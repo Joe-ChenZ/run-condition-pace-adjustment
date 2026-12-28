@@ -8,12 +8,14 @@ import (
 	"fmt"
 	"log/slog"
 	"net/http"
+	"strings"
 	"time"
 
 	"github.com/jackc/pgx/v5/pgxpool"
 
 	"github.com/Joe-ChenZ/run-condition-pace-adjustment/internal/pace"
 	"github.com/Joe-ChenZ/run-condition-pace-adjustment/internal/store"
+	"github.com/Joe-ChenZ/run-condition-pace-adjustment/internal/web"
 )
 
 type app struct {
@@ -25,6 +27,8 @@ type app struct {
 func Handler(pool *pgxpool.Pool, client store.Forecaster) http.Handler {
 	a := &app{pool: pool, client: client}
 	mux := http.NewServeMux()
+	mux.Handle("GET /", http.FileServerFS(web.Files)) // the web page
+	mux.HandleFunc("GET /cities", a.searchCities)
 	mux.HandleFunc("POST /profiles", a.createProfile)
 	mux.HandleFunc("GET /profiles/{id}", a.getProfile)
 	mux.HandleFunc("DELETE /profiles/{id}", a.deleteProfile)
@@ -76,6 +80,35 @@ func (r profileRequest) validate() error {
 		}
 	}
 	return nil
+}
+
+type cityResponse struct {
+	ID    int    `json:"id"`
+	Name  string `json:"name"`
+	State string `json:"state"`
+}
+
+func (a *app) searchCities(w http.ResponseWriter, r *http.Request) {
+	text := strings.TrimSpace(r.URL.Query().Get("q")) // the part after ?q=
+	if text == "" {
+		http.Error(w, "q is missing", http.StatusBadRequest)
+		return
+	}
+	cities, err := store.SearchCities(r.Context(), a.pool, text)
+	if err != nil {
+		slog.Error("search cities", "error", err)
+		http.Error(w, "something went wrong", http.StatusInternalServerError)
+		return
+	}
+
+	resp := []cityResponse{} // [] and not null in the JSON
+	for _, c := range cities {
+		resp = append(resp, cityResponse{c.ID, c.Name, c.State})
+	}
+	w.Header().Set("Content-Type", "application/json")
+	if err := json.NewEncoder(w).Encode(resp); err != nil {
+		slog.Error("write response", "error", err)
+	}
 }
 
 func (a *app) createProfile(w http.ResponseWriter, r *http.Request) {

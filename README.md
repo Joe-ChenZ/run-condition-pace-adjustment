@@ -13,7 +13,7 @@ It's less useful for short intervals, where it's usually better to keep the pace
 
 ## Status
 
-In progress. The program runs as a server that saves the hourly forecast for each city in use to Postgres. It has an API to create, read, update and delete profiles (a city and target paces), and reading a profile returns its adjusted paces for the next 24 hours. It doesn't have any pages or send notifications yet.
+In progress. The program runs as a server that saves the hourly forecast for each city in use to Postgres. It has an API to create, read, update and delete profiles (a city and target paces), and reading a profile returns its adjusted paces for the next 24 hours. A small web page uses that API. It doesn't send notifications yet.
 
 ## How it works
 
@@ -64,7 +64,7 @@ You need Go and Docker.
    go run .
    ```
 
-The server creates its tables, adds the cities from `internal/store/cities.csv`, and fetches the forecasts right away, then every hour. It listens on port 8080. Only cities with a profile are fetched, so a new database has no forecasts until you create a profile.
+The server creates its tables, adds the cities from `internal/store/cities.csv`, and fetches the forecasts right away, then every hour. Open http://localhost:8080 to use the page. Only cities with a profile are fetched, so a new database has no forecasts until you create a profile.
 
 The list has 3,411 US places with at least 15,000 people, from [GeoNames](https://www.geonames.org) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), cut down to the columns we need. To add a place, add a line to the file and restart.
 
@@ -74,10 +74,15 @@ To look at the saved forecasts:
 docker compose exec db psql -U postgres heatpace -c "SELECT * FROM hourly_forecasts LIMIT 5"
 ```
 
+## Web page
+
+The page is plain HTML, CSS and JavaScript in `internal/web`, with no build step. The files are built into the program, so restart it to see a change.
+
 ## API
 
 | Route | Does | Success |
 |---|---|---|
+| `GET /cities?q=aus` | returns up to 10 cities whose name contains the text | 200 and `[{"id": ..., "name": ..., "state": ...}]` |
 | `POST /profiles` | creates a profile | 201 and the new ID |
 | `GET /profiles/{id}` | returns the profile and its adjusted paces | 200 and the profile |
 | `PUT /profiles/{id}` | replaces the city and all the paces | 200, no body |
@@ -89,12 +94,7 @@ docker compose exec db psql -U postgres heatpace -c "SELECT * FROM hourly_foreca
 {"city_id": 1, "paces_secs": [480, 540]}
 ```
 
-- `city_id` is the city's ID in the `cities` table. There's no route to search for it yet, so look it up in the database:
-
-  ```sh
-  docker compose exec db psql -U postgres heatpace -c "SELECT id, name, state FROM cities WHERE name = 'Austin'"
-  ```
-
+- `city_id` comes from `GET /cities`.
 - `paces_secs` is 1 to 5 target paces in seconds per mile, each from 180 (3:00) to 1800 (30:00).
 
 Invalid input or an unknown city returns 400, and an unknown profile returns 404. Errors are plain text.
@@ -204,7 +204,7 @@ Branch names are `type/short-description`, in lowercase with hyphens, such as `f
 
 - [x] `POST /profiles`, `GET`, `PUT` and `DELETE /profiles/{id}`
 - [x] US city list from GeoNames
-- [ ] `GET /cities?q=`: search cities by name
+- [x] `GET /cities?q=`: search cities by name
 - [x] Adjusted paces for the next 24 hours in `GET /profiles/{id}`, in the city's time zone
 
 ### 4. Notifications
@@ -215,9 +215,10 @@ Branch names are `type/short-description`, in lowercase with hyphens, such as `f
 
 ### 5. Web page
 
-- [ ] Sign-up form with a city search, and a credit to GeoNames
-- [ ] Private page to see today's paces, edit, or delete
-- [ ] Cookie so returning visitors land on their own page
+- [x] Sign-up form with a city search, and a credit to GeoNames
+- [x] See the paces for the next 24 hours, edit, or delete
+- [x] Remember the profile in the browser (`localStorage`), so returning visitors see their paces
+- [ ] Move that to a cookie, because Safari can clear `localStorage` after 7 days without a visit
 
 ### 6. Deployment
 

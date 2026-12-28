@@ -37,3 +37,29 @@ func AddCities(ctx context.Context, pool *pgxpool.Pool) error {
 	}
 	return nil
 }
+
+// SearchCities returns up to 10 cities whose "name, state" contains the text,
+// with the ones that start with it first. It ignores case, periods and commas,
+// and treats Saint and St. as the same.
+func SearchCities(ctx context.Context, pool *pgxpool.Pool, text string) ([]City, error) {
+	rows, err := pool.Query(ctx, `
+		WITH search AS (
+			SELECT id, name, state, lat, lon, timezone, strpos(
+				regexp_replace(translate(lower(name || ' ' || state), '.,', ''), '\msaint\M', 'st', 'g'),
+				regexp_replace(translate(lower($1), '.,', ''), '\msaint\M', 'st', 'g')
+			) AS position -- 1 is the start of the name, 0 is no match
+			FROM cities
+		)
+		SELECT id, name, state, lat, lon, timezone FROM search
+		WHERE position > 0
+		ORDER BY position > 1, name, state
+		LIMIT 10`, text)
+	if err != nil {
+		return nil, fmt.Errorf("search cities: %w", err)
+	}
+	cities, err := pgx.CollectRows(rows, pgx.RowToStructByPos[City])
+	if err != nil {
+		return nil, fmt.Errorf("search cities: %w", err)
+	}
+	return cities, nil
+}

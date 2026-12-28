@@ -186,3 +186,36 @@ func TestSameCityNameInTwoStates(t *testing.T) {
 	_, err = db.Exec(t.Context(), insert, "TX")
 	assert.Error(t, err)
 }
+
+func TestSearchCities(t *testing.T) {
+	db := testDB(t)
+	require.NoError(t, AddCities(t.Context(), db))
+
+	tests := []struct {
+		text string
+		want []string
+	}{
+		{"AUSTIN", []string{"Austin, MN", "Austin, TX", "Austintown, OH"}},
+		{"austin tx", []string{"Austin, TX"}},
+		{"Austin, TX", []string{"Austin, TX"}},
+		{"houston", []string{"Houston, TX", "South Houston, TX"}}, // starts with it, then contains it
+		{"st paul", []string{"Saint Paul, MN", "South Saint Paul, MN", "West Saint Paul, MN"}},
+		{"saint louis, mo", []string{"St. Louis, MO"}},
+		{"%", []string{}}, // not a wildcard
+	}
+	for _, tt := range tests {
+		t.Run(tt.text, func(t *testing.T) {
+			cities, err := SearchCities(t.Context(), db, tt.text)
+			require.NoError(t, err)
+			got := []string{}
+			for _, c := range cities {
+				got = append(got, c.String())
+			}
+			assert.Equal(t, tt.want, got)
+		})
+	}
+
+	many, err := SearchCities(t.Context(), db, "a")
+	require.NoError(t, err)
+	assert.Len(t, many, 10)
+}

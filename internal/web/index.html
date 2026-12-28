@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="color-scheme" content="light dark">
+	<title>Heat-adjusted running paces</title>
+	<link rel="icon" href="data:,">
+	<link rel="stylesheet" href="/style.css">
+	<script src="/app.js" defer></script>
+</head>
+<body>
+	<main>
+		<h1>Heat-adjusted running paces</h1>
+
+		<p id="message" role="alert" hidden></p>
+
+		<!-- app.js shows either the paces or the form. -->
+		<section id="paces-view" hidden>
+			<h2 id="city-name"></h2>
+			<p class="hint">Next 24 hours, in minutes per mile</p>
+			<div id="pace-list"></div>
+			<div class="actions">
+				<button type="button" id="edit">Edit</button>
+				<button type="button" id="delete" class="quiet">Delete</button>
+			</div>
+		</section>
+
+		<form id="profile-form" hidden>
+			<p>See how much to slow down for the heat and humidity over the next 24 hours.</p>
+
+			<label for="city">City</label>
+			<input id="city" autocomplete="off" placeholder="Start typing, such as Austin" aria-describedby="city-hint">
+			<ul id="city-results" aria-label="Matching cities" hidden></ul>
+			<p id="city-hint" class="hint">US only. If yours isn't listed, pick the nearest one.</p>
+
+			<fieldset>
+				<legend>Target paces, per mile</legend>
+				<div id="pace-inputs"></div>
+				<button type="button" id="add-pace" class="quiet">Add a pace</button>
+			</fieldset>
+
+			<div class="actions">
+				<button type="submit">Show my paces</button>
+				<button type="button" id="cancel" class="quiet" hidden>Cancel</button>
+			</div>
+		</form>
+
+		<noscript>This page needs JavaScript.</noscript>
+	</main>
+
+	<footer>
+		<p>The adjustments are a general rule of thumb for runners, not medical advice.</p>
+		<p>Forecasts from the <a href="https://www.weather.gov">National Weather Service</a>.
+			Cities from <a href="https://www.geonames.org">GeoNames</a>
+			(<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</p>
+	</footer>
+</body>
+</html>

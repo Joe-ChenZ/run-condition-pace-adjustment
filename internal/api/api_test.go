@@ -92,6 +92,60 @@ func TestProfileRequestValidate(t *testing.T) {
 	}
 }
 
+func TestPage(t *testing.T) {
+	tests := []struct {
+		path        string
+		wantStatus  int
+		wantContent string
+	}{
+		{"/", http.StatusOK, "text/html"},
+		{"/app.js", http.StatusOK, "text/javascript"},
+		{"/style.css", http.StatusOK, "text/css"},
+		{"/nope", http.StatusNotFound, "text/plain"},
+	}
+	db := testDB(t)
+	for _, tt := range tests {
+		t.Run(tt.path, func(t *testing.T) {
+			rec := send(t, db, "GET", tt.path, "")
+			assert.Equal(t, tt.wantStatus, rec.Code)
+			assert.Contains(t, rec.Header().Get("Content-Type"), tt.wantContent)
+		})
+	}
+}
+
+func TestSearchCities(t *testing.T) {
+	tests := []struct {
+		name       string
+		path       string
+		wantStatus int
+		wantBody   string
+	}{
+		{"match", "/cities?q=aus", http.StatusOK, `[{"id":2,"name":"Austin","state":"TX"}]`},
+		{"with the state", "/cities?q=Austin,%20TX", http.StatusOK, `[{"id":2,"name":"Austin","state":"TX"}]`},
+		{"no match", "/cities?q=zzz", http.StatusOK, `[]`},
+		{"missing", "/cities", http.StatusBadRequest, "q is missing"},
+		{"only spaces", "/cities?q=%20", http.StatusBadRequest, "q is missing"},
+	}
+	db := testDB(t)
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			rec := send(t, db, "GET", tt.path, "")
+			assert.Equal(t, tt.wantStatus, rec.Code)
+			assert.Equal(t, tt.wantBody, strings.TrimSpace(rec.Body.String()))
+		})
+	}
+}
+
+func TestSearchCitiesDatabaseError(t *testing.T) {
+	db := testDB(t)
+	_, err := db.Exec(t.Context(), `DROP TABLE cities CASCADE`)
+	require.NoError(t, err)
+
+	rec := send(t, db, "GET", "/cities?q=aus", "")
+	assert.Equal(t, http.StatusInternalServerError, rec.Code)
+	assert.NotContains(t, rec.Body.String(), "cities") // no database details for the user
+}
+
 func TestCreateProfile(t *testing.T) {
 	db := testDB(t)
 	rec := send(t, db, "POST", "/profiles", `{"city_id": 1, "paces_secs": [480, 540]}`)
