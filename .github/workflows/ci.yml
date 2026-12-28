@@ -52,6 +52,11 @@ jobs:
         with:
           go-version-file: go.mod
 
+      # Chrome's sandbox needs user namespaces, and Ubuntu blocks them for the
+      # Chromium that TestBrowser finds here. Only affects this throwaway machine.
+      - name: Let Chromium use its sandbox
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+
       - name: Test
         run: go test -race -count=1 -coverprofile=coverage.out ./...
 
