@@ -29,3 +29,11 @@ CREATE TABLE IF NOT EXISTS profiles (
 
 -- For finding the cities in use without reading every profile.
 CREATE INDEX IF NOT EXISTS profiles_city_id ON profiles (city_id);
+
+-- Browsers that get a profile's alerts. A profile can have several.
+CREATE TABLE IF NOT EXISTS push_subscriptions (
+	endpoint   TEXT PRIMARY KEY, -- private URL: whoever has it can reach that browser
+	profile_id TEXT NOT NULL REFERENCES profiles(id) ON DELETE CASCADE,
+	p256dh     TEXT NOT NULL, -- the browser's keys, to encrypt messages for it
+	auth       TEXT NOT NULL
+);

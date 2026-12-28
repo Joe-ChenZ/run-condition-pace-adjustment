@@ -8,27 +8,38 @@ import (
 	"fmt"
 	"log/slog"
 	"net/http"
+	"strings"
 	"time"
 
 	"github.com/jackc/pgx/v5/pgxpool"
 
 	"github.com/Joe-ChenZ/run-condition-pace-adjustment/internal/pace"
 	"github.com/Joe-ChenZ/run-condition-pace-adjustment/internal/store"
+	"github.com/Joe-ChenZ/run-condition-pace-adjustment/internal/web"
 )
 
 type app struct {
 	pool   *pgxpool.Pool
 	client store.Forecaster
+	alerts Notifier
 }
 
-// Handler returns every route of the program.
-func Handler(pool *pgxpool.Pool, client store.Forecaster) http.Handler {
-	a := &app{pool: pool, client: client}
+// Handler returns every route of the program. Without alerts (nil), the routes
+// for them are left out.
+func Handler(pool *pgxpool.Pool, client store.Forecaster, alerts Notifier) http.Handler {
+	a := &app{pool: pool, client: client, alerts: alerts}
 	mux := http.NewServeMux()
+	mux.Handle("GET /", http.FileServerFS(web.Files())) // the web page
+	mux.HandleFunc("GET /cities", a.searchCities)
 	mux.HandleFunc("POST /profiles", a.createProfile)
 	mux.HandleFunc("GET /profiles/{id}", a.getProfile)
 	mux.HandleFunc("DELETE /profiles/{id}", a.deleteProfile)
 	mux.HandleFunc("PUT /profiles/{id}", a.updateProfile)
+	if alerts != nil {
+		mux.HandleFunc("GET /push/key", a.pushKey)
+		mux.HandleFunc("POST /profiles/{id}/push", a.turnOnAlerts)
+		mux.HandleFunc("DELETE /profiles/{id}/push", a.turnOffAlerts)
+	}
 	return mux
 }
 
@@ -61,6 +72,7 @@ type paceBlock struct {
 	FastSecs int       `json:"fast_secs"`
 	SlowSecs int       `json:"slow_secs"`
 	TooHot   bool      `json:"too_hot"`
+	Warm     bool      `json:"warm"` // false when the slowdown is only a few seconds
 }
 
 func (r profileRequest) validate() error {
@@ -76,6 +88,35 @@ func (r profileRequest) validate() error {
 		}
 	}
 	return nil
+}
+
+type cityResponse struct {
+	ID    int    `json:"id"`
+	Name  string `json:"name"`
+	State string `json:"state"`
+}
+
+func (a *app) searchCities(w http.ResponseWriter, r *http.Request) {
+	text := strings.TrimSpace(r.URL.Query().Get("q")) // the part after ?q=
+	if text == "" {
+		http.Error(w, "q is missing", http.StatusBadRequest)
+		return
+	}
+	cities, err := store.SearchCities(r.Context(), a.pool, text)
+	if err != nil {
+		slog.Error("search cities", "error", err)
+		http.Error(w, "something went wrong", http.StatusInternalServerError)
+		return
+	}
+
+	resp := []cityResponse{} // [] and not null in the JSON
+	for _, c := range cities {
+		resp = append(resp, cityResponse{c.ID, c.Name, c.State})
+	}
+	w.Header().Set("Content-Type", "application/json")
+	if err := json.NewEncoder(w).Encode(resp); err != nil {
+		slog.Error("write response", "error", err)
+	}
 }
 
 func (a *app) createProfile(w http.ResponseWriter, r *http.Request) {
@@ -186,6 +227,7 @@ func adjust(targetSecs int, hours []pace.ForecastHour, loc *time.Location) (adju
 			FastSecs: int(b.Pace.Fast.Round(time.Second).Seconds()),
 			SlowSecs: int(b.Pace.Slow.Round(time.Second).Seconds()),
 			TooHot:   b.TooHot,
+			Warm:     b.Warm,
 		})
 	}
 	return out, nil

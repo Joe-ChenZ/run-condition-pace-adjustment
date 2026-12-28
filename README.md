@@ -13,7 +13,7 @@ It's less useful for short intervals, where it's usually better to keep the pace
 
 ## Status
 
-In progress. The program runs as a server that saves the hourly forecast for each city in use to Postgres. It has an API to create, read, update and delete profiles (a city and target paces), and reading a profile returns its adjusted paces for the next 24 hours. It doesn't have any pages or send notifications yet.
+In progress. The program runs as a server that saves the hourly forecast for each city in use to Postgres. It has an API to create, read, update and delete profiles (a city and target paces), and reading a profile returns its adjusted paces for the next 24 hours. A small web page uses that API. People can turn on alerts, but only a test alert is sent so far.
 
 ## How it works
 
@@ -49,7 +49,10 @@ You need Go and Docker.
    ```
    DATABASE_URL=postgres://postgres:dev@localhost:5432/heatpace?sslmode=disable
    TEST_DATABASE_URL=postgres://postgres:dev@localhost:5432/heatpace?sslmode=disable
+   WEB_DIR=internal/web
    ```
+
+   `WEB_DIR` is only for development: see [Web page](#web-page). For alerts, add keys too: see [Alerts](#alerts).
 
 2. Load `.env` into your shell. With [direnv](https://direnv.net), run this once and it loads whenever you enter the folder:
 
@@ -64,7 +67,7 @@ You need Go and Docker.
    go run .
    ```
 
-The server creates its tables, adds the cities from `internal/store/cities.csv`, and fetches the forecasts right away, then every hour. It listens on port 8080. Only cities with a profile are fetched, so a new database has no forecasts until you create a profile.
+The server creates its tables, adds the cities from `internal/store/cities.csv`, and fetches the forecasts right away, then every hour. Open http://localhost:8080 to use the page. Only cities with a profile are fetched, so a new database has no forecasts until you create a profile.
 
 The list has 3,411 US places with at least 15,000 people, from [GeoNames](https://www.geonames.org) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), cut down to the columns we need. To add a place, add a line to the file and restart.
 
@@ -74,14 +77,38 @@ To look at the saved forecasts:
 docker compose exec db psql -U postgres heatpace -c "SELECT * FROM hourly_forecasts LIMIT 5"
 ```
 
+## Web page
+
+The page is plain HTML, CSS and JavaScript in `internal/web`, with no build step. The files are built into the program.
+
+For development, set `WEB_DIR=internal/web` in `.env` and start the server from the project's root folder. It then reads the files from that folder, so you only need to refresh the browser to see a change. Don't set it on a real server.
+
+## Alerts
+
+Alerts use web push: the server sends a message to the browser maker's push service (Google, Apple, Mozilla or Microsoft), which delivers it to the phone, even when the page is closed. For now, turning alerts on sends one test alert, and nothing is sent automatically.
+
+It needs a pair of keys. Without them, the server runs without alerts. Make them once per server and add them to `.env`:
+
+```sh
+go run ./cmd/pushkeys >> .env
+```
+
+Keep the private key secret. With new keys, everyone has to turn alerts on again. On a real server, also set `VAPID_SUBJECT` to its URL, so the push services know who to contact.
+
+Browsers only allow push on HTTPS or `localhost`. On an iPhone, the page also has to be added to the Home Screen and opened from there.
+
 ## API
 
 | Route | Does | Success |
 |---|---|---|
+| `GET /cities?q=aus` | returns up to 10 cities whose name contains the text | 200 and `[{"id": ..., "name": ..., "state": ...}]` |
 | `POST /profiles` | creates a profile | 201 and the new ID |
 | `GET /profiles/{id}` | returns the profile and its adjusted paces | 200 and the profile |
 | `PUT /profiles/{id}` | replaces the city and all the paces | 200, no body |
 | `DELETE /profiles/{id}` | deletes the profile | 200, no body |
+| `GET /push/key` | returns the public key for push subscriptions | 200 and `{"key": ...}` |
+| `POST /profiles/{id}/push` | turns on alerts for a browser and sends a test alert; the body is its `PushSubscription` | 200, no body |
+| `DELETE /profiles/{id}/push` | turns them off; the body is `{"endpoint": ...}` | 200, no body |
 
 `POST` and `PUT` take the same body. Both fields are required:
 
@@ -89,12 +116,7 @@ docker compose exec db psql -U postgres heatpace -c "SELECT * FROM hourly_foreca
 {"city_id": 1, "paces_secs": [480, 540]}
 ```
 
-- `city_id` is the city's ID in the `cities` table. There's no route to search for it yet, so look it up in the database:
-
-  ```sh
-  docker compose exec db psql -U postgres heatpace -c "SELECT id, name, state FROM cities WHERE name = 'Austin'"
-  ```
-
+- `city_id` comes from `GET /cities`.
 - `paces_secs` is 1 to 5 target paces in seconds per mile, each from 180 (3:00) to 1800 (30:00).
 
 Invalid input or an unknown city returns 400, and an unknown profile returns 404. Errors are plain text.
@@ -123,7 +145,8 @@ curl -X DELETE localhost:8080/profiles/<id>
           "end": "2026-07-01T07:00:00-05:00",
           "fast_secs": 494,
           "slow_secs": 502,
-          "too_hot": false
+          "too_hot": false,
+          "warm": true
         }
       ]
     }
@@ -132,6 +155,7 @@ curl -X DELETE localhost:8080/profiles/<id>
 ```
 
 - Times are in the city's time zone. `end` is the start of the last hour, so this block runs until 8 AM.
+- `warm` is false when temperature + dew point is 120 or less, so the slowdown is only a few seconds per mile. The page leaves those hours out and says so.
 - When `too_hot` is true, `fast_secs` and `slow_secs` are 0.
 - `blocks` is empty if the city has no forecast yet, such as when NWS was down when the profile was created. The hourly update tries again.
 
@@ -204,20 +228,23 @@ Branch names are `type/short-description`, in lowercase with hyphens, such as `f
 
 - [x] `POST /profiles`, `GET`, `PUT` and `DELETE /profiles/{id}`
 - [x] US city list from GeoNames
-- [ ] `GET /cities?q=`: search cities by name
+- [x] `GET /cities?q=`: search cities by name
 - [x] Adjusted paces for the next 24 hours in `GET /profiles/{id}`, in the city's time zone
 
 ### 4. Notifications
 
 - [ ] Let people choose the notification time (every profile gets 6 AM for now)
 - [ ] Check every minute whose notification time has come, in their city's time zone
-- [ ] Send through ntfy only when it's warm, at most once a day per profile
+- [x] Turn on web push alerts from the page, with a test alert
+- [ ] Send an alert only when it's warm, at most once a day per profile
+- [ ] Forget browsers that the push service says are gone
 
 ### 5. Web page
 
-- [ ] Sign-up form with a city search, and a credit to GeoNames
-- [ ] Private page to see today's paces, edit, or delete
-- [ ] Cookie so returning visitors land on their own page
+- [x] Sign-up form with a city search, and a credit to GeoNames
+- [x] See the paces for the next 24 hours, edit, or delete
+- [x] Remember the profile in the browser (`localStorage`), so returning visitors see their paces
+- [ ] Move that to a cookie, because Safari can clear `localStorage` after 7 days without a visit
 
 ### 6. Deployment
 
@@ -228,7 +255,6 @@ Branch names are `type/short-description`, in lowercase with hyphens, such as `f
 
 ### Later
 
-- [ ] Web push, so people don't need the ntfy app
 - [ ] Alert on sudden warm-ups compared with the last few days, instead of every hot day
 - [ ] WBGT from the NWS grid data, to account for sun and wind
 - [ ] Check the slowdown against real runs, and adjust it per person from feedback

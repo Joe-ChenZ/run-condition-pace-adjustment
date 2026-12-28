@@ -54,6 +54,17 @@ func TestGroup(t *testing.T) {
 	}
 }
 
+func TestGroupWarm(t *testing.T) {
+	// With a dew point of 68, 52°F is a sum of 120 and 53°F is 121.
+	blocks, err := Group(Range{Fast: 8 * time.Minute, Slow: 8 * time.Minute}, testHours(52, 53, 113, 52))
+	require.NoError(t, err)
+	var got []bool
+	for _, b := range blocks {
+		got = append(got, b.Warm)
+	}
+	assert.Equal(t, []bool{false, true, true, false}, got) // 113°F is too hot, so also warm
+}
+
 func TestRestOfDay(t *testing.T) {
 	// testHours starts at 5 AM, so 19 hours reach 11 PM and the 20th is the next day.
 	tests := []struct {

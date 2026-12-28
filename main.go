@@ -15,6 +15,7 @@ import (
 
 	"github.com/Joe-ChenZ/run-condition-pace-adjustment/internal/api"
 	"github.com/Joe-ChenZ/run-condition-pace-adjustment/internal/nws"
+	"github.com/Joe-ChenZ/run-condition-pace-adjustment/internal/push"
 	"github.com/Joe-ChenZ/run-condition-pace-adjustment/internal/store"
 )
 
@@ -42,6 +43,20 @@ func runForecastJob(ctx context.Context, pool *pgxpool.Pool, client *nws.Client)
 	}
 }
 
+// newNotifier returns nil if there are no keys: the server then runs without alerts.
+func newNotifier(httpClient *http.Client) api.Notifier {
+	public, private := os.Getenv("VAPID_PUBLIC_KEY"), os.Getenv("VAPID_PRIVATE_KEY")
+	if public == "" || private == "" {
+		slog.Warn("alerts are off: VAPID_PUBLIC_KEY or VAPID_PRIVATE_KEY is not set")
+		return nil
+	}
+	subject := os.Getenv("VAPID_SUBJECT")
+	if subject == "" {
+		subject = "https://example.com" // good enough for development
+	}
+	return push.NewClient(public, private, subject, httpClient)
+}
+
 func main() {
 	app_ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
@@ -62,16 +77,11 @@ func main() {
 		log.Fatal(err)
 	}
 
-	// topic := os.Getenv("NTFY_TOPIC")
-	// if topic == "" {
-	// 	log.Fatal("NTFY_TOPIC is not set")
-	// }
-
 	httpClient := &http.Client{Timeout: 10 * time.Second}
 	client := nws.NewClient(nwsBaseURL, httpClient)
 	go runForecastJob(app_ctx, pool, client)
 
-	srv := &http.Server{Addr: ":8080", Handler: api.Handler(pool, client)}
+	srv := &http.Server{Addr: ":8080", Handler: api.Handler(pool, client, newNotifier(httpClient))}
 	// ListenAndServe blocks, so it runs in its own goroutine while main waits below.
 	go func() {
 		slog.Info("server starting", "addr", srv.Addr)

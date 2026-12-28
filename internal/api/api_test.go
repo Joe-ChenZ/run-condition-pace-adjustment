@@ -44,9 +44,14 @@ func sendWith(
 	t *testing.T, db *pgxpool.Pool, client store.Forecaster, method, path, body string,
 ) *httptest.ResponseRecorder {
 	t.Helper()
+	return serve(t, Handler(db, client, nil), method, path, body)
+}
+
+func serve(t *testing.T, h http.Handler, method, path, body string) *httptest.ResponseRecorder {
+	t.Helper()
 	req := httptest.NewRequestWithContext(t.Context(), method, path, strings.NewReader(body))
 	rec := httptest.NewRecorder()
-	Handler(db, client).ServeHTTP(rec, req)
+	h.ServeHTTP(rec, req)
 	return rec
 }
 
@@ -92,6 +97,64 @@ func TestProfileRequestValidate(t *testing.T) {
 	}
 }
 
+func TestPage(t *testing.T) {
+	t.Setenv("WEB_DIR", "") // use the built-in files, whatever .env says
+	tests := []struct {
+		path        string
+		wantStatus  int
+		wantContent string
+	}{
+		{"/", http.StatusOK, "text/html"},
+		{"/app.js", http.StatusOK, "text/javascript"},
+		{"/style.css", http.StatusOK, "text/css"},
+		{"/sw.js", http.StatusOK, "text/javascript"},
+		{"/manifest.json", http.StatusOK, "application/json"},
+		{"/icon-192.png", http.StatusOK, "image/png"},
+		{"/nope", http.StatusNotFound, "text/plain"},
+	}
+	db := testDB(t)
+	for _, tt := range tests {
+		t.Run(tt.path, func(t *testing.T) {
+			rec := send(t, db, "GET", tt.path, "")
+			assert.Equal(t, tt.wantStatus, rec.Code)
+			assert.Contains(t, rec.Header().Get("Content-Type"), tt.wantContent)
+		})
+	}
+}
+
+func TestSearchCities(t *testing.T) {
+	tests := []struct {
+		name       string
+		path       string
+		wantStatus int
+		wantBody   string
+	}{
+		{"match", "/cities?q=aus", http.StatusOK, `[{"id":2,"name":"Austin","state":"TX"}]`},
+		{"with the state", "/cities?q=Austin,%20TX", http.StatusOK, `[{"id":2,"name":"Austin","state":"TX"}]`},
+		{"no match", "/cities?q=zzz", http.StatusOK, `[]`},
+		{"missing", "/cities", http.StatusBadRequest, "q is missing"},
+		{"only spaces", "/cities?q=%20", http.StatusBadRequest, "q is missing"},
+	}
+	db := testDB(t)
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			rec := send(t, db, "GET", tt.path, "")
+			assert.Equal(t, tt.wantStatus, rec.Code)
+			assert.Equal(t, tt.wantBody, strings.TrimSpace(rec.Body.String()))
+		})
+	}
+}
+
+func TestSearchCitiesDatabaseError(t *testing.T) {
+	db := testDB(t)
+	_, err := db.Exec(t.Context(), `DROP TABLE cities CASCADE`)
+	require.NoError(t, err)
+
+	rec := send(t, db, "GET", "/cities?q=aus", "")
+	assert.Equal(t, http.StatusInternalServerError, rec.Code)
+	assert.NotContains(t, rec.Body.String(), "cities") // no database details for the user
+}
+
 func TestCreateProfile(t *testing.T) {
 	db := testDB(t)
 	rec := send(t, db, "POST", "/profiles", `{"city_id": 1, "paces_secs": [480, 540]}`)
@@ -129,7 +192,7 @@ func TestCreateProfileErrors(t *testing.T) {
 
 func TestCreateProfileDatabaseError(t *testing.T) {
 	db := testDB(t)
-	_, err := db.Exec(t.Context(), `DROP TABLE profiles`)
+	_, err := db.Exec(t.Context(), `DROP TABLE profiles CASCADE`)
 	require.NoError(t, err)
 
 	rec := send(t, db, "POST", "/profiles", `{"city_id": 1, "paces_secs": [480]}`)
@@ -231,6 +294,7 @@ func TestGetProfile(t *testing.T) {
 	assert.WithinDuration(t, now.Add(time.Hour), blocks[0].End, 0)
 	assert.Equal(t, 494, blocks[0].FastSecs) // 3% slower
 	assert.Equal(t, 502, blocks[0].SlowSecs) // 4.5% slower
+	assert.True(t, blocks[0].Warm)
 	assert.True(t, blocks[1].TooHot)
 }
 
@@ -263,7 +327,7 @@ func TestGetProfileNotFound(t *testing.T) {
 
 func TestGetProfileDatabaseError(t *testing.T) {
 	db := testDB(t)
-	_, err := db.Exec(t.Context(), `DROP TABLE profiles`)
+	_, err := db.Exec(t.Context(), `DROP TABLE profiles CASCADE`)
 	require.NoError(t, err)
 
 	rec := send(t, db, "GET", "/profiles/nope", "")
@@ -290,7 +354,7 @@ func TestDeleteProfileNotFound(t *testing.T) {
 
 func TestDeleteProfileDatabaseError(t *testing.T) {
 	db := testDB(t)
-	_, err := db.Exec(t.Context(), `DROP TABLE profiles`)
+	_, err := db.Exec(t.Context(), `DROP TABLE profiles CASCADE`)
 	require.NoError(t, err)
 
 	rec := send(t, db, "DELETE", "/profiles/nope", "")
@@ -357,7 +421,7 @@ func TestUpdateProfileErrors(t *testing.T) {
 
 func TestUpdateProfileDatabaseError(t *testing.T) {
 	db := testDB(t)
-	_, err := db.Exec(t.Context(), `DROP TABLE profiles`)
+	_, err := db.Exec(t.Context(), `DROP TABLE profiles CASCADE`)
 	require.NoError(t, err)
 
 	rec := send(t, db, "PUT", "/profiles/nope", `{"city_id": 1, "paces_secs": [480]}`)

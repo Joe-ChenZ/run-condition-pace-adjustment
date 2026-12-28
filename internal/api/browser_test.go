@@ -1,0 +1,54 @@
+package api
+
+import (
+	"context"
+	"net/http/httptest"
+	"testing"
+	"time"
+
+	"github.com/Joe-ChenZ/run-condition-pace-adjustment/internal/pace"
+	"github.com/chromedp/chromedp"
+	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
+)
+
+func TestBrowser(t *testing.T) {
+	t.Setenv("WEB_DIR", "") // use the built-in page, whatever .env says
+	now := time.Now().Truncate(time.Hour)
+	hot := fakeForecast{{Start: now, Conditions: pace.Conditions{TempF: 78, DewPointF: 67}}}
+
+	// 1. Your real routes, with a temporary database and a fake forecast
+	server := httptest.NewServer(Handler(testDB(t), hot, nil))
+	defer server.Close()
+
+	// 2. A hidden Chrome
+	ctx, cancel := chromedp.NewContext(t.Context())
+	defer cancel()
+
+	// accessing the page
+	_, err := chromedp.Run(ctx, chromedp.Navigate(server.URL))
+	require.NoError(t, err)
+	ctx, cancel = context.WithTimeout(ctx, 10*time.Second)
+	defer cancel()
+
+	// 3. Do what a person would do
+	var paces, afterReload string
+	err = chromedp.Do(ctx,
+		chromedp.SendKeys("#city", "aus"),
+		chromedp.Click("#city-results button"),
+		chromedp.SendKeys(`[aria-label="Minutes"]`, "8"),
+		chromedp.Click(`[type="submit"]`),
+		chromedp.WaitVisible("#pace-list table"),
+	)
+	require.NoError(t, err)
+	paces, err = chromedp.Run(ctx, chromedp.Text("#pace-list"))
+	require.NoError(t, err)
+
+	err = chromedp.Do(ctx, chromedp.Reload(), chromedp.WaitVisible("#pace-list table"))
+	require.NoError(t, err)
+	afterReload, err = chromedp.Run(ctx, chromedp.Text("#pace-list"))
+	require.NoError(t, err)
+
+	assert.Contains(t, paces, "8:14–8:22")
+	assert.Equal(t, paces, afterReload)
+}
