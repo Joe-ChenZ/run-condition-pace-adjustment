@@ -13,7 +13,7 @@ It's less useful for short intervals, where it's usually better to keep the pace
 
 ## Status
 
-In progress. The program runs as a server that saves the hourly forecast for each city in use to Postgres. It has an API to create, read, update and delete profiles (a city and target paces), and reading a profile returns its adjusted paces for the next 24 hours. A small web page uses that API. It doesn't send notifications yet.
+In progress. The program runs as a server that saves the hourly forecast for each city in use to Postgres. It has an API to create, read, update and delete profiles (a city and target paces), and reading a profile returns its adjusted paces for the next 24 hours. A small web page uses that API. People can turn on alerts, but only a test alert is sent so far.
 
 ## How it works
 
@@ -52,7 +52,7 @@ You need Go and Docker.
    WEB_DIR=internal/web
    ```
 
-   `WEB_DIR` is only for development: see [Web page](#web-page).
+   `WEB_DIR` is only for development: see [Web page](#web-page). For alerts, add keys too: see [Alerts](#alerts).
 
 2. Load `.env` into your shell. With [direnv](https://direnv.net), run this once and it loads whenever you enter the folder:
 
@@ -83,6 +83,20 @@ The page is plain HTML, CSS and JavaScript in `internal/web`, with no build step
 
 For development, set `WEB_DIR=internal/web` in `.env` and start the server from the project's root folder. It then reads the files from that folder, so you only need to refresh the browser to see a change. Don't set it on a real server.
 
+## Alerts
+
+Alerts use web push: the server sends a message to the browser maker's push service (Google, Apple, Mozilla or Microsoft), which delivers it to the phone, even when the page is closed. For now, turning alerts on sends one test alert, and nothing is sent automatically.
+
+It needs a pair of keys. Without them, the server runs without alerts. Make them once per server and add them to `.env`:
+
+```sh
+go run ./cmd/pushkeys >> .env
+```
+
+Keep the private key secret. With new keys, everyone has to turn alerts on again. On a real server, also set `VAPID_SUBJECT` to its URL, so the push services know who to contact.
+
+Browsers only allow push on HTTPS or `localhost`. On an iPhone, the page also has to be added to the Home Screen and opened from there.
+
 ## API
 
 | Route | Does | Success |
@@ -92,6 +106,9 @@ For development, set `WEB_DIR=internal/web` in `.env` and start the server from 
 | `GET /profiles/{id}` | returns the profile and its adjusted paces | 200 and the profile |
 | `PUT /profiles/{id}` | replaces the city and all the paces | 200, no body |
 | `DELETE /profiles/{id}` | deletes the profile | 200, no body |
+| `GET /push/key` | returns the public key for push subscriptions | 200 and `{"key": ...}` |
+| `POST /profiles/{id}/push` | turns on alerts for a browser and sends a test alert; the body is its `PushSubscription` | 200, no body |
+| `DELETE /profiles/{id}/push` | turns them off; the body is `{"endpoint": ...}` | 200, no body |
 
 `POST` and `PUT` take the same body. Both fields are required:
 
@@ -218,7 +235,9 @@ Branch names are `type/short-description`, in lowercase with hyphens, such as `f
 
 - [ ] Let people choose the notification time (every profile gets 6 AM for now)
 - [ ] Check every minute whose notification time has come, in their city's time zone
-- [ ] Send through ntfy only when it's warm, at most once a day per profile
+- [x] Turn on web push alerts from the page, with a test alert
+- [ ] Send an alert only when it's warm, at most once a day per profile
+- [ ] Forget browsers that the push service says are gone
 
 ### 5. Web page
 
@@ -236,7 +255,6 @@ Branch names are `type/short-description`, in lowercase with hyphens, such as `f
 
 ### Later
 
-- [ ] Web push, so people don't need the ntfy app
 - [ ] Alert on sudden warm-ups compared with the last few days, instead of every hot day
 - [ ] WBGT from the NWS grid data, to account for sun and wind
 - [ ] Check the slowdown against real runs, and adjust it per person from feedback
