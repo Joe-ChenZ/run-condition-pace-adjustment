@@ -65,7 +65,7 @@ func TestGetEmptyProfile(t *testing.T) {
 
 func TestGetProfileError(t *testing.T) {
 	db := testDB(t)
-	_, err := db.Exec(t.Context(), "DROP TABLE profiles")
+	_, err := db.Exec(t.Context(), "DROP TABLE profiles CASCADE")
 	require.NoError(t, err)
 
 	_, err2 := GetProfile(t.Context(), db, "dadada")
@@ -95,7 +95,7 @@ func TestDeleteProfileNotFound(t *testing.T) {
 
 func TestDeleteProfileError(t *testing.T) {
 	db := testDB(t)
-	_, err := db.Exec(t.Context(), "DROP TABLE profiles")
+	_, err := db.Exec(t.Context(), "DROP TABLE profiles CASCADE")
 	require.NoError(t, err)
 
 	err = DeleteProfile(t.Context(), db, "nope")
@@ -154,7 +154,7 @@ func TestUpdateProfileErrors(t *testing.T) {
 
 func TestUpdateProfileDatabaseError(t *testing.T) {
 	db := testDB(t)
-	_, err := db.Exec(t.Context(), "DROP TABLE profiles")
+	_, err := db.Exec(t.Context(), "DROP TABLE profiles CASCADE")
 	require.NoError(t, err)
 
 	err = UpdateProfile(t.Context(), db, "nope", 1, []int{500})

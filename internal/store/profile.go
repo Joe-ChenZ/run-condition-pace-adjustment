@@ -22,10 +22,11 @@ type Profile struct {
 var ErrProfileNotFound = errors.New("profile not found")
 var ErrUnknownCity = errors.New("unknown city")
 
-// isUnknownCity reports whether Postgres rejected a city_id that isn't in cities.
-func isUnknownCity(err error) bool {
+// isForeignKeyViolation reports whether Postgres rejected an ID that isn't in
+// the table it points to, such as a city_id that isn't in cities.
+func isForeignKeyViolation(err error) bool {
 	var pgErr *pgconn.PgError
-	return errors.As(err, &pgErr) && pgErr.Code == "23503" // foreign key violation
+	return errors.As(err, &pgErr) && pgErr.Code == "23503"
 }
 
 func CreateProfile(
@@ -46,7 +47,7 @@ func CreateProfile(
                 INSERT INTO profiles (id, city_id, topic, notify_at, paces_secs)
                 VALUES ($1, $2, $3, $4, $5)`,
 		p.ID, p.CityID, p.Topic, p.NotifyAt, p.PacesSecs)
-	if isUnknownCity(err) {
+	if isForeignKeyViolation(err) {
 		return Profile{}, ErrUnknownCity
 	}
 	if err != nil {
@@ -87,7 +88,7 @@ func UpdateProfile(ctx context.Context, pool *pgxpool.Pool, profileID string, ci
 
 	query := `UPDATE profiles SET city_id = $1, paces_secs = $2 WHERE id = $3`
 	result, err := pool.Exec(ctx, query, cityID, paces, profileID)
-	if isUnknownCity(err) {
+	if isForeignKeyViolation(err) {
 		return ErrUnknownCity
 	}
 	if err != nil {

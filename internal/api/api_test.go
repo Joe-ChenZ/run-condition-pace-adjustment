@@ -184,7 +184,7 @@ func TestCreateProfileErrors(t *testing.T) {
 
 func TestCreateProfileDatabaseError(t *testing.T) {
 	db := testDB(t)
-	_, err := db.Exec(t.Context(), `DROP TABLE profiles`)
+	_, err := db.Exec(t.Context(), `DROP TABLE profiles CASCADE`)
 	require.NoError(t, err)
 
 	rec := send(t, db, "POST", "/profiles", `{"city_id": 1, "paces_secs": [480]}`)
@@ -319,7 +319,7 @@ func TestGetProfileNotFound(t *testing.T) {
 
 func TestGetProfileDatabaseError(t *testing.T) {
 	db := testDB(t)
-	_, err := db.Exec(t.Context(), `DROP TABLE profiles`)
+	_, err := db.Exec(t.Context(), `DROP TABLE profiles CASCADE`)
 	require.NoError(t, err)
 
 	rec := send(t, db, "GET", "/profiles/nope", "")
@@ -346,7 +346,7 @@ func TestDeleteProfileNotFound(t *testing.T) {
 
 func TestDeleteProfileDatabaseError(t *testing.T) {
 	db := testDB(t)
-	_, err := db.Exec(t.Context(), `DROP TABLE profiles`)
+	_, err := db.Exec(t.Context(), `DROP TABLE profiles CASCADE`)
 	require.NoError(t, err)
 
 	rec := send(t, db, "DELETE", "/profiles/nope", "")
@@ -413,7 +413,7 @@ func TestUpdateProfileErrors(t *testing.T) {
 
 func TestUpdateProfileDatabaseError(t *testing.T) {
 	db := testDB(t)
-	_, err := db.Exec(t.Context(), `DROP TABLE profiles`)
+	_, err := db.Exec(t.Context(), `DROP TABLE profiles CASCADE`)
 	require.NoError(t, err)
 
 	rec := send(t, db, "PUT", "/profiles/nope", `{"city_id": 1, "paces_secs": [480]}`)
