@@ -26,3 +26,6 @@ CREATE TABLE IF NOT EXISTS profiles (
 	last_notified DATE,
 	paces_secs    INTEGER[] NOT NULL -- target paces, seconds per mile
 );
+
+-- For finding the cities in use without reading every profile.
+CREATE INDEX IF NOT EXISTS profiles_city_id ON profiles (city_id);

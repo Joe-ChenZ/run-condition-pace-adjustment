@@ -145,20 +145,36 @@ func TestGetCity(t *testing.T) {
 
 func TestAddCities(t *testing.T) {
 	db := testDB(t) // already has Houston and Austin
-	require.NoError(t, AddCities(t.Context(), db))
-	first, err := listCities(t.Context(), db)
-	require.NoError(t, err)
-	assert.Greater(t, len(first), 2)
-	for _, c := range first {
-		_, err := time.LoadLocation(c.Timezone)
-		assert.NoError(t, err, "%s", c)
+	count := func() (n int) {
+		require.NoError(t, db.QueryRow(t.Context(), `SELECT count(*) FROM cities`).Scan(&n))
+		return n
 	}
+
+	require.NoError(t, AddCities(t.Context(), db))
+	added := count()
+	assert.Greater(t, added, 3000)
 
 	// Every start runs it again, so it must not add anything twice.
 	require.NoError(t, AddCities(t.Context(), db))
-	second, err := listCities(t.Context(), db)
+	assert.Equal(t, added, count())
+
+	// Check one city, in case the columns are mixed up.
+	var c City
+	err := db.QueryRow(t.Context(), `
+		SELECT name, state, lat, lon, timezone FROM cities WHERE name = 'Austin' AND state = 'MN'`).
+		Scan(&c.Name, &c.State, &c.Lat, &c.Lon, &c.Timezone)
 	require.NoError(t, err)
-	assert.ElementsMatch(t, first, second)
+	assert.Equal(t, City{Name: "Austin", State: "MN", Lat: 43.6666, Lon: -92.9746, Timezone: "America/Chicago"}, c)
+
+	// Go must know every time zone, or the profile can't show its paces.
+	rows, err := db.Query(t.Context(), `SELECT DISTINCT timezone FROM cities`)
+	require.NoError(t, err)
+	zones, err := pgx.CollectRows(rows, pgx.RowTo[string])
+	require.NoError(t, err)
+	for _, zone := range zones {
+		_, err := time.LoadLocation(zone)
+		assert.NoError(t, err)
+	}
 }
 
 func TestSameCityNameInTwoStates(t *testing.T) {

@@ -71,7 +71,7 @@ func main() {
 	client := nws.NewClient(nwsBaseURL, httpClient)
 	go runForecastJob(app_ctx, pool, client)
 
-	srv := &http.Server{Addr: ":8080", Handler: api.Handler(pool)}
+	srv := &http.Server{Addr: ":8080", Handler: api.Handler(pool, client)}
 	// ListenAndServe blocks, so it runs in its own goroutine while main waits below.
 	go func() {
 		slog.Info("server starting", "addr", srv.Addr)

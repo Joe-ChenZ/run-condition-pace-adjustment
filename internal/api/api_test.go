@@ -3,6 +3,7 @@ package api
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"net/http"
 	"net/http/httptest"
 	"strings"
@@ -32,12 +33,20 @@ func testDB(t *testing.T) *pgxpool.Pool {
 	return pool
 }
 
-// send makes a request to the routes and returns the response.
+// send makes a request to the routes and returns the response. The weather
+// client has no hours; use sendWith to choose one.
 func send(t *testing.T, db *pgxpool.Pool, method, path, body string) *httptest.ResponseRecorder {
+	t.Helper()
+	return sendWith(t, db, fakeForecast{}, method, path, body)
+}
+
+func sendWith(
+	t *testing.T, db *pgxpool.Pool, client store.Forecaster, method, path, body string,
+) *httptest.ResponseRecorder {
 	t.Helper()
 	req := httptest.NewRequestWithContext(t.Context(), method, path, strings.NewReader(body))
 	rec := httptest.NewRecorder()
-	Handler(db).ServeHTTP(rec, req)
+	Handler(db, client).ServeHTTP(rec, req)
 	return rec
 }
 
@@ -133,6 +142,58 @@ type fakeForecast []pace.ForecastHour
 
 func (f fakeForecast) GetForecast(context.Context, float64, float64) ([]pace.ForecastHour, error) {
 	return f, nil
+}
+
+// failingForecast is a weather client that is down.
+type failingForecast struct{}
+
+func (failingForecast) GetForecast(context.Context, float64, float64) ([]pace.ForecastHour, error) {
+	return nil, errors.New("status 500")
+}
+
+// TestPickCity checks that paces are ready right after a profile picks a city,
+// and that the profile is saved even if the weather client is down.
+func TestPickCity(t *testing.T) {
+	now := time.Now().Truncate(time.Hour)
+	working := fakeForecast{{Start: now, Conditions: pace.Conditions{TempF: 78, DewPointF: 67}}}
+
+	tests := []struct {
+		name       string
+		client     store.Forecaster
+		wantBlocks int
+	}{
+		{"client works", working, 1},
+		{"client is down", failingForecast{}, 0},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			db := testDB(t)
+			var got profileResponse
+			get := func(id string) {
+				rec := send(t, db, "GET", "/profiles/"+id, "")
+				require.Equal(t, http.StatusOK, rec.Code)
+				got = profileResponse{}
+				require.NoError(t, json.NewDecoder(rec.Body).Decode(&got))
+				require.Len(t, got.Adjustments, 1)
+			}
+
+			rec := sendWith(t, db, tt.client, "POST", "/profiles", `{"city_id": 1, "paces_secs": [480]}`)
+			require.Equal(t, http.StatusCreated, rec.Code)
+			var created struct {
+				ID string `json:"id"`
+			}
+			require.NoError(t, json.NewDecoder(rec.Body).Decode(&created))
+			get(created.ID)
+			assert.Equal(t, "Houston, TX", got.City)
+			assert.Len(t, got.Adjustments[0].Blocks, tt.wantBlocks)
+
+			rec = sendWith(t, db, tt.client, "PUT", "/profiles/"+created.ID, `{"city_id": 2, "paces_secs": [480]}`)
+			require.Equal(t, http.StatusOK, rec.Code)
+			get(created.ID)
+			assert.Equal(t, "Austin, TX", got.City)
+			assert.Len(t, got.Adjustments[0].Blocks, tt.wantBlocks)
+		})
+	}
 }
 
 func TestGetProfile(t *testing.T) {

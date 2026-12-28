@@ -17,12 +17,13 @@ import (
 )
 
 type app struct {
-	pool *pgxpool.Pool
+	pool   *pgxpool.Pool
+	client store.Forecaster
 }
 
 // Handler returns every route of the program.
-func Handler(pool *pgxpool.Pool) http.Handler {
-	a := &app{pool: pool}
+func Handler(pool *pgxpool.Pool, client store.Forecaster) http.Handler {
+	a := &app{pool: pool, client: client}
 	mux := http.NewServeMux()
 	mux.HandleFunc("POST /profiles", a.createProfile)
 	mux.HandleFunc("GET /profiles/{id}", a.getProfile)
@@ -99,11 +100,23 @@ func (a *app) createProfile(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "something went wrong", http.StatusInternalServerError)
 		return
 	}
+	a.ensureForecast(r.Context(), req.CityID)
 
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(http.StatusCreated)
 	if err := json.NewEncoder(w).Encode(map[string]string{"id": p.ID}); err != nil {
 		slog.Error("write response", "error", err)
+	}
+}
+
+// ensureForecast gets the forecast for a city that was just picked, if it isn't
+// saved yet. A failure is only logged: the profile is already saved, and the
+// hourly job tries again.
+func (a *app) ensureForecast(ctx context.Context, cityID int) {
+	ctx, cancel := context.WithTimeout(ctx, 5*time.Second) // the user is waiting
+	defer cancel()
+	if err := store.EnsureForecast(ctx, a.pool, a.client, cityID); err != nil {
+		slog.Error("ensure forecast", "error", err)
 	}
 }
 
@@ -219,6 +232,7 @@ func (a *app) updateProfile(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "something went wrong", http.StatusInternalServerError)
 		return
 	}
+	a.ensureForecast(r.Context(), req.CityID)
 
 	w.WriteHeader(http.StatusOK)
 }

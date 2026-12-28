@@ -1,0 +1,39 @@
+package store
+
+import (
+	"context"
+	_ "embed"
+	"encoding/csv"
+	"fmt"
+	"strings"
+
+	"github.com/jackc/pgx/v5"
+	"github.com/jackc/pgx/v5/pgxpool"
+)
+
+// citiesCSV has the US places with at least 15,000 people, from GeoNames
+// (https://www.geonames.org, CC BY 4.0). Columns: name, state, lat, lon, timezone.
+//
+//go:embed cities.csv
+var citiesCSV string
+
+// AddCities adds the cities from cities.csv that aren't in the database yet.
+func AddCities(ctx context.Context, pool *pgxpool.Pool) error {
+	rows, err := csv.NewReader(strings.NewReader(citiesCSV)).ReadAll()
+	if err != nil {
+		return fmt.Errorf("read cities.csv: %w", err)
+	}
+
+	batch := &pgx.Batch{}
+	for _, r := range rows[1:] { // the first row has the column names
+		// The CSV has only text, so Postgres converts lat and lon to numbers.
+		batch.Queue(`
+			INSERT INTO cities (name, state, lat, lon, timezone)
+			VALUES ($1, $2, $3::text::double precision, $4::text::double precision, $5)
+			ON CONFLICT (name, state) DO NOTHING`, r[0], r[1], r[2], r[3], r[4])
+	}
+	if err := pool.SendBatch(ctx, batch).Close(); err != nil {
+		return fmt.Errorf("add cities: %w", err)
+	}
+	return nil
+}
