@@ -107,6 +107,9 @@ func TestPage(t *testing.T) {
 		{"/", http.StatusOK, "text/html"},
 		{"/app.js", http.StatusOK, "text/javascript"},
 		{"/style.css", http.StatusOK, "text/css"},
+		{"/sw.js", http.StatusOK, "text/javascript"},
+		{"/manifest.json", http.StatusOK, "application/json"},
+		{"/icon-192.png", http.StatusOK, "image/png"},
 		{"/nope", http.StatusNotFound, "text/plain"},
 	}
 	db := testDB(t)

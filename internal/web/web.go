@@ -7,7 +7,7 @@ import (
 	"os"
 )
 
-//go:embed index.html style.css app.js
+//go:embed index.html style.css app.js sw.js manifest.json *.png
 var embedded embed.FS
 
 // Files returns the files of the web page. They're built into the program, and

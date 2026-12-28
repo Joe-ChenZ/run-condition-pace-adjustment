@@ -122,6 +122,7 @@ function showPaces() {
 	$("pace-list").replaceChildren(...(allCool ? [] : profile.adjustments.map(paceCard)));
 	$("profile-form").hidden = true;
 	$("paces-view").hidden = false;
+	updateAlerts();
 }
 
 // load shows the saved profile, or the empty form if there is none.
@@ -146,10 +147,96 @@ async function load() {
 }
 
 function forgetProfile(message) {
+	unsubscribe(); // the server drops its copy together with the profile
 	savedID.clear();
 	profile = null;
 	showForm();
 	showMessage(message);
+}
+
+// ---- Alerts ----
+
+// Browsers only have these on HTTPS or localhost. On an iPhone, they appear
+// once the page is on the Home Screen.
+const alertsSupported = "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
+
+// subscription returns this browser's push subscription, or null if alerts are off.
+async function subscription() {
+	if (!alertsSupported) return null;
+	const registration = await navigator.serviceWorker.getRegistration();
+	return registration ? registration.pushManager.getSubscription() : null;
+}
+
+async function unsubscribe() {
+	const current = await subscription();
+	if (current) await current.unsubscribe();
+}
+
+async function updateAlerts() {
+	const show = (hint, button) => {
+		$("alerts-hint").textContent = hint;
+		$("alerts-button").textContent = button;
+		$("alerts-button").hidden = !button;
+		$("alerts").hidden = false;
+	};
+	if (!alertsSupported) {
+		// Only iPhones and iPads have navigator.standalone. It's false in a normal tab.
+		if (window.isSecureContext && navigator.standalone === false) {
+			show("To get alerts on this device, tap Share, then Add to Home Screen, and open the page from there.", "");
+		}
+		return;
+	}
+	if (await subscription()) {
+		show("Alerts are on for this device.", "Turn off alerts");
+	} else if (Notification.permission === "denied") {
+		show("Notifications are blocked for this page. Allow them in your browser's settings, then reload.", "");
+	} else {
+		try {
+			await request("GET", "/push/key");
+		} catch {
+			return; // this server doesn't send alerts
+		}
+		show("You get one test alert right away. Automatic alerts on warm days aren't ready yet.", "Turn on alerts");
+	}
+}
+
+async function turnOnAlerts() {
+	// Ask first: browsers only allow the question right after a tap.
+	if (await Notification.requestPermission() !== "granted") return;
+
+	const res = await request("GET", "/push/key");
+	const { key } = await res.json();
+	await navigator.serviceWorker.register("/sw.js");
+	const registration = await navigator.serviceWorker.ready;
+	const created = await registration.pushManager.subscribe({
+		userVisibleOnly: true, // a promise to show every message, which browsers require
+		applicationServerKey: key,
+	});
+	try {
+		await request("POST", `/profiles/${encodeURIComponent(profile.id)}/push`, created);
+	} catch (err) {
+		await created.unsubscribe(); // so the page doesn't say alerts are on
+		throw err;
+	}
+}
+
+async function turnOffAlerts(current) {
+	await request("DELETE", `/profiles/${encodeURIComponent(profile.id)}/push`, { endpoint: current.endpoint });
+	await current.unsubscribe();
+}
+
+async function toggleAlerts() {
+	$("alerts-button").disabled = true;
+	showMessage("");
+	try {
+		const current = await subscription();
+		await (current ? turnOffAlerts(current) : turnOnAlerts());
+	} catch (err) {
+		showMessage(err.message);
+	} finally {
+		$("alerts-button").disabled = false;
+		await updateAlerts();
+	}
 }
 
 // ---- The form, for a new profile and for editing ----
@@ -332,6 +419,7 @@ $("cancel").addEventListener("click", () => {
 	showPaces();
 });
 $("delete").addEventListener("click", deleteProfile);
+$("alerts-button").addEventListener("click", toggleAlerts);
 
 // A tab left open overnight would show yesterday's paces, so load them again
 // when someone comes back to it, unless they're editing.
