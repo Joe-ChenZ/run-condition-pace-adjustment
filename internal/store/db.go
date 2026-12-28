@@ -37,11 +37,12 @@ func CreateTables(ctx context.Context, pool *pgxpool.Pool) error {
 }
 
 type City struct {
-	ID       int
-	Name     string
-	State    string // such as TX
-	Lat, Lon float64
-	Timezone string
+	ID         int
+	Name       string
+	State      string // such as TX
+	Lat, Lon   float64
+	Timezone   string
+	ForecastAt *time.Time // nullable
 }
 
 // String returns the name with the state, such as "Austin, TX", because
@@ -53,7 +54,7 @@ func (c City) String() string {
 // citiesInUse returns the cities that at least one profile uses.
 func citiesInUse(ctx context.Context, pool *pgxpool.Pool) ([]City, error) {
 	rows, err := pool.Query(ctx, `
-		SELECT id, name, state, lat, lon, timezone FROM cities
+		SELECT id, name, state, lat, lon, timezone, forecast_at FROM cities
 		WHERE id IN (SELECT city_id FROM profiles)
 		ORDER BY id`)
 	if err != nil {
@@ -65,8 +66,8 @@ func citiesInUse(ctx context.Context, pool *pgxpool.Pool) ([]City, error) {
 // GetCity returns one city.
 func GetCity(ctx context.Context, pool *pgxpool.Pool, id int) (City, error) {
 	var c City
-	err := pool.QueryRow(ctx, `SELECT id, name, state, lat, lon, timezone FROM cities WHERE id = $1`, id).
-		Scan(&c.ID, &c.Name, &c.State, &c.Lat, &c.Lon, &c.Timezone)
+	err := pool.QueryRow(ctx, `SELECT id, name, state, lat, lon, timezone, forecast_at FROM cities WHERE id = $1`, id).
+		Scan(&c.ID, &c.Name, &c.State, &c.Lat, &c.Lon, &c.Timezone, &c.ForecastAt)
 	if err != nil {
 		return City{}, fmt.Errorf("get city %d: %w", id, err)
 	}
@@ -84,6 +85,8 @@ func saveForecasts(ctx context.Context, pool *pgxpool.Pool, cityID int, hours []
 	for _, h := range hours {
 		batch.Queue(upsertForecast, cityID, h.Start, h.TempF, h.DewPointF)
 	}
+	// update the last updated time for a city
+	batch.Queue(`UPDATE cities SET forecast_at = now() WHERE id = $1`, cityID)
 	if err := pool.SendBatch(ctx, batch).Close(); err != nil {
 		return fmt.Errorf("save forecasts: %w", err)
 	}

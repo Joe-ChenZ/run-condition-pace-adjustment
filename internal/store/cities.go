@@ -44,13 +44,13 @@ func AddCities(ctx context.Context, pool *pgxpool.Pool) error {
 func SearchCities(ctx context.Context, pool *pgxpool.Pool, text string) ([]City, error) {
 	rows, err := pool.Query(ctx, `
 		WITH search AS (
-			SELECT id, name, state, lat, lon, timezone, strpos(
+			SELECT id, name, state, lat, lon, timezone, forecast_at, strpos(
 				regexp_replace(translate(lower(name || ' ' || state), '.,', ''), '\msaint\M', 'st', 'g'),
 				regexp_replace(translate(lower($1), '.,', ''), '\msaint\M', 'st', 'g')
 			) AS position -- 1 is the start of the name, 0 is no match
 			FROM cities
 		)
-		SELECT id, name, state, lat, lon, timezone FROM search
+		SELECT id, name, state, lat, lon, timezone, forecast_at FROM search
 		WHERE position > 0
 		ORDER BY position > 1, name, state
 		LIMIT 10`, text)

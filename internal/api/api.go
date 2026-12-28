@@ -29,7 +29,11 @@ type app struct {
 func Handler(pool *pgxpool.Pool, client store.Forecaster, alerts Notifier) http.Handler {
 	a := &app{pool: pool, client: client, alerts: alerts}
 	mux := http.NewServeMux()
-	mux.Handle("GET /", http.FileServerFS(web.Files())) // the web page
+	files := http.FileServerFS(web.Files())
+	mux.HandleFunc("GET /", func(w http.ResponseWriter, r *http.Request) { // the web page
+		w.Header().Set("Cache-Control", "no-cache") // always check for a newer version
+		files.ServeHTTP(w, r)
+	})
 	mux.HandleFunc("GET /cities", a.searchCities)
 	mux.HandleFunc("POST /profiles", a.createProfile)
 	mux.HandleFunc("GET /profiles/{id}", a.getProfile)
@@ -57,6 +61,7 @@ type profileResponse struct {
 
 	City        string         `json:"city"`
 	Adjustments []adjustedPace `json:"adjustments"`
+	ForecastAt  *time.Time     `json:"forecast_at"` // null if there is no forecast yet
 }
 
 // adjustedPace is one target pace and what it becomes over the next 24 hours.
@@ -202,7 +207,11 @@ func (a *app) withAdjustments(ctx context.Context, p store.Profile) (profileResp
 		return profileResponse{}, err
 	}
 
-	resp := profileResponse{ID: p.ID, CityID: p.CityID, City: city.String(), PacesSecs: p.PacesSecs}
+	resp := profileResponse{ID: p.ID, CityID: p.CityID, City: city.String(), PacesSecs: p.PacesSecs, ForecastAt: city.ForecastAt}
+	if city.ForecastAt != nil {
+		at := city.ForecastAt.In(loc) // in the city's time zone
+		resp.ForecastAt = &at
+	}
 	for _, secs := range p.PacesSecs {
 		adjusted, err := adjust(secs, hours, loc)
 		if err != nil {

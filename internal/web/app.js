@@ -36,6 +36,12 @@ function showMessage(text) {
 	if (text) $("message").scrollIntoView({ block: "nearest" });
 }
 
+
+// formatTime writes a time in the city as "Mon 9:38 AM".
+function formatTime(text) {
+        return cityTime(text).toLocaleString("en-US", { weekday: "short", hour: "numeric", minute: "2-digit", timeZone: "UTC" });
+}
+
 // ---- Paces: the API uses seconds, people use 8:30 ----
 
 function formatPace(secs) {
@@ -116,6 +122,7 @@ function coolHoursText(blocks, allCool) {
 
 function showPaces() {
 	$("city-name").textContent = profile.city;
+	$("forecast-at").textContent = profile.forecast_at ? ` · Updated ${formatTime(profile.forecast_at)}` : "";
 	const blocks = profile.adjustments.flatMap((a) => a.blocks);
 	const allCool = blocks.length > 0 && !blocks.some((b) => b.warm);
 	$("cool-hours").textContent = coolHoursText(blocks, allCool);
