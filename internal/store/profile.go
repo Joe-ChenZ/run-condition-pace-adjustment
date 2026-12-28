@@ -17,6 +17,7 @@ type Profile struct {
 	Topic     string
 	NotifyAt  string // "06:00", in the city's time zone
 	PacesSecs []int  // target paces, seconds per mile
+	Timezone  string // such as America/Chicago, empty if not set yet
 }
 
 var ErrProfileNotFound = errors.New("profile not found")
@@ -58,13 +59,13 @@ func CreateProfile(
 
 func GetProfile(ctx context.Context, pool *pgxpool.Pool, profileID string) (Profile, error) {
 	query := `
-		SELECT id, city_id, topic, to_char(notify_at, 'HH24:MI'), paces_secs
+		SELECT id, city_id, topic, to_char(notify_at, 'HH24:MI'),  coalesce(timezone, ''), paces_secs
 		FROM profiles
 		WHERE id = $1`
 
 	var p Profile
 	err := pool.QueryRow(ctx, query, profileID).
-		Scan(&p.ID, &p.CityID, &p.Topic, &p.NotifyAt, &p.PacesSecs)
+		Scan(&p.ID, &p.CityID, &p.Topic, &p.NotifyAt, &p.Timezone, &p.PacesSecs)
 	if errors.Is(err, pgx.ErrNoRows) {
 		return Profile{}, ErrProfileNotFound
 	}
@@ -100,6 +101,25 @@ func UpdateProfile(
 	}
 	if err != nil {
 		return fmt.Errorf("update profile: %w", err)
+	}
+	if result.RowsAffected() == 0 {
+		return ErrProfileNotFound
+	}
+	return nil
+}
+
+func UpdateNotificationTime(
+	ctx context.Context,
+	pool *pgxpool.Pool,
+	profileID string,
+	notificationTime string,
+	timezone string,
+) error {
+
+	query := `UPDATE profiles SET notify_at = $1, timezone = $2 WHERE id = $3`
+	result, err := pool.Exec(ctx, query, notificationTime, timezone, profileID)
+	if err != nil {
+		return fmt.Errorf("update notification time/timezone: %w", err)
 	}
 	if result.RowsAffected() == 0 {
 		return ErrProfileNotFound

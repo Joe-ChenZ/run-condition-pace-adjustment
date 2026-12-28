@@ -1,6 +1,7 @@
 package api
 
 import (
+	"cmp"
 	"context"
 	"encoding/json"
 	"errors"
@@ -462,4 +463,50 @@ func TestUpdateProfileDatabaseError(t *testing.T) {
 	rec := send(t, db, "PUT", "/profiles/nope", `{"city_id": 1, "paces_secs": [480]}`)
 	assert.Equal(t, http.StatusInternalServerError, rec.Code)
 	assert.NotContains(t, rec.Body.String(), "profiles") // no database details for the user
+}
+
+func TestUpdateNotificationTime(t *testing.T) {
+	good := `{"notify_at": "20:30", "timezone": "Asia/Tokyo"}`
+	tests := []struct {
+		name       string
+		id         string // empty means the profile in the database
+		body       string
+		wantStatus int
+	}{
+		{"works", "", good, http.StatusOK},
+		{"bad json", "", `{`, http.StatusBadRequest},
+		{"bad time", "", `{"notify_at": "8 PM", "timezone": "Asia/Tokyo"}`, http.StatusBadRequest},
+		{"unknown timezone", "", `{"notify_at": "20:30", "timezone": "Mars/Base"}`, http.StatusBadRequest},
+		{"timezone missing", "", `{"notify_at": "20:30"}`, http.StatusBadRequest},
+		{"server's timezone", "", `{"notify_at": "20:30", "timezone": "Local"}`, http.StatusBadRequest},
+		{"unknown profile", "nope", good, http.StatusNotFound},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			db := testDB(t)
+			p, err := store.CreateProfile(t.Context(), db, 1, "06:00", []int{480})
+			require.NoError(t, err)
+
+			rec := send(t, db, "PUT", "/profiles/"+cmp.Or(tt.id, p.ID)+"/notify", tt.body)
+			require.Equal(t, tt.wantStatus, rec.Code)
+
+			want := p // the city and paces stay the same
+			if tt.wantStatus == http.StatusOK {
+				want.NotifyAt = "20:30"
+				want.Timezone = "Asia/Tokyo"
+			}
+			got, err := store.GetProfile(t.Context(), db, p.ID)
+			require.NoError(t, err)
+			assert.Equal(t, want, got)
+		})
+	}
+}
+
+func TestUpdateNotificationTimeDatabaseError(t *testing.T) {
+	db := testDB(t)
+	_, err := db.Exec(t.Context(), `DROP TABLE profiles CASCADE`)
+	require.NoError(t, err)
+
+	rec := send(t, db, "PUT", "/profiles/nope/notify", `{"notify_at": "20:30", "timezone": "Asia/Tokyo"}`)
+	assert.Equal(t, http.StatusInternalServerError, rec.Code)
 }

@@ -39,6 +39,7 @@ func Handler(pool *pgxpool.Pool, client store.Forecaster, alerts Notifier) http.
 	mux.HandleFunc("GET /profiles/{id}", a.getProfile)
 	mux.HandleFunc("DELETE /profiles/{id}", a.deleteProfile)
 	mux.HandleFunc("PUT /profiles/{id}", a.updateProfile)
+	mux.HandleFunc("PUT /profiles/{id}/notify", a.updateNotificationTime)
 	if alerts != nil {
 		mux.HandleFunc("GET /push/key", a.pushKey)
 		mux.HandleFunc("POST /profiles/{id}/push", a.turnOnAlerts)
@@ -54,6 +55,38 @@ type profileRequest struct {
 	PacesSecs []int `json:"paces_secs"`
 }
 
+func (r profileRequest) validate() error {
+	if r.CityID <= 0 {
+		return errors.New("city_id is missing")
+	}
+	if len(r.PacesSecs) == 0 || len(r.PacesSecs) > 5 {
+		return errors.New("paces_secs needs 1 to 5 paces")
+	}
+	for _, p := range r.PacesSecs {
+		if p < 180 || p > 1800 {
+			return errors.New("each pace must be between 3:00 and 30:00 per mile")
+		}
+	}
+	return nil
+}
+
+type notifyRequest struct {
+	NotifyAt string `json:"notify_at"`
+	Timezone string `json:"timezone"`
+}
+
+func (r notifyRequest) validate() error {
+	if _, err := time.Parse("15:04", r.NotifyAt); err != nil {
+		return errors.New("notify_at must be a time such as 20:00")
+	}
+	// LoadLocation accepts "" (UTC) and "Local" (the server's own time zone),
+	// but neither says where the person is.
+	if _, err := time.LoadLocation(r.Timezone); err != nil || r.Timezone == "" || r.Timezone == "Local" {
+		return errors.New("timezone must be a name such as America/Chicago")
+	}
+	return nil
+}
+
 type profileResponse struct {
 	ID        string `json:"id"`
 	CityID    int    `json:"city_id"`
@@ -62,6 +95,8 @@ type profileResponse struct {
 	City        string         `json:"city"`
 	Adjustments []adjustedPace `json:"adjustments"`
 	ForecastAt  *time.Time     `json:"forecast_at"` // null if there is no forecast yet
+	NotifyAt    string         `json:"notify_at"`
+	Timezone    string         `json:"timezone"` // the person's, not the city's
 }
 
 // adjustedPace is one target pace and what it becomes over the next 24 hours.
@@ -78,21 +113,6 @@ type paceBlock struct {
 	SlowSecs int       `json:"slow_secs"`
 	TooHot   bool      `json:"too_hot"`
 	Warm     bool      `json:"warm"` // false when the slowdown is only a few seconds
-}
-
-func (r profileRequest) validate() error {
-	if r.CityID <= 0 {
-		return errors.New("city_id is missing")
-	}
-	if len(r.PacesSecs) == 0 || len(r.PacesSecs) > 5 {
-		return errors.New("paces_secs needs 1 to 5 paces")
-	}
-	for _, p := range r.PacesSecs {
-		if p < 180 || p > 1800 {
-			return errors.New("each pace must be between 3:00 and 30:00 per mile")
-		}
-	}
-	return nil
 }
 
 type cityResponse struct {
@@ -208,7 +228,10 @@ func (a *app) withAdjustments(ctx context.Context, p store.Profile) (profileResp
 	}
 
 	resp := profileResponse{
-		ID: p.ID, CityID: p.CityID, City: city.String(), PacesSecs: p.PacesSecs, ForecastAt: city.ForecastAt}
+		ID: p.ID, CityID: p.CityID, City: city.String(), PacesSecs: p.PacesSecs,
+		NotifyAt: p.NotifyAt, Timezone: p.Timezone}
+
+	// if there is a forecast, we add it
 	if city.ForecastAt != nil {
 		at := city.ForecastAt.In(loc) // in the city's time zone
 		resp.ForecastAt = &at
@@ -288,6 +311,32 @@ func (a *app) updateProfile(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	a.ensureForecast(r.Context(), req.CityID)
+
+	w.WriteHeader(http.StatusOK)
+}
+
+func (a *app) updateNotificationTime(w http.ResponseWriter, r *http.Request) {
+	var req notifyRequest
+	body := http.MaxBytesReader(w, r.Body, 10_000) // at most 10 KB
+	if err := json.NewDecoder(body).Decode(&req); err != nil {
+		http.Error(w, "invalid JSON", http.StatusBadRequest)
+		return
+	}
+	if err := req.validate(); err != nil {
+		http.Error(w, err.Error(), http.StatusBadRequest)
+		return
+	}
+
+	err := store.UpdateNotificationTime(r.Context(), a.pool, r.PathValue("id"), req.NotifyAt, req.Timezone)
+	if errors.Is(err, store.ErrProfileNotFound) {
+		http.Error(w, "profile not found", http.StatusNotFound)
+		return
+	}
+	if err != nil {
+		slog.Error("update notification time/timezone", "error", err)
+		http.Error(w, "something went wrong", http.StatusInternalServerError)
+		return
+	}
 
 	w.WriteHeader(http.StatusOK)
 }

@@ -122,6 +122,7 @@ function coolHoursText(blocks, allCool) {
 
 function showPaces() {
 	$("city-name").textContent = profile.city;
+	// TODO: This probably needs to show local time in the given location. Just be more clear
 	$("forecast-at").textContent = profile.forecast_at ? ` · Updated ${formatTime(profile.forecast_at)}` : "";
 	const blocks = profile.adjustments.flatMap((a) => a.blocks);
 	const allCool = blocks.length > 0 && !blocks.some((b) => b.warm);
@@ -129,6 +130,7 @@ function showPaces() {
 	$("pace-list").replaceChildren(...(allCool ? [] : profile.adjustments.map(paceCard)));
 	$("profile-form").hidden = true;
 	$("paces-view").hidden = false;
+	showAlertTime();
 	updateAlerts();
 }
 
@@ -179,8 +181,55 @@ async function unsubscribe() {
 	if (current) await current.unsubscribe();
 }
 
+// The alert time is in the person's own time zone, not the city's.
+const browserZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+
+// zoneName turns "America/Chicago" into "Central Time".
+function zoneName(zone) {
+	const format = new Intl.DateTimeFormat("en-US", { timeZone: zone, timeZoneName: "longGeneric" });
+	return format.formatToParts().find((part) => part.type === "timeZoneName").value;
+}
+
+function showAlertTime() {
+	// Without a time zone, the time is the server's default and nobody chose it.
+	$("alert-time").value = profile.timezone ? profile.notify_at : "20:00";
+	$("alert-zone").textContent = zoneName(profile.timezone || browserZone);
+	updateSaveTime();
+}
+
+function updateSaveTime() {
+	const time = $("alert-time").value;
+	// Compare the names, because Chicago and Menominee are both Central Time.
+	const moved = profile.timezone !== "" && zoneName(profile.timezone) !== zoneName(browserZone);
+	const saved = time === profile.notify_at && profile.timezone !== "" && !moved;
+	$("save-time").disabled = saved;
+	$("save-time").textContent = saved ? "Saved" : "Save time";
+
+	// The saved time zone stays until the person saves again, so tell them.
+	const action = $("save-time").hidden ? "Turn on alerts to get them" : "Save the time again to get alerts";
+	$("zone-note").textContent = `You're in ${zoneName(browserZone)} now. ${action} at ${formatClock(time)} there.`;
+	$("zone-note").hidden = !moved || !time;
+}
+
+// formatClock turns "20:00" into "8:00 PM".
+function formatClock(time) {
+	return new Date(`2000-01-01T${time}`).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+}
+
+async function saveAlertTime() {
+	const body = { notify_at: $("alert-time").value, timezone: browserZone };
+	if (!body.notify_at) throw new Error("Pick a time for the alert.");
+	await request("PUT", `/profiles/${encodeURIComponent(profile.id)}/notify`, body);
+	Object.assign(profile, body);
+	showAlertTime();
+}
+
 async function updateAlerts() {
-	const show = (hint, button) => {
+	const show = (hint, button, on = false) => {
+		if (!profile) return; // deleted in the meantime
+		$("alert-time-field").hidden = !button;
+		$("save-time").hidden = !on; // turning alerts on saves the time too
+		updateSaveTime();
 		$("alerts-hint").textContent = hint;
 		$("alerts-button").textContent = button;
 		$("alerts-button").hidden = !button;
@@ -194,7 +243,7 @@ async function updateAlerts() {
 		return;
 	}
 	if (await subscription()) {
-		show("Alerts are on for this device.", "Turn off alerts");
+		show("Alerts are on for this device. The daily alert isn't ready yet, but you can already pick its time.", "Turn off alerts", true);
 	} else if (Notification.permission === "denied") {
 		show("Notifications are blocked for this page. Allow them in your browser's settings, then reload.", "");
 	} else {
@@ -208,6 +257,8 @@ async function updateAlerts() {
 }
 
 async function turnOnAlerts() {
+	if (!$("alert-time").value) throw new Error("Pick a time for the alert.");
+
 	// Ask first: browsers only allow the question right after a tap.
 	if (await Notification.requestPermission() !== "granted") return;
 
@@ -225,6 +276,7 @@ async function turnOnAlerts() {
 		await created.unsubscribe(); // so the page doesn't say alerts are on
 		throw err;
 	}
+	await saveAlertTime();
 }
 
 async function turnOffAlerts(current) {
@@ -427,6 +479,15 @@ $("cancel").addEventListener("click", () => {
 });
 $("delete").addEventListener("click", deleteProfile);
 $("alerts-button").addEventListener("click", toggleAlerts);
+$("alert-time").addEventListener("input", updateSaveTime);
+$("save-time").addEventListener("click", async () => {
+	showMessage("");
+	try {
+		await saveAlertTime();
+	} catch (err) {
+		showMessage(err.message);
+	}
+});
 
 // A tab left open overnight would show yesterday's paces, so load them again
 // when someone comes back to it, unless they're editing.
