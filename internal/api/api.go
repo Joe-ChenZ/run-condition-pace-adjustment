@@ -21,11 +21,13 @@ import (
 type app struct {
 	pool   *pgxpool.Pool
 	client store.Forecaster
+	alerts Notifier
 }
 
-// Handler returns every route of the program.
-func Handler(pool *pgxpool.Pool, client store.Forecaster) http.Handler {
-	a := &app{pool: pool, client: client}
+// Handler returns every route of the program. Without alerts (nil), the routes
+// for them are left out.
+func Handler(pool *pgxpool.Pool, client store.Forecaster, alerts Notifier) http.Handler {
+	a := &app{pool: pool, client: client, alerts: alerts}
 	mux := http.NewServeMux()
 	mux.Handle("GET /", http.FileServerFS(web.Files())) // the web page
 	mux.HandleFunc("GET /cities", a.searchCities)
@@ -33,6 +35,11 @@ func Handler(pool *pgxpool.Pool, client store.Forecaster) http.Handler {
 	mux.HandleFunc("GET /profiles/{id}", a.getProfile)
 	mux.HandleFunc("DELETE /profiles/{id}", a.deleteProfile)
 	mux.HandleFunc("PUT /profiles/{id}", a.updateProfile)
+	if alerts != nil {
+		mux.HandleFunc("GET /push/key", a.pushKey)
+		mux.HandleFunc("POST /profiles/{id}/push", a.turnOnAlerts)
+		mux.HandleFunc("DELETE /profiles/{id}/push", a.turnOffAlerts)
+	}
 	return mux
 }
 

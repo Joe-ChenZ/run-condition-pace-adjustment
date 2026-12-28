@@ -44,9 +44,14 @@ func sendWith(
 	t *testing.T, db *pgxpool.Pool, client store.Forecaster, method, path, body string,
 ) *httptest.ResponseRecorder {
 	t.Helper()
+	return serve(t, Handler(db, client, nil), method, path, body)
+}
+
+func serve(t *testing.T, h http.Handler, method, path, body string) *httptest.ResponseRecorder {
+	t.Helper()
 	req := httptest.NewRequestWithContext(t.Context(), method, path, strings.NewReader(body))
 	rec := httptest.NewRecorder()
-	Handler(db, client).ServeHTTP(rec, req)
+	h.ServeHTTP(rec, req)
 	return rec
 }
 
