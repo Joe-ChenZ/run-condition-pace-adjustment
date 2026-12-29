@@ -8,6 +8,8 @@ import (
 	"fmt"
 	"log/slog"
 	"net/http"
+	"regexp"
+	"strconv"
 	"strings"
 	"time"
 
@@ -35,6 +37,7 @@ func Handler(pool *pgxpool.Pool, client store.Forecaster, alerts Notifier) http.
 		files.ServeHTTP(w, r)
 	})
 	mux.HandleFunc("GET /cities", a.searchCities)
+	mux.HandleFunc("GET /paces", a.getPaces)
 	mux.HandleFunc("POST /profiles", a.createProfile)
 	mux.HandleFunc("GET /profiles/{id}", a.getProfile)
 	mux.HandleFunc("DELETE /profiles/{id}", a.deleteProfile)
@@ -97,6 +100,12 @@ type profileResponse struct {
 	ForecastAt  *time.Time     `json:"forecast_at"` // null if there is no forecast yet
 	NotifyAt    string         `json:"notify_at"`
 	Timezone    string         `json:"timezone"` // the person's, not the city's
+}
+
+type pacesResponse struct {
+	City        string         `json:"city"`        // such as Houston, TX
+	ForecastAt  *time.Time     `json:"forecast_at"` // null if there is no forecast yet
+	Adjustments []adjustedPace `json:"adjustments"`
 }
 
 // adjustedPace is one target pace and what it becomes over the next 24 hours.
@@ -244,6 +253,108 @@ func (a *app) withAdjustments(ctx context.Context, p store.Profile) (profileResp
 		adjusted, err := adjust(secs, hours, loc)
 		if err != nil {
 			return profileResponse{}, err
+		}
+		resp.Adjustments = append(resp.Adjustments, adjusted)
+	}
+	return resp, nil
+}
+
+// getPaces returns the adjusted paces for the next 24 hours. The city and the
+// target paces are in the address, such as ?city=Houston,TX&paces=8:00,10:00,
+// so nothing is saved and anyone can share the link.
+func (a *app) getPaces(w http.ResponseWriter, r *http.Request) {
+	query := r.URL.Query()
+	targets, err := parsePaces(query.Get("paces"))
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusBadRequest)
+		return
+	}
+	city, ok := a.findCity(w, r, query.Get("city"))
+	if !ok {
+		return
+	}
+	a.ensureForecast(r.Context(), city.ID)
+
+	resp, err := a.adjustPaces(r.Context(), city.ID, targets)
+	if err != nil {
+		slog.Error("adjust paces", "error", err)
+		http.Error(w, "something went wrong", http.StatusInternalServerError)
+		return
+	}
+	w.Header().Set("Content-Type", "application/json")
+	if err := json.NewEncoder(w).Encode(resp); err != nil {
+		slog.Error("write response", "error", err)
+	}
+}
+
+// paceFormat is minutes and seconds, such as 8:30.
+var paceFormat = regexp.MustCompile(`^(\d{1,2}):([0-5]\d)$`)
+
+// parsePaces reads 1 to 5 paces per mile, such as "8:00,10:00", as seconds.
+// The errors are written for the user.
+func parsePaces(text string) ([]int, error) {
+	parts := strings.Split(text, ",")
+	if text == "" || len(parts) > 5 {
+		return nil, errors.New("use 1 to 5 paces, such as 8:00,10:00")
+	}
+	var paces []int
+	for _, part := range parts {
+		m := paceFormat.FindStringSubmatch(strings.TrimSpace(part))
+		if m == nil {
+			return nil, errors.New("write each pace as minutes and seconds, such as 8:30")
+		}
+		minutes, _ := strconv.Atoi(m[1]) // paceFormat only allows digits
+		seconds, _ := strconv.Atoi(m[2])
+		secs := minutes*60 + seconds
+		if secs < 180 || secs > 1800 {
+			return nil, errors.New("each pace must be between 3:00 and 30:00 per mile")
+		}
+		paces = append(paces, secs)
+	}
+	return paces, nil
+}
+
+// findCity returns a city by its name, such as "Houston, TX". If that fails, it
+// writes the error to the response and returns false.
+func (a *app) findCity(w http.ResponseWriter, r *http.Request, name string) (store.City, bool) {
+	city, err := store.FindCity(r.Context(), a.pool, name)
+	if errors.Is(err, store.ErrUnknownCity) {
+		http.Error(w, "unknown city", http.StatusBadRequest)
+		return store.City{}, false
+	}
+	if err != nil {
+		slog.Error("find city", "error", err)
+		http.Error(w, "something went wrong", http.StatusInternalServerError)
+		return store.City{}, false
+	}
+	return city, true
+}
+
+// adjustPaces adjusts each target pace for the next 24 hours in a city.
+func (a *app) adjustPaces(ctx context.Context, cityID int, targets []int) (pacesResponse, error) {
+	city, err := store.GetCity(ctx, a.pool, cityID) // again, because the forecast may be new
+	if err != nil {
+		return pacesResponse{}, err
+	}
+	loc, err := time.LoadLocation(city.Timezone)
+	if err != nil {
+		return pacesResponse{}, fmt.Errorf("time zone of %s: %w", city, err)
+	}
+	from := time.Now().Truncate(time.Hour)
+	hours, err := store.LoadForecasts(ctx, a.pool, cityID, from, from.Add(24*time.Hour))
+	if err != nil {
+		return pacesResponse{}, err
+	}
+
+	resp := pacesResponse{City: city.String()}
+	if city.ForecastAt != nil {
+		at := city.ForecastAt.In(loc) // in the city's time zone
+		resp.ForecastAt = &at
+	}
+	for _, secs := range targets {
+		adjusted, err := adjust(secs, hours, loc)
+		if err != nil {
+			return pacesResponse{}, err
 		}
 		resp.Adjustments = append(resp.Adjustments, adjusted)
 	}

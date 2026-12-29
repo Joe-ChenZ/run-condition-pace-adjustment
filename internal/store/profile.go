@@ -22,7 +22,6 @@ type Profile struct {
 }
 
 var ErrProfileNotFound = errors.New("profile not found")
-var ErrUnknownCity = errors.New("unknown city")
 
 // isForeignKeyViolation reports whether Postgres rejected an ID that isn't in
 // the table it points to, such as a city_id that isn't in cities.

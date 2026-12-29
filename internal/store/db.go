@@ -4,7 +4,9 @@ package store
 import (
 	"context"
 	_ "embed"
+	"errors"
 	"fmt"
+	"strings"
 	"time"
 
 	"github.com/jackc/pgx/v5"
@@ -70,6 +72,29 @@ func GetCity(ctx context.Context, pool *pgxpool.Pool, id int) (City, error) {
 		Scan(&c.ID, &c.Name, &c.State, &c.Lat, &c.Lon, &c.Timezone, &c.ForecastAt)
 	if err != nil {
 		return City{}, fmt.Errorf("get city %d: %w", id, err)
+	}
+	return c, nil
+}
+
+// ErrUnknownCity means that a city isn't in the list.
+var ErrUnknownCity = errors.New("unknown city")
+
+// FindCity returns the city with a name such as "Austin, TX", ignoring case.
+func FindCity(ctx context.Context, pool *pgxpool.Pool, text string) (City, error) {
+	name, state, _ := strings.Cut(text, ",")
+	rows, err := pool.Query(ctx, `
+		SELECT id, name, state, lat, lon, timezone, forecast_at FROM cities
+		WHERE lower(name) = lower($1) AND lower(state) = lower($2)`,
+		strings.TrimSpace(name), strings.TrimSpace(state))
+	if err != nil {
+		return City{}, fmt.Errorf("find city: %w", err)
+	}
+	c, err := pgx.CollectExactlyOneRow(rows, pgx.RowToStructByPos[City])
+	if errors.Is(err, pgx.ErrNoRows) {
+		return City{}, ErrUnknownCity
+	}
+	if err != nil {
+		return City{}, fmt.Errorf("find city: %w", err)
 	}
 	return c, nil
 }
