@@ -44,6 +44,16 @@ func TestBrowser(t *testing.T) {
 	paces, err = chromedp.Run(ctx, chromedp.Text("#pace-list"))
 	require.NoError(t, err)
 
+	// An iPhone's Home Screen icon opens the address that the page was loaded
+	// with, so changing the address afterwards isn't enough.
+	loadedWith := func() string {
+		address, err := chromedp.Run(ctx, chromedp.Evaluate[string](
+			`new URL(performance.getEntriesByType("navigation")[0].name).search`))
+		require.NoError(t, err)
+		return address
+	}
+	loadedFromForm := loadedWith()
+
 	err = chromedp.Do(ctx, chromedp.Reload(), chromedp.WaitVisible("#pace-list table"))
 	require.NoError(t, err)
 	afterReload, err = chromedp.Run(ctx, chromedp.Text("#pace-list"))
@@ -51,6 +61,8 @@ func TestBrowser(t *testing.T) {
 
 	assert.Contains(t, paces, "8:14–8:22")
 	assert.Equal(t, paces, afterReload)
+
+	assert.Equal(t, "?city=Austin,TX&paces=8:00", loadedFromForm)
 
 	// 4. The address has the settings. A friend's link shows the friend's, but
 	// the page still remembers your own.
@@ -66,6 +78,7 @@ func TestBrowser(t *testing.T) {
 	city, search := open("/")
 	assert.Equal(t, "Austin, TX", city)
 	assert.Equal(t, "?city=Austin,TX&paces=8:00", search)
+	assert.Equal(t, search, loadedWith())
 
 	city, search = open("/?city=houston,tx&paces=10:00")
 	assert.Equal(t, "Houston, TX", city)

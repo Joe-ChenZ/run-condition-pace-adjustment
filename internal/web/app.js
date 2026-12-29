@@ -156,13 +156,15 @@ async function getPaces(link) {
 	return res.json();
 }
 
+// openedFromIcon is true if the page was opened from the Home Screen.
+const openedFromIcon = navigator.standalone || matchMedia("(display-mode: standalone)").matches;
+
 // firstLink returns the settings to start with, or "" for a new visitor.
 function firstLink() {
 	const inAddress = new URLSearchParams(location.search).has("city") ? location.search : "";
 	// A Home Screen icon always opens the address it was made with, even after
 	// someone changed their paces, so there the remembered ones are newer.
-	const fromIcon = navigator.standalone || matchMedia("(display-mode: standalone)").matches;
-	return fromIcon ? savedLink.get() || inAddress : inAddress || savedLink.get();
+	return openedFromIcon ? savedLink.get() || inAddress : inAddress || savedLink.get();
 }
 
 // start shows the paces for the first link, or the empty form if there is none.
@@ -173,6 +175,10 @@ async function start() {
 		return;
 	}
 	$("loading").hidden = false;
+	if (link !== location.search && !openedFromIcon) {
+		location.replace(link); // not only history.replaceState: see save
+		return;
+	}
 	try {
 		showPaces(await getPaces(link));
 	} catch (err) {
@@ -515,12 +521,20 @@ async function save(event) {
 	showMessage("");
 	try {
 		const link = linkFor(readForm());
-		showPaces(await getPaces(link));
+		const paces = await getPaces(link);
 		savedLink.set(link);
 
-		// Someone who moves to another city wants the alerts to move along.
 		const alert = savedAlert.get();
-		if (alert && alert.city !== shown.city && await alertsOn()) {
+		const moveAlert = alert && alert.city !== paces.city && await alertsOn();
+		if (!moveAlert && !openedFromIcon) {
+			// Really open the link, because on an iPhone, Add to Home Screen uses
+			// the address that the page was loaded with.
+			location.assign(link);
+			return;
+		}
+		showPaces(paces);
+		// Someone who moves to another city wants the alerts to move along.
+		if (moveAlert) {
 			await runAlertAction($("save-alert"), () => changeAlert({ ...alert, city: shown.city }));
 		}
 	} catch (err) {

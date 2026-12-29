@@ -127,7 +127,7 @@ Keep the private key secret. With new keys, everyone has to turn alerts on again
 
 Browsers only allow push on HTTPS or `localhost`. On an iPhone, the page also has to be added to the Home Screen and opened from there.
 
-An icon on the Home Screen always opens the link it was made with. After a change, the page opened from the icon shows the newer settings that the browser remembers. For that, `manifest.json` must not have a `start_url`: the icon would open that page instead of the link.
+An icon on the Home Screen always opens the link it was made with. After a change, the page opened from the icon shows the newer settings that the browser remembers. For that, `manifest.json` must not have a `start_url`: the icon would open that page instead of the link. An iPhone uses the address that the page was loaded with, so after someone fills in the form, the page really opens the link instead of only changing the address.
 
 ## API
 
