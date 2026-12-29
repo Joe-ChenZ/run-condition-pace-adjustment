@@ -100,7 +100,7 @@ func TestSend(t *testing.T) {
 				require.ErrorContains(t, err, tt.wantErr)
 			}
 			assert.Contains(t, got.Get("Authorization"), client.PublicKey())
-			assert.Equal(t, "3600", got.Get("TTL"))
+			assert.Equal(t, "43200", got.Get("TTL"))
 		})
 	}
 }

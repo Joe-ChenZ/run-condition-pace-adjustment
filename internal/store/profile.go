@@ -5,6 +5,7 @@ import (
 	"crypto/rand"
 	"errors"
 	"fmt"
+	"time"
 
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgconn"
@@ -124,5 +125,15 @@ func UpdateNotificationTime(
 	if result.RowsAffected() == 0 {
 		return ErrProfileNotFound
 	}
+	return nil
+}
+
+func SetNextNotify(ctx context.Context, pool *pgxpool.Pool, profileID string, nextNotifyAt time.Time) error {
+	query := `UPDATE profiles SET next_notify_at = $1 WHERE id = $2`
+	_, err := pool.Exec(ctx, query, nextNotifyAt, profileID)
+	if err != nil {
+		return fmt.Errorf("update next_notify_at: %w", err)
+	}
+
 	return nil
 }

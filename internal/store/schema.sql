@@ -10,6 +10,9 @@ CREATE TABLE IF NOT EXISTS cities (
 	UNIQUE (name, state)
 );
 
+-- When the forecast was last fetched. Empty if it never was.
+ALTER TABLE cities ADD COLUMN IF NOT EXISTS forecast_at TIMESTAMPTZ;
+
 CREATE TABLE IF NOT EXISTS hourly_forecasts (
 	city_id     INTEGER NOT NULL REFERENCES cities(id),
 	start_time  TIMESTAMPTZ NOT NULL,
@@ -27,6 +30,12 @@ CREATE TABLE IF NOT EXISTS profiles (
 	paces_secs    INTEGER[] NOT NULL -- target paces, seconds per mile
 );
 
+-- The person's own time zone, for notify_at. Empty means the city's.
+ALTER TABLE profiles ADD COLUMN IF NOT EXISTS timezone TEXT;
+
+ALTER TABLE profiles ADD COLUMN IF NOT EXISTS next_notify_at TIMESTAMPTZ; -- empty: no alert planned
+CREATE INDEX IF NOT EXISTS profiles_next_notify_at ON profiles (next_notify_at);
+
 -- For finding the cities in use without reading every profile.
 CREATE INDEX IF NOT EXISTS profiles_city_id ON profiles (city_id);
 
@@ -38,9 +47,8 @@ CREATE TABLE IF NOT EXISTS push_subscriptions (
 	auth       TEXT NOT NULL
 );
 
+CREATE INDEX IF NOT EXISTS push_subscriptions_profile_id ON push_subscriptions (profile_id);
 
--- When the forecast was last fetched. Empty if it never was.
-ALTER TABLE cities ADD COLUMN IF NOT EXISTS forecast_at TIMESTAMPTZ;
 
--- The person's own time zone, for notify_at. Empty means the city's.
-ALTER TABLE profiles ADD COLUMN IF NOT EXISTS timezone TEXT;
+
+
