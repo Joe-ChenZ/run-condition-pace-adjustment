@@ -175,13 +175,17 @@ func (a *app) createProfile(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
-// ensureForecast gets the forecast for a city that was just picked, if it isn't
-// saved yet. A failure is only logged: the profile is already saved, and the
+// ensureForecast gets the forecast for a city that was just picked, if the saved
+// one is missing or old. A failure is only logged: the profile is already saved, and the
 // hourly job tries again.
 func (a *app) ensureForecast(ctx context.Context, cityID int) {
 	ctx, cancel := context.WithTimeout(ctx, 5*time.Second) // the user is waiting
 	defer cancel()
-	if err := store.EnsureForecast(ctx, a.pool, a.client, cityID); err != nil {
+	city, err := store.GetCity(ctx, a.pool, cityID)
+	if err == nil {
+		err = store.EnsureForecast(ctx, a.pool, a.client, city)
+	}
+	if err != nil {
 		slog.Error("ensure forecast", "error", err)
 	}
 }

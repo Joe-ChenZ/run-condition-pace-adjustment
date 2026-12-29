@@ -38,26 +38,16 @@ func UpdateForecasts(ctx context.Context, pool *pgxpool.Pool, client Forecaster)
 	return errors.Join(errs...)
 }
 
-// EnsureForecast fetches a city's forecast, unless the next 24 hours are
-// already saved. It's for a city that was just picked, so its paces don't have
-// to wait for the next UpdateForecasts.
-func EnsureForecast(ctx context.Context, pool *pgxpool.Pool, client Forecaster, cityID int) error {
-	// Hours are saved in order without gaps, so having the last one is enough.
-	lastHour := time.Now().Truncate(time.Hour).Add(23 * time.Hour)
-	var saved bool
-	err := pool.QueryRow(ctx, `
-		SELECT EXISTS (SELECT 1 FROM hourly_forecasts WHERE city_id = $1 AND start_time = $2)`,
-		cityID, lastHour).Scan(&saved)
-	if err != nil {
-		return fmt.Errorf("check forecast for city %d: %w", cityID, err)
-	}
-	if saved {
-		return nil
-	}
+// maxForecastAge is a bit more than the hour between two UpdateForecasts, so
+// a city that's updated anyway isn't fetched twice.
+const maxForecastAge = 70 * time.Minute
 
-	c, err := GetCity(ctx, pool, cityID)
-	if err != nil {
-		return err
+// EnsureForecast fetches a city's forecast, unless the saved one is new enough.
+// UpdateForecasts only updates cities with profiles, so the others are fetched
+// when someone looks at them.
+func EnsureForecast(ctx context.Context, pool *pgxpool.Pool, client Forecaster, c City) error {
+	if c.ForecastAt != nil && time.Since(*c.ForecastAt) < maxForecastAge {
+		return nil
 	}
 	return updateCity(ctx, pool, client, c)
 }
