@@ -3,6 +3,7 @@ package store
 import (
 	"context"
 	"errors"
+	"fmt"
 	"testing"
 	"time"
 
@@ -30,13 +31,12 @@ func (f fakeForecaster) GetForecast(
 	return testHours(78), nil
 }
 
-// addProfiles adds one profile in each city, because only cities with a
-// profile get a forecast.
-func addProfiles(t *testing.T, db *pgxpool.Pool, cityIDs ...int) {
+// addAlerts adds one alert for each city, because only cities with an alert are
+// updated every hour.
+func addAlerts(t *testing.T, db *pgxpool.Pool, cityIDs ...int) {
 	t.Helper()
-	for _, id := range cityIDs {
-		_, err := CreateProfile(t.Context(), db, id, "06:00", []int{480})
-		require.NoError(t, err)
+	for i, id := range cityIDs {
+		require.NoError(t, SaveAlert(t.Context(), db, testAlert(fmt.Sprint("phone ", i), id), fakeTime))
 	}
 }
 
@@ -53,20 +53,20 @@ func updatedCities(t *testing.T, db *pgxpool.Pool) []string {
 
 func TestUpdateForecasts(t *testing.T) {
 	tests := []struct {
-		name     string
-		profiles []int // the city of each profile
-		want     []string
+		name   string
+		alerts []int // the city of each alert
+		want   []string
 	}{
-		{"no profiles", nil, []string{}},
-		{"skips a city without a profile", []int{2}, []string{"Austin"}},
-		{"two profiles in one city", []int{1, 1}, []string{"Houston"}},
-		{"every city has a profile", []int{1, 2}, []string{"Houston", "Austin"}},
+		{"no alerts", nil, []string{}},
+		{"skips a city without an alert", []int{2}, []string{"Austin"}},
+		{"two alerts in one city", []int{1, 1}, []string{"Houston"}},
+		{"every city has an alert", []int{1, 2}, []string{"Houston", "Austin"}},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			db := testDB(t)
-			addProfiles(t, db, tt.profiles...)
+			addAlerts(t, db, tt.alerts...)
 			require.NoError(t, UpdateForecasts(t.Context(), db, fakeForecaster{}))
 			assert.Equal(t, tt.want, updatedCities(t, db))
 		})
@@ -100,7 +100,7 @@ func TestUpdateForecastsOneCityFails(t *testing.T) {
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			db := testDB(t)
-			addProfiles(t, db, 1, 2)
+			addAlerts(t, db, 1, 2)
 			_, err := db.Exec(t.Context(), tt.breakDB)
 			require.NoError(t, err)
 

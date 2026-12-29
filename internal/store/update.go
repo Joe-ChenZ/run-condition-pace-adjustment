@@ -18,8 +18,8 @@ type Forecaster interface {
 	GetForecast(ctx context.Context, lat, lon float64) ([]pace.ForecastHour, error)
 }
 
-// UpdateForecasts fetches and saves the forecast for every city that has a
-// profile. If one city fails, the others are still updated.
+// UpdateForecasts fetches and saves the forecast for every city that has an
+// alert. If one city fails, the others are still updated.
 func UpdateForecasts(ctx context.Context, pool *pgxpool.Pool, client Forecaster) error {
 	ctx, cancel := context.WithTimeout(ctx, 30*time.Second)
 	defer cancel()
@@ -43,7 +43,7 @@ func UpdateForecasts(ctx context.Context, pool *pgxpool.Pool, client Forecaster)
 const maxForecastAge = 70 * time.Minute
 
 // EnsureForecast fetches a city's forecast, unless the saved one is new enough.
-// UpdateForecasts only updates cities with profiles, so the others are fetched
+// UpdateForecasts only updates cities with alerts, so the others are fetched
 // when someone looks at them.
 func EnsureForecast(ctx context.Context, pool *pgxpool.Pool, client Forecaster, c City) error {
 	if c.ForecastAt != nil && time.Since(*c.ForecastAt) < maxForecastAge {

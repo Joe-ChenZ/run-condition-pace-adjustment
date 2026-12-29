@@ -45,8 +45,9 @@ func Handler(pool *pgxpool.Pool, client store.Forecaster, alerts Notifier) http.
 	mux.HandleFunc("PUT /profiles/{id}/notify", a.updateNotificationTime)
 	if alerts != nil {
 		mux.HandleFunc("GET /push/key", a.pushKey)
-		mux.HandleFunc("POST /profiles/{id}/push", a.turnOnAlerts)
-		mux.HandleFunc("DELETE /profiles/{id}/push", a.turnOffAlerts)
+		mux.HandleFunc("POST /alerts", a.turnOnAlerts)
+		mux.HandleFunc("PUT /alerts", a.changeAlerts)
+		mux.HandleFunc("DELETE /alerts", a.turnOffAlerts)
 	}
 	return mux
 }
@@ -125,7 +126,6 @@ type paceBlock struct {
 }
 
 type cityResponse struct {
-	ID    int    `json:"id"`
 	Name  string `json:"name"`
 	State string `json:"state"`
 }
@@ -145,7 +145,7 @@ func (a *app) searchCities(w http.ResponseWriter, r *http.Request) {
 
 	resp := []cityResponse{} // [] and not null in the JSON
 	for _, c := range cities {
-		resp = append(resp, cityResponse{c.ID, c.Name, c.State})
+		resp = append(resp, cityResponse{c.Name, c.State})
 	}
 	w.Header().Set("Content-Type", "application/json")
 	if err := json.NewEncoder(w).Encode(resp); err != nil {

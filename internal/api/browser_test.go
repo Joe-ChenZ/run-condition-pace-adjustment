@@ -51,4 +51,26 @@ func TestBrowser(t *testing.T) {
 
 	assert.Contains(t, paces, "8:14–8:22")
 	assert.Equal(t, paces, afterReload)
+
+	// 4. The address has the settings. A friend's link shows the friend's, but
+	// the page still remembers your own.
+	open := func(path string) (city, search string) {
+		require.NoError(t, chromedp.Do(ctx,
+			chromedp.Navigate(server.URL+path), chromedp.WaitVisible("#pace-list table")))
+		city, err := chromedp.Run(ctx, chromedp.Text("#city-name"))
+		require.NoError(t, err)
+		search, err = chromedp.Run(ctx, chromedp.Evaluate[string]("location.search"))
+		require.NoError(t, err)
+		return city, search
+	}
+	city, search := open("/")
+	assert.Equal(t, "Austin, TX", city)
+	assert.Equal(t, "?city=Austin,TX&paces=8:00", search)
+
+	city, search = open("/?city=houston,tx&paces=10:00")
+	assert.Equal(t, "Houston, TX", city)
+	assert.Equal(t, "?city=Houston,TX&paces=10:00", search)
+
+	city, _ = open("/")
+	assert.Equal(t, "Austin, TX", city)
 }

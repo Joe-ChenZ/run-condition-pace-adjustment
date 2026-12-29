@@ -53,11 +53,11 @@ func (c City) String() string {
 	return c.Name + ", " + c.State
 }
 
-// citiesInUse returns the cities that at least one profile uses.
+// citiesInUse returns the cities that at least one alert is for.
 func citiesInUse(ctx context.Context, pool *pgxpool.Pool) ([]City, error) {
 	rows, err := pool.Query(ctx, `
 		SELECT id, name, state, lat, lon, timezone, forecast_at FROM cities
-		WHERE id IN (SELECT city_id FROM profiles)
+		WHERE id IN (SELECT city_id FROM alerts)
 		ORDER BY id`)
 	if err != nil {
 		return nil, fmt.Errorf("query cities: %w", err)

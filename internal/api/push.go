@@ -8,6 +8,7 @@ import (
 	"net/http"
 	"time"
 
+	"github.com/Joe-ChenZ/run-condition-pace-adjustment/internal/alerts"
 	"github.com/Joe-ChenZ/run-condition-pace-adjustment/internal/push"
 	"github.com/Joe-ChenZ/run-condition-pace-adjustment/internal/store"
 )
@@ -26,38 +27,96 @@ func (a *app) pushKey(w http.ResponseWriter, _ *http.Request) {
 	}
 }
 
-// turnOnAlerts sends a test alert to a browser, and saves the browser if that
-// worked. The body is the subscription, as the browser writes it.
-func (a *app) turnOnAlerts(w http.ResponseWriter, r *http.Request) {
-	var sub push.Subscription
+// alertRequest is what a browser's alert is for, and when it's sent.
+type alertRequest struct {
+	City     string `json:"city"`      // such as Houston, TX
+	NotifyAt string `json:"notify_at"` // such as 06:00
+	Timezone string `json:"timezone"`  // the person's, such as America/Chicago
+}
+
+// newAlert checks a request and returns the alert to save, with the time it's
+// due first. If something is wrong, it writes the error to the response and
+// returns false.
+func (a *app) newAlert(
+	w http.ResponseWriter, r *http.Request, req alertRequest, sub push.Subscription,
+) (store.Alert, time.Time, bool) {
+	next, err := alerts.NextNotify(time.Now(), req.NotifyAt, req.Timezone)
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusBadRequest)
+		return store.Alert{}, time.Time{}, false
+	}
+	city, ok := a.findCity(w, r, req.City)
+	if !ok {
+		return store.Alert{}, time.Time{}, false
+	}
+	alert := store.Alert{Subscription: sub, CityID: city.ID, NotifyAt: req.NotifyAt, Timezone: req.Timezone}
+	return alert, next, true
+}
+
+// readJSON reads the body into v. If it isn't JSON, it writes the error to the
+// response and returns false.
+func readJSON(w http.ResponseWriter, r *http.Request, v any) bool {
 	body := http.MaxBytesReader(w, r.Body, 10_000) // at most 10 KB
-	if err := json.NewDecoder(body).Decode(&sub); err != nil {
+	if err := json.NewDecoder(body).Decode(v); err != nil {
 		http.Error(w, "invalid JSON", http.StatusBadRequest)
+		return false
+	}
+	return true
+}
+
+// turnOnAlerts sends a test alert to a browser, and saves the browser if that
+// worked.
+func (a *app) turnOnAlerts(w http.ResponseWriter, r *http.Request) {
+	var req struct {
+		alertRequest
+		Subscription push.Subscription `json:"subscription"` // as the browser writes it
+	}
+	if !readJSON(w, r, &req) {
 		return
 	}
-	if err := push.Validate(sub); err != nil {
+	if err := push.Validate(req.Subscription); err != nil {
 		http.Error(w, err.Error(), http.StatusBadRequest)
 		return
 	}
-
-	p, err := store.GetProfile(r.Context(), a.pool, r.PathValue("id"))
-	if errors.Is(err, store.ErrProfileNotFound) {
-		http.Error(w, "profile not found", http.StatusNotFound)
-		return
-	}
-	if err != nil {
-		slog.Error("get profile", "error", err)
-		http.Error(w, "something went wrong", http.StatusInternalServerError)
+	alert, next, ok := a.newAlert(w, r, req.alertRequest, req.Subscription)
+	if !ok {
 		return
 	}
 
-	if err := sendTestAlert(r.Context(), a.alerts, sub, time.Second); err != nil {
+	if err := sendTestAlert(r.Context(), a.alerts, req.Subscription, time.Second); err != nil {
 		slog.Error("send test alert", "error", err)
 		http.Error(w, "The test alert couldn't be sent. Try again later.", http.StatusBadGateway)
 		return
 	}
-	if err := store.SavePushSubscription(r.Context(), a.pool, p.ID, sub); err != nil {
+	if err := store.SaveAlert(r.Context(), a.pool, alert, next); err != nil {
 		slog.Error("turn on alerts", "error", err)
+		http.Error(w, "something went wrong", http.StatusInternalServerError)
+		return
+	}
+	w.WriteHeader(http.StatusOK)
+}
+
+// changeAlerts changes the city and time for a browser that has alerts on. The
+// endpoint is private to that browser, so it also shows who is asking.
+func (a *app) changeAlerts(w http.ResponseWriter, r *http.Request) {
+	var req struct {
+		alertRequest
+		Endpoint string `json:"endpoint"`
+	}
+	if !readJSON(w, r, &req) {
+		return
+	}
+	alert, next, ok := a.newAlert(w, r, req.alertRequest, push.Subscription{Endpoint: req.Endpoint})
+	if !ok {
+		return
+	}
+	err := store.UpdateAlert(r.Context(), a.pool, alert, next)
+	if errors.Is(err, store.ErrAlertNotFound) {
+		http.Error(w, "alerts are off for this browser", http.StatusNotFound)
+		return
+	}
+	if err != nil {
+		slog.Error("change alerts", "error", err)
 		http.Error(w, "something went wrong", http.StatusInternalServerError)
 		return
 	}
@@ -68,7 +127,7 @@ func (a *app) turnOnAlerts(w http.ResponseWriter, r *http.Request) {
 // activate a new subscription and says it's gone until then.
 func sendTestAlert(
 	ctx context.Context,
-	alerts Notifier,
+	notifier Notifier,
 	sub push.Subscription,
 	wait time.Duration,
 ) error {
@@ -76,14 +135,14 @@ func sendTestAlert(
 		Title: "Alerts are on",
 		Body:  "This is a test. Heat alerts will look like this.",
 	}
-	err := alerts.Send(ctx, sub, test)
+	err := notifier.Send(ctx, sub, test)
 	for try := 2; try <= 4 && errors.Is(err, push.ErrGone); try++ {
 		select {
 		case <-time.After(wait):
 		case <-ctx.Done(): // the person closed the page
 			return ctx.Err()
 		}
-		err = alerts.Send(ctx, sub, test)
+		err = notifier.Send(ctx, sub, test)
 	}
 	return err
 }
@@ -92,12 +151,10 @@ func (a *app) turnOffAlerts(w http.ResponseWriter, r *http.Request) {
 	var req struct {
 		Endpoint string `json:"endpoint"`
 	}
-	body := http.MaxBytesReader(w, r.Body, 10_000) // at most 10 KB
-	if err := json.NewDecoder(body).Decode(&req); err != nil {
-		http.Error(w, "invalid JSON", http.StatusBadRequest)
+	if !readJSON(w, r, &req) {
 		return
 	}
-	if err := store.DeletePushSubscription(r.Context(), a.pool, r.PathValue("id"), req.Endpoint); err != nil {
+	if err := store.DeleteAlert(r.Context(), a.pool, req.Endpoint); err != nil {
 		slog.Error("turn off alerts", "error", err)
 		http.Error(w, "something went wrong", http.StatusInternalServerError)
 		return

@@ -173,12 +173,12 @@ func TestSearchCities(t *testing.T) {
 		wantStatus int
 		wantBody   string
 	}{
-		{"match", "/cities?q=aus", http.StatusOK, `[{"id":2,"name":"Austin","state":"TX"}]`},
+		{"match", "/cities?q=aus", http.StatusOK, `[{"name":"Austin","state":"TX"}]`},
 		{
 			"with the state",
 			"/cities?q=Austin,%20TX",
 			http.StatusOK,
-			`[{"id":2,"name":"Austin","state":"TX"}]`,
+			`[{"name":"Austin","state":"TX"}]`,
 		},
 		{"no match", "/cities?q=zzz", http.StatusOK, `[]`},
 		{"missing", "/cities", http.StatusBadRequest, "q is missing"},
@@ -332,7 +332,9 @@ func TestGetProfile(t *testing.T) {
 	require.NoError(t, err)
 
 	now := time.Now().Truncate(time.Hour)
-	require.NoError(t, store.UpdateForecasts(t.Context(), db, fakeForecast{
+	houston, err := store.GetCity(t.Context(), db, 1)
+	require.NoError(t, err)
+	require.NoError(t, store.EnsureForecast(t.Context(), db, fakeForecast{
 		{
 			Start:      now.Add(-time.Hour),
 			Conditions: pace.Conditions{TempF: 50, DewPointF: 40},
@@ -344,7 +346,7 @@ func TestGetProfile(t *testing.T) {
 			Start:      now.Add(24 * time.Hour),
 			Conditions: pace.Conditions{TempF: 50, DewPointF: 40},
 		}, // too far ahead
-	}))
+	}, houston))
 
 	rec := send(t, db, "GET", "/profiles/"+p.ID, "")
 	require.Equal(t, http.StatusOK, rec.Code)
@@ -362,11 +364,11 @@ func TestGetProfile(t *testing.T) {
 	blocks := resp.Adjustments[0].Blocks
 	require.Len(t, blocks, 2)
 	assert.WithinDuration(t, now, blocks[0].Start, 0)
-	houston, err := time.LoadLocation("America/Chicago")
+	chicago, err := time.LoadLocation("America/Chicago")
 	require.NoError(t, err)
 	assert.Equal(
 		t,
-		now.In(houston).Format(time.RFC3339),
+		now.In(chicago).Format(time.RFC3339),
 		blocks[0].Start.Format(time.RFC3339),
 	) // in Houston's time
 	assert.WithinDuration(t, now.Add(time.Hour), blocks[0].End, 0)

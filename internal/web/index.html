@@ -16,6 +16,7 @@
 		<h1>Heat-adjusted running paces</h1>
 
 		<p id="message" role="alert" hidden></p>
+		<p id="loading" class="hint" hidden>Loading…</p>
 
 		<!-- app.js shows either the paces or the form. -->
 		<section id="paces-view" hidden>
@@ -31,18 +32,17 @@
 					<label for="alert-time">Alert time <span id="alert-zone" class="hint"></span></label>
 					<div class="actions">
 						<input type="time" id="alert-time">
-						<button type="button" id="save-time" class="quiet"></button>
+						<button type="button" id="save-alert" class="quiet"></button>
 					</div>
 				</div>
 				<button type="button" id="alerts-button" class="quiet"></button>
 			</div>
 			<div class="actions">
 				<button type="button" id="edit">Edit</button>
-				<button type="button" id="delete" class="quiet">Delete</button>
 			</div>
 		</section>
 
-		<form id="profile-form" hidden>
+		<form id="paces-form" hidden>
 			<p>See how much to slow down for the heat and humidity over the next 24 hours.</p>
 
 			<label for="city">City</label>
