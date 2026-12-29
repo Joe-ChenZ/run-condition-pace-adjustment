@@ -71,3 +71,11 @@ func TestNeedsAlert(t *testing.T) {
 		})
 	}
 }
+
+func TestAnyWarm(t *testing.T) {
+	cool := ForecastHour{Conditions: Conditions{TempF: 60, DewPointF: 60}} // exactly at the limit
+	warm := ForecastHour{Conditions: Conditions{TempF: 61, DewPointF: 60}}
+	assert.False(t, AnyWarm(nil))
+	assert.False(t, AnyWarm([]ForecastHour{cool, cool}))
+	assert.True(t, AnyWarm([]ForecastHour{cool, warm, cool}))
+}
