@@ -33,6 +33,9 @@ CREATE TABLE IF NOT EXISTS profiles (
 -- The person's own time zone, for notify_at. Empty means the city's.
 ALTER TABLE profiles ADD COLUMN IF NOT EXISTS timezone TEXT;
 
+ALTER TABLE profiles ADD COLUMN IF NOT EXISTS next_notify_at TIMESTAMPTZ; -- empty: no alert planned
+CREATE INDEX IF NOT EXISTS profiles_next_notify_at ON profiles (next_notify_at);
+
 -- For finding the cities in use without reading every profile.
 CREATE INDEX IF NOT EXISTS profiles_city_id ON profiles (city_id);
 
