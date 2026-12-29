@@ -80,7 +80,7 @@ func (c *Client) Send(ctx context.Context, s Subscription, m Message) error {
 	resp, err := webpush.SendNotificationWithContext(ctx, body, &s, &webpush.Options{
 		HTTPClient:      c.http,
 		Subscriber:      c.subject,
-		TTL:             3600, // seconds to keep trying if the phone is offline
+		TTL:             12 * 3600, // 12 hours to keep trying if the phone is offline
 		Urgency:         webpush.UrgencyHigh,
 		VAPIDPublicKey:  c.publicKey,
 		VAPIDPrivateKey: c.privateKey,
