@@ -3,6 +3,7 @@ package pace
 
 import (
 	"fmt"
+	"slices"
 	"time"
 )
 
@@ -29,6 +30,11 @@ func (c Conditions) heatSum() float64 {
 // needsAlert reports whether the heat slows people down enough to mention it.
 func needsAlert(c Conditions) bool {
 	return c.heatSum() > alertAbove
+}
+
+// AnyWarm reports whether any hour is warm enough for an alert.
+func AnyWarm(hours []ForecastHour) bool {
+	return slices.ContainsFunc(hours, func(h ForecastHour) bool { return needsAlert(h.Conditions) })
 }
 
 func adjustPace(base Range, condition Conditions) (Range, error) {
