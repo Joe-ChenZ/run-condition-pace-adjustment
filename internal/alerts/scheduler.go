@@ -57,8 +57,10 @@ func sendDue(ctx context.Context, pool *pgxpool.Pool, sender Sender) error {
 
 	for _, due := range dues {
 		if err := sendTo(ctx, pool, sender, due, subs[due.ProfileID]); err != nil {
-			slog.Error("send alert", "error", err) // go on with the next person
+			slog.Error("send alert", "error", err)
+			continue // not planned, so this person is due again in 5 minutes
 		}
+
 		if err := planNext(ctx, pool, due); err != nil {
 			slog.Error("plan next alert", "error", err)
 		}
