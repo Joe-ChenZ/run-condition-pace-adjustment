@@ -233,11 +233,19 @@ Branch names are `type/short-description`, in lowercase with hyphens, such as `f
 
 ### 4. Notifications
 
-- [ ] Let people choose the notification time (every profile gets 6 AM for now)
-- [ ] Check every minute whose notification time has come, in their city's time zone
 - [x] Turn on web push alerts from the page, with a test alert
-- [ ] Send an alert only when it's warm, at most once a day per profile
-- [ ] Forget browsers that the push service says are gone
+- [x] Let people choose the notification time, in their own time zone
+
+Next, the daily alert, in three commits:
+
+- [ ] **Plan it.** Add `next_notify_at TIMESTAMPTZ` to `profiles`, and a `nextNotify(now, hour, minute, loc)` function with a table test: later today, already passed today, and the days the clocks change. Set it when someone saves their time.
+- [ ] **Find who is due.** Query the profiles with `next_notify_at <= now()` and their subscriptions, and move a profile on to its next time.
+- [ ] **Send it.** Every minute, for each profile that's due: send if any of the next 24 hours is above the limit, skip it if the forecast is too old, and plan the next day either way. Forget browsers that the push service says are gone. Then update the text on the page that says the daily alert isn't ready.
+
+Small things left over:
+
+- [ ] Test `UpdateNotificationTime` in `internal/store`: other profiles don't change, unknown profile, database error
+- [ ] Drop `last_notified`, which `next_notify_at` replaces
 
 ### 5. Web page
 
