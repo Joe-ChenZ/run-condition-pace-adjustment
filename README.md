@@ -77,6 +77,33 @@ To look at the saved forecasts:
 docker compose exec db psql -U postgres heatpace -c "SELECT * FROM hourly_forecasts LIMIT 5"
 ```
 
+## Tools
+
+None of these are needed to run the server, but they help while working on it.
+
+| Tool | What it's for | Install |
+|---|---|---|
+| [direnv](https://direnv.net) | loads `.env` when you enter the folder | `sudo apt install direnv`, then [hook it into your shell](https://direnv.net/docs/hook.html) |
+| [air](https://github.com/air-verse/air) | restarts the server when you save a `.go` file | `go install github.com/air-verse/air@latest` |
+| [golangci-lint](https://golangci-lint.run) | finds mistakes and formats the code | `go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.16.0` |
+
+**air:** run `air` instead of `go run .`. If a change doesn't show up, scroll up and look for a build error, because it keeps running the last version that worked. After changing `schema.sql` or `cities.csv`, stop it with Ctrl+C and start it again.
+
+**golangci-lint:** the rules are in `.golangci.yml`, such as at most 120 characters per line.
+
+```sh
+golangci-lint run   # reports problems
+golangci-lint fmt   # fixes the formatting
+```
+
+**Commit hook:** runs golangci-lint before each commit and fixes what it can. If it fixed something, it stops the commit, so you can check the change, `git add` it, and commit again. Turn it on once:
+
+```sh
+git config core.hooksPath .githooks
+```
+
+**Logs** show where each line was written, such as `source=internal/api/api.go:176`. In VS Code's terminal, Ctrl+click opens it. That's where the error was logged. To find where it started, search the code for the first words of its text, such as `get city`.
+
 ## Web page
 
 The page is plain HTML, CSS and JavaScript in `internal/web`, with no build step. The files are built into the program.
@@ -105,12 +132,13 @@ Browsers only allow push on HTTPS or `localhost`. On an iPhone, the page also ha
 | `POST /profiles` | creates a profile | 201 and the new ID |
 | `GET /profiles/{id}` | returns the profile and its adjusted paces | 200 and the profile |
 | `PUT /profiles/{id}` | replaces the city and all the paces | 200, no body |
+| `PUT /profiles/{id}/notify` | sets the notification time; the body is `{"notify_at": "20:00", "timezone": "America/Chicago"}` | 200, no body |
 | `DELETE /profiles/{id}` | deletes the profile | 200, no body |
 | `GET /push/key` | returns the public key for push subscriptions | 200 and `{"key": ...}` |
 | `POST /profiles/{id}/push` | turns on alerts for a browser and sends a test alert; the body is its `PushSubscription` | 200, no body |
 | `DELETE /profiles/{id}/push` | turns them off; the body is `{"endpoint": ...}` | 200, no body |
 
-`POST` and `PUT` take the same body. Both fields are required:
+`POST /profiles` and `PUT /profiles/{id}` take the same body. Both fields are required:
 
 ```json
 {"city_id": 1, "paces_secs": [480, 540]}
@@ -177,11 +205,7 @@ go tool cover -func=coverage.out | tail -1
 go tool cover -html=coverage.out
 ```
 
-CI runs the tests against its own Postgres and fails if total coverage is below 70%. It also checks formatting and lint. To run those two checks before each commit, with [golangci-lint](https://golangci-lint.run) installed:
-
-```sh
-git config core.hooksPath .githooks
-```
+CI runs the tests against its own Postgres and fails if total coverage is below 70%. It also runs golangci-lint. To run that before each commit, turn on the commit hook: see [Tools](#tools).
 
 ## Branches
 
