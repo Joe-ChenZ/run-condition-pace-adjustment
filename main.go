@@ -8,6 +8,9 @@ import (
 	"net/http"
 	"os"
 	"os/signal"
+	"path/filepath"
+	"runtime"
+	"strings"
 	"syscall"
 	"time"
 
@@ -63,8 +66,24 @@ func newNotifier(httpClient *http.Client) api.Notifier {
 	return push.NewClient(public, private, subject, httpClient)
 }
 
+// setUpLogs adds the file and line to each log line, such as
+// source=internal/api/api.go:176.
+func setUpLogs() {
+	_, thisFile, _, _ := runtime.Caller(0) // the full path of main.go
+	root := filepath.Dir(thisFile) + "/"
+
+	shorten := func(_ []string, a slog.Attr) slog.Attr {
+		if src, ok := a.Value.Any().(*slog.Source); ok {
+			src.File = strings.TrimPrefix(src.File, root)
+		}
+		return a
+	}
+	options := &slog.HandlerOptions{AddSource: true, ReplaceAttr: shorten}
+	slog.SetDefault(slog.New(slog.NewTextHandler(os.Stderr, options)))
+}
+
 func main() {
-	slog.SetDefault(slog.New(slog.NewTextHandler(os.Stderr, &slog.HandlerOptions{AddSource: true})))
+	setUpLogs()
 	app_ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
 
