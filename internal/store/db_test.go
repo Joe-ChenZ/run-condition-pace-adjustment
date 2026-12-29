@@ -223,7 +223,7 @@ func TestAddCities(t *testing.T) {
 		c,
 	)
 
-	// Go must know every time zone, or the profile can't show its paces.
+	// Go must know every time zone, or the page can't show the paces.
 	rows, err := db.Query(t.Context(), `SELECT DISTINCT timezone FROM cities`)
 	require.NoError(t, err)
 	zones, err := pgx.CollectRows(rows, pgx.RowTo[string])
