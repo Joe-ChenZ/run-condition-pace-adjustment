@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 
+	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 
 	"github.com/Joe-ChenZ/run-condition-pace-adjustment/internal/push"
@@ -48,4 +49,27 @@ func DeletePushSubscription(
 		return fmt.Errorf("delete push subscription: %w", err)
 	}
 	return nil
+}
+
+// LoadPushSubscriptions returns the devices of several profiles, by profile ID.
+func LoadPushSubscriptions(
+	ctx context.Context, pool *pgxpool.Pool, profileIDs []string,
+) (map[string][]push.Subscription, error) {
+	rows, err := pool.Query(ctx, `
+                SELECT profile_id, endpoint, p256dh, auth FROM push_subscriptions
+                WHERE profile_id = ANY($1)`, profileIDs)
+	if err != nil {
+		return nil, fmt.Errorf("load push subscriptions: %w", err)
+	}
+	subs := map[string][]push.Subscription{}
+	var id string
+	var s push.Subscription
+	_, err = pgx.ForEachRow(rows, []any{&id, &s.Endpoint, &s.Keys.P256dh, &s.Keys.Auth}, func() error {
+		subs[id] = append(subs[id], s)
+		return nil
+	})
+	if err != nil {
+		return nil, fmt.Errorf("read push subscriptions: %w", err)
+	}
+	return subs, nil
 }

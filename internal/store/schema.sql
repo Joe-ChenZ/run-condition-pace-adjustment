@@ -46,3 +46,9 @@ CREATE TABLE IF NOT EXISTS push_subscriptions (
 	p256dh     TEXT NOT NULL, -- the browser's keys, to encrypt messages for it
 	auth       TEXT NOT NULL
 );
+
+CREATE INDEX IF NOT EXISTS push_subscriptions_profile_id ON push_subscriptions (profile_id);
+
+
+
+
