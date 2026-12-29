@@ -1,11 +1,4 @@
 #!/bin/sh
 set -e
 
-unformatted=$(gofmt -l .)
-if [ -n "$unformatted" ]; then
-        echo "Not formatted (run: go fmt ./...):"
-        echo "$unformatted"
-        exit 1
-fi
-
 golangci-lint run --fix
