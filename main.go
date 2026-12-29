@@ -8,6 +8,9 @@ import (
 	"net/http"
 	"os"
 	"os/signal"
+	"path/filepath"
+	"runtime"
+	"strings"
 	"syscall"
 	"time"
 
@@ -32,7 +35,13 @@ func runForecastJob(ctx context.Context, pool *pgxpool.Pool, client *nws.Client)
 		if err := store.UpdateForecasts(ctx, pool, client); err != nil {
 			slog.Error("update forecasts", "error", err)
 		}
-		slog.Info("update finished", "took", time.Since(start), "next", start.Add(time.Hour).Format("3:04 PM"))
+		slog.Info(
+			"update finished",
+			"took",
+			time.Since(start),
+			"next",
+			start.Add(time.Hour).Format("3:04 PM"),
+		)
 
 		select {
 		case <-ticker.C: // an hour passed, go around again
@@ -57,7 +66,24 @@ func newNotifier(httpClient *http.Client) api.Notifier {
 	return push.NewClient(public, private, subject, httpClient)
 }
 
+// setUpLogs adds the file and line to each log line, such as
+// source=internal/api/api.go:176.
+func setUpLogs() {
+	_, thisFile, _, _ := runtime.Caller(0) // the full path of main.go
+	root := filepath.Dir(thisFile) + "/"
+
+	shorten := func(_ []string, a slog.Attr) slog.Attr {
+		if src, ok := a.Value.Any().(*slog.Source); ok {
+			src.File = strings.TrimPrefix(src.File, root)
+		}
+		return a
+	}
+	options := &slog.HandlerOptions{AddSource: true, ReplaceAttr: shorten}
+	slog.SetDefault(slog.New(slog.NewTextHandler(os.Stderr, options)))
+}
+
 func main() {
+	setUpLogs()
 	app_ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
 

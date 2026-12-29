@@ -17,8 +17,3 @@ formatters:
     golines:
       max-len: 120
       tab-len: 4
-  exclusions:
-    paths:
-      # golines splits test tables into one value per line. The pre-commit hook
-      # and CI still run gofmt on these files.
-      - _test\.go$

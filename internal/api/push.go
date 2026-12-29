@@ -66,8 +66,16 @@ func (a *app) turnOnAlerts(w http.ResponseWriter, r *http.Request) {
 
 // sendTestAlert tries up to 4 times, because Google can take a second to
 // activate a new subscription and says it's gone until then.
-func sendTestAlert(ctx context.Context, alerts Notifier, sub push.Subscription, wait time.Duration) error {
-	test := push.Message{Title: "Alerts are on", Body: "This is a test. Heat alerts will look like this."}
+func sendTestAlert(
+	ctx context.Context,
+	alerts Notifier,
+	sub push.Subscription,
+	wait time.Duration,
+) error {
+	test := push.Message{
+		Title: "Alerts are on",
+		Body:  "This is a test. Heat alerts will look like this.",
+	}
 	err := alerts.Send(ctx, sub, test)
 	for try := 2; try <= 4 && errors.Is(err, push.ErrGone); try++ {
 		select {

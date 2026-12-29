@@ -20,12 +20,20 @@
 		<!-- app.js shows either the paces or the form. -->
 		<section id="paces-view" hidden>
 			<h2 id="city-name"></h2>
-			<p class="hint">Next 24 hours, in minutes per mile</p>
+			<p class="hint">Next 24 hours, in minutes per mile<span id="forecast-at"></span></p>
 			<p id="cool-hours"></p>
 			<div id="pace-list"></div>
 			<div id="alerts" class="card" hidden>
 				<h3>Heat alerts</h3>
 				<p id="alerts-hint" class="hint"></p>
+				<div id="alert-time-field" hidden>
+					<p id="zone-note" hidden></p>
+					<label for="alert-time">Alert time <span id="alert-zone" class="hint"></span></label>
+					<div class="actions">
+						<input type="time" id="alert-time">
+						<button type="button" id="save-time" class="quiet"></button>
+					</div>
+				</div>
 				<button type="button" id="alerts-button" class="quiet"></button>
 			</div>
 			<div class="actions">

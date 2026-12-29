@@ -37,3 +37,10 @@ CREATE TABLE IF NOT EXISTS push_subscriptions (
 	p256dh     TEXT NOT NULL, -- the browser's keys, to encrypt messages for it
 	auth       TEXT NOT NULL
 );
+
+
+-- When the forecast was last fetched. Empty if it never was.
+ALTER TABLE cities ADD COLUMN IF NOT EXISTS forecast_at TIMESTAMPTZ;
+
+-- The person's own time zone, for notify_at. Empty means the city's.
+ALTER TABLE profiles ADD COLUMN IF NOT EXISTS timezone TEXT;

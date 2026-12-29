@@ -52,7 +52,10 @@ func newSubscription(t *testing.T, endpoint string) Subscription {
 	encode := base64.RawURLEncoding.EncodeToString
 	return Subscription{
 		Endpoint: endpoint,
-		Keys:     webpush.Keys{P256dh: encode(key.PublicKey().Bytes()), Auth: encode([]byte("16 random bytes!"))},
+		Keys: webpush.Keys{
+			P256dh: encode(key.PublicKey().Bytes()),
+			Auth:   encode([]byte("16 random bytes!")),
+		},
 	}
 }
 
@@ -77,14 +80,20 @@ func TestSend(t *testing.T) {
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			var got http.Header
-			server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-				got = r.Header
-				http.Error(w, "bad key", tt.status)
-			}))
+			server := httptest.NewServer(
+				http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+					got = r.Header
+					http.Error(w, "bad key", tt.status)
+				}),
+			)
 			defer server.Close()
 
 			client := newClient(t, server.Client())
-			err := client.Send(t.Context(), newSubscription(t, server.URL), Message{Title: "Hi", Body: "Test"})
+			err := client.Send(
+				t.Context(),
+				newSubscription(t, server.URL),
+				Message{Title: "Hi", Body: "Test"},
+			)
 			if tt.wantErr == "" {
 				require.NoError(t, err)
 			} else {
@@ -100,7 +109,10 @@ func TestSendDoesNotLeakTheEndpoint(t *testing.T) {
 	server := httptest.NewServer(http.NotFoundHandler())
 	server.Close() // nothing is listening anymore
 
-	err := newClient(t, http.DefaultClient).Send(t.Context(), newSubscription(t, server.URL+"/secret"), Message{})
+	err := newClient(
+		t,
+		http.DefaultClient,
+	).Send(t.Context(), newSubscription(t, server.URL+"/secret"), Message{})
 	require.Error(t, err)
 	assert.NotContains(t, err.Error(), "secret")
 }

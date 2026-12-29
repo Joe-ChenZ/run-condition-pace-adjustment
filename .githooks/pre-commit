@@ -1,11 +1,10 @@
 #!/bin/sh
+# Fixes what golangci-lint can fix, and stops the commit if there's more to do.
 set -e
 
-unformatted=$(gofmt -l .)
-if [ -n "$unformatted" ]; then
-        echo "Not formatted (run: go fmt ./...):"
-        echo "$unformatted"
-        exit 1
+before=$(git diff)
+golangci-lint run --fix
+if [ "$before" != "$(git diff)" ]; then
+	echo "Fixed some files. Check them, git add them, and commit again."
+	exit 1
 fi
-
-golangci-lint run
