@@ -273,7 +273,7 @@ Branch names are `type/short-description`, in lowercase with hyphens, such as `f
 - [x] See the paces for the next 24 hours, and edit them
 - [x] Settings in the address, with a Share button
 - [x] Remember them in the browser (`localStorage`), so returning visitors see their paces
-- [ ] Check on an iPhone that a Home Screen icon keeps the settings from the link
+- [x] Check on an iPhone that a Home Screen icon keeps the settings from the link
 
 ### 6. Deployment
 
