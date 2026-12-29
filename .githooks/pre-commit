@@ -1,4 +1,10 @@
 #!/bin/sh
+# Fixes what golangci-lint can fix, and stops the commit if there's more to do.
 set -e
 
+before=$(git diff)
 golangci-lint run --fix
+if [ "$before" != "$(git diff)" ]; then
+	echo "Fixed some files. Check them, git add them, and commit again."
+	exit 1
+fi
