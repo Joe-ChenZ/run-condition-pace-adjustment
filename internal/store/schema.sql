@@ -49,6 +49,19 @@ CREATE TABLE IF NOT EXISTS push_subscriptions (
 
 CREATE INDEX IF NOT EXISTS push_subscriptions_profile_id ON push_subscriptions (profile_id);
 
+-- Browsers that get the daily heat alert. The paces aren't here: they're in the
+-- page's address.
+CREATE TABLE IF NOT EXISTS alerts (
+	endpoint       TEXT PRIMARY KEY, -- private URL: whoever has it can reach that browser
+	p256dh         TEXT NOT NULL, -- the browser's keys, to encrypt messages for it
+	auth           TEXT NOT NULL,
+	city_id        INTEGER NOT NULL REFERENCES cities(id),
+	notify_at      TIME NOT NULL, -- what the person picked, in timezone
+	timezone       TEXT NOT NULL, -- the person's, such as America/Chicago
+	next_notify_at TIMESTAMPTZ NOT NULL -- when the next alert is due
+);
 
+CREATE INDEX IF NOT EXISTS alerts_next_notify_at ON alerts (next_notify_at);
 
-
+-- For finding the cities in use without reading every alert.
+CREATE INDEX IF NOT EXISTS alerts_city_id ON alerts (city_id);

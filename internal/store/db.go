@@ -155,33 +155,3 @@ func LoadForecasts(
 	}
 	return hours, nil
 }
-
-// DueProfile is someone whose alert should go out now.
-type DueProfile struct {
-	ProfileID string
-	CityID    int
-	NotifyAt  string // these two are for planning the next alert
-	Timezone  string
-}
-
-func ClaimDue(ctx context.Context, pool *pgxpool.Pool) ([]DueProfile, error) {
-	query := `
-	UPDATE profiles SET next_notify_at = now() + interval '5 minutes'
-	WHERE id IN (
-        SELECT id FROM profiles WHERE next_notify_at <= now()
-        ORDER BY next_notify_at LIMIT 100
-        FOR UPDATE SKIP LOCKED
-	)
-	RETURNING id, city_id, to_char(notify_at, 'HH24:MI'), coalesce(timezone, '')`
-
-	rows, err := pool.Query(ctx, query)
-	if err != nil {
-		return nil, fmt.Errorf("claim due profiles: %w", err)
-	}
-	due, err := pgx.CollectRows(rows, pgx.RowToStructByPos[DueProfile])
-	if err != nil {
-		return nil, fmt.Errorf("claim due profiles: %w", err)
-	}
-
-	return due, nil
-}
