@@ -160,3 +160,35 @@ func TestUpdateProfileDatabaseError(t *testing.T) {
 	err = UpdateProfile(t.Context(), db, "nope", 1, []int{500})
 	assert.ErrorContains(t, err, "update profile")
 }
+
+func TestUpdateNotificationTime(t *testing.T) {
+	db := testDB(t)
+	other, err := CreateProfile(t.Context(), db, 1, "07:00", []int{700}) // someone else's
+	require.NoError(t, err)
+	p, err := CreateProfile(t.Context(), db, 1, "06:00", []int{500})
+	require.NoError(t, err)
+
+	require.NoError(t, UpdateNotificationTime(t.Context(), db, p.ID, "20:30", "Asia/Tokyo"))
+
+	want := p // the city and paces stay the same
+	want.NotifyAt = "20:30"
+	want.Timezone = "Asia/Tokyo"
+	got, err := GetProfile(t.Context(), db, p.ID)
+	require.NoError(t, err)
+	assert.Equal(t, want, got)
+
+	gotOther, err := GetProfile(t.Context(), db, other.ID)
+	require.NoError(t, err)
+	assert.Equal(t, other, gotOther) // not touched
+}
+
+func TestUpdateNotificationTimeErrors(t *testing.T) {
+	db := testDB(t)
+	err := UpdateNotificationTime(t.Context(), db, "nope", "20:30", "Asia/Tokyo")
+	assert.ErrorIs(t, err, ErrProfileNotFound)
+
+	_, err = db.Exec(t.Context(), "DROP TABLE profiles CASCADE")
+	require.NoError(t, err)
+	err = UpdateNotificationTime(t.Context(), db, "nope", "20:30", "Asia/Tokyo")
+	assert.ErrorContains(t, err, "update notification time")
+}
