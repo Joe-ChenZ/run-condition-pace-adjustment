@@ -201,6 +201,23 @@ async function refresh() {
 	}
 }
 
+// share opens the phone's share menu, or copies the link if there is none.
+async function share() {
+	const url = location.origin + "/" + linkFor(shown);
+	try {
+		if (navigator.share) {
+			await navigator.share({ title: `Running paces for ${shown.city}`, url });
+			return;
+		}
+		await navigator.clipboard.writeText(url);
+		$("share").textContent = "Link copied";
+		setTimeout(() => { $("share").textContent = "Share"; }, 2000);
+	} catch (err) {
+		if (err.name === "AbortError") return; // closed the menu
+		showMessage("Couldn't share the link. Copy it from the address bar instead.");
+	}
+}
+
 // ---- Alerts ----
 
 // Browsers only have these on HTTPS or localhost. On an iPhone, they appear
@@ -531,6 +548,7 @@ $("cancel").addEventListener("click", () => {
 	showMessage("");
 	showPaces(shown);
 });
+$("share").addEventListener("click", share);
 $("alerts-button").addEventListener("click", (event) => {
 	runAlertAction(event.target, async () => await alertsOn() ? turnOffAlerts() : turnOnAlerts());
 });
