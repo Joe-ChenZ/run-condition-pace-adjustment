@@ -223,6 +223,14 @@ func TestGetPaces(t *testing.T) {
 	assert.Equal(t, 69, blocks[0].DewPointHigh) // 68.7, rounded
 
 	assert.True(t, blocks[1].TooHot)
+
+	// The page shows both paces in one row, so their hours must be the same.
+	other := resp.Adjustments[1].Blocks
+	require.Len(t, other, len(blocks))
+	for i := range blocks {
+		assert.Equal(t, blocks[i].Start, other[i].Start)
+		assert.Equal(t, blocks[i].End, other[i].End)
+	}
 }
 
 // TestGetPacesWeatherDown checks that an old forecast is still shown if there's
