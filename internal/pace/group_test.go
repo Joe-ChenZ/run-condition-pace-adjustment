@@ -99,3 +99,17 @@ func TestRestOfDay(t *testing.T) {
 		})
 	}
 }
+
+func TestGroupWeather(t *testing.T) {
+	// All three have the same pace, so they become one block.
+	hours := []ForecastHour{
+		{fakeTime, Conditions{TempF: 79, DewPointF: 73}},
+		{fakeTime.Add(time.Hour), Conditions{TempF: 78, DewPointF: 74}},
+		{fakeTime.Add(2 * time.Hour), Conditions{TempF: 80, DewPointF: 72}},
+	}
+	blocks, err := Group(Range{Fast: 8 * time.Minute, Slow: 8 * time.Minute}, hours)
+	require.NoError(t, err)
+	require.Len(t, blocks, 1)
+	assert.Equal(t, Conditions{TempF: 78, DewPointF: 72}, blocks[0].Low)
+	assert.Equal(t, Conditions{TempF: 80, DewPointF: 74}, blocks[0].High)
+}
