@@ -1,6 +1,8 @@
 # run-condition-pace-adjustment
 Polling weather/humidity data for pace adjustment, calculated based on user's given run pace instead of giving them a percentage
 
+**Try it: https://heatpace.dev**
+
 ## Who it's for
 
 Runners in hot, humid places who train outside with a target pace and want to know how to adjust it for the day: people training for a race, following a plan, or leading a pace group.
@@ -13,7 +15,7 @@ It's less useful for short intervals, where it's usually better to keep the pace
 
 ## Status
 
-In progress. The web page shows the adjusted paces for a US city over the next 24 hours, and people can turn on a daily heat alert. It only runs locally so far.
+Live at https://heatpace.dev. The page shows the adjusted paces for a US city over the next 24 hours, and people can turn on a daily heat alert. See the [roadmap](#roadmap) for what's next.
 
 ## How it works
 
@@ -30,13 +32,14 @@ The city and target paces are in the page's address, so there are no accounts an
 
 The browser remembers the last city and paces someone chose. The server only saves something for people who turn on alerts.
 
-Example paces for a hot day, with a target pace of 9:00-10:00 per mile:
+Example for a hot day, with target paces of 8:00 and 10:00 per mile:
 
 ```
-houston
-5 AM-7 AM    9:16-10:27
-8 AM-10 AM   9:24-10:36
-11 AM-5 PM   9:32-10:48
+5 AM – 8 AM              8:00 → 8:14–8:22
+76–78° · dew 68–69°     10:00 → 10:18–10:27
+
+8 AM – 12 PM             8:00 → 8:22–8:29
+84–88° · dew 69°        10:00 → 10:27–10:36
 ```
 
 The percentages are a general rule of thumb for runners, not medical advice.
@@ -111,6 +114,8 @@ The page is plain HTML, CSS and JavaScript in `internal/web`, with no build step
 
 For development, set `WEB_DIR=internal/web` in `.env` and start the server from the project's root folder. It then reads the files from that folder, so you only need to refresh the browser to see a change. Don't set it on a real server.
 
+The table under "How is this calculated?" repeats the numbers of `tempDewBands` in `internal/pace/calculation_methods.go`. If you change one, change the other.
+
 ## Alerts
 
 Alerts use web push: the server sends a message to the browser maker's push service (Google, Apple, Mozilla or Microsoft), which delivers it to the phone, even when the page is closed.
@@ -133,7 +138,7 @@ An icon on the Home Screen always opens the link it was made with. After a chang
 
 | Route | Does | Success |
 |---|---|---|
-| `GET /cities?q=aus` | returns up to 10 cities whose name contains the text | 200 and `[{"id": ..., "name": ..., "state": ...}]` |
+| `GET /cities?q=aus` | returns up to 10 cities whose name contains the text | 200 and `[{"name": ..., "state": ...}]` |
 | `GET /paces?city=Houston,TX&paces=8:00,10:00` | returns the adjusted paces for the next 24 hours | 200 and the paces |
 | `GET /push/key` | returns the public key for push subscriptions | 200 and `{"key": ...}` |
 | `POST /alerts` | sends a test alert to a browser and turns on alerts for it | 200, no body |
@@ -165,7 +170,11 @@ curl 'localhost:8080/paces?city=Houston,TX&paces=8:00'
           "fast_secs": 494,
           "slow_secs": 502,
           "too_hot": false,
-          "warm": true
+          "warm": true,
+          "temp_low": 76,
+          "temp_high": 78,
+          "dew_point_low": 68,
+          "dew_point_high": 69
         }
       ]
     }
@@ -177,6 +186,8 @@ curl 'localhost:8080/paces?city=Houston,TX&paces=8:00'
 - `forecast_at` is when the forecast was fetched. It can be older if NWS is down, and it's null if there never was one. Then `blocks` is empty.
 - `warm` is false when temperature + dew point is 120 or less, so the slowdown is only a few seconds per mile. The page leaves those hours out and says so.
 - When `too_hot` is true, `fast_secs` and `slow_secs` are 0.
+- The temperatures and dew points are in °F, rounded: the lowest and highest in the block.
+- Every target pace has blocks with the same hours, because only the weather splits them.
 
 ### Alerts
 
@@ -194,6 +205,29 @@ curl 'localhost:8080/paces?city=Houston,TX&paces=8:00'
 `PUT /alerts` takes the same with `"endpoint": "..."` instead of `subscription`, and returns 404 if alerts are off for that browser. `timezone` is the person's, which can differ from the city's.
 
 The endpoint is secret: whoever has it can change that browser's alert. It's only sent in the body, so it doesn't end up in logs of addresses.
+
+## Deployment
+
+It runs on [Railway](https://railway.com), which builds the program from this repo without a Dockerfile. Merging to `main` deploys it. The domain goes through Cloudflare.
+
+The server needs these variables:
+
+| Variable | Value |
+|---|---|
+| `DATABASE_URL` | the address of the Postgres database |
+| `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` | its own pair, not the one from your `.env`: see [Alerts](#alerts) |
+| `VAPID_SUBJECT` | `https://heatpace.dev` |
+
+- Railway sets `PORT`. Leave out `WEB_DIR` and `TEST_DATABASE_URL`, which are for development.
+- Keep "Serverless" off: a sleeping server doesn't send alerts.
+- Keep the app and the database in the same region, because each request makes several queries.
+- In Cloudflare, set Browser Cache TTL to "Respect Existing Headers". Otherwise browsers keep the old page for hours after a deploy.
+
+To see the logs, with times in UTC:
+
+```sh
+railway logs --service web
+```
 
 ## Tests
 
@@ -263,7 +297,6 @@ Branch names are `type/short-description`, in lowercase with hyphens, such as `f
 
 - [x] Turn on web push alerts from the page, with a test alert
 - [x] Let people choose the notification time, in their own time zone
-
 - [x] Send the daily alert: every minute, find who is due, send it if it's warm, and plan the next day
 - [ ] Handle more than 100 due alerts per minute
 
@@ -274,12 +307,15 @@ Branch names are `type/short-description`, in lowercase with hyphens, such as `f
 - [x] Settings in the address, with a Share button
 - [x] Remember them in the browser (`localStorage`), so returning visitors see their paces
 - [x] Check on an iPhone that a Home Screen icon keeps the settings from the link
+- [x] Show the temperature and dew point, and explain the calculation
+- [ ] Link to a feedback form
 
 ### 6. Deployment
 
 - [ ] Replace the old ntfy topic before making the repo public or sharing it
 - [ ] Docker image for the app
-- [ ] Host it with HTTPS
+- [x] Host it with HTTPS
+- [ ] Move the database to the same region as the app
 - [ ] Share it with testers and ask whether they used the numbers
 
 ### Later
