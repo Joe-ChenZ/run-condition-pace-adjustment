@@ -6,34 +6,44 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Joe-ChenZ/run-condition-pace-adjustment/internal/pace"
+	"github.com/chromedp/cdproto/page"
 	"github.com/chromedp/chromedp"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
+
+	"github.com/Joe-ChenZ/run-condition-pace-adjustment/internal/pace"
 )
 
-func TestBrowser(t *testing.T) {
+// openBrowser starts the server with Houston and Austin, and a hidden Chrome
+// that has the page open. It returns Chrome's context and the server's address.
+func openBrowser(t *testing.T) (context.Context, string) {
+	t.Helper()
 	t.Setenv("WEB_DIR", "") // use the built-in page, whatever .env says
 	now := time.Now().Truncate(time.Hour)
 	hot := fakeForecast{{Start: now, Conditions: pace.Conditions{TempF: 78, DewPointF: 67}}}
 
 	// 1. Your real routes, with a temporary database and a fake forecast
 	server := httptest.NewServer(Handler(testDB(t), hot, nil))
-	defer server.Close()
+	t.Cleanup(server.Close)
 
 	// 2. A hidden Chrome
 	ctx, cancel := chromedp.NewContext(t.Context())
-	defer cancel()
+	t.Cleanup(cancel)
 
 	// accessing the page
 	_, err := chromedp.Run(ctx, chromedp.Navigate(server.URL))
 	require.NoError(t, err)
 	ctx, cancel = context.WithTimeout(ctx, 10*time.Second)
-	defer cancel()
+	t.Cleanup(cancel)
+	return ctx, server.URL
+}
+
+func TestBrowser(t *testing.T) {
+	ctx, url := openBrowser(t)
 
 	// 3. Do what a person would do
 	var paces, afterReload string
-	err = chromedp.Do(ctx,
+	err := chromedp.Do(ctx,
 		chromedp.SendKeys("#city", "aus"),
 		chromedp.Click("#city-results button"),
 		chromedp.SendKeys(`[aria-label="Minutes"]`, "8"),
@@ -68,7 +78,7 @@ func TestBrowser(t *testing.T) {
 	// the page still remembers your own.
 	open := func(path string) (city, search string) {
 		require.NoError(t, chromedp.Do(ctx,
-			chromedp.Navigate(server.URL+path), chromedp.WaitVisible("#pace-list table")))
+			chromedp.Navigate(url+path), chromedp.WaitVisible("#pace-list table")))
 		city, err := chromedp.Run(ctx, chromedp.Text("#city-name"))
 		require.NoError(t, err)
 		search, err = chromedp.Run(ctx, chromedp.Evaluate[string]("location.search"))
@@ -86,4 +96,42 @@ func TestBrowser(t *testing.T) {
 
 	city, _ = open("/")
 	assert.Equal(t, "Austin, TX", city)
+}
+
+// A Home Screen icon always opens the link it was made with, so there the
+// paces that someone saved later must win.
+func TestBrowserIcon(t *testing.T) {
+	ctx, url := openBrowser(t)
+	// Pretend to be an iPhone's icon, before the page's own code runs.
+	_, err := chromedp.Call(ctx, page.AddScriptToEvaluateOnNewDocument,
+		page.AddScriptToEvaluateOnNewDocumentParams{Source: "navigator.standalone = true"})
+	require.NoError(t, err)
+
+	const iconLink = "/?city=Houston,TX&paces=8:00"
+	require.NoError(t, chromedp.Do(ctx, chromedp.Navigate(url+iconLink), chromedp.WaitVisible("#paces-view")))
+	title, err := chromedp.Run(ctx, chromedp.Text("#pace-list h3"))
+	require.NoError(t, err)
+	assert.Equal(t, "8:00 target", title) // nothing saved yet, so it's the link
+
+	require.NoError(t, chromedp.Do(ctx,
+		chromedp.Click("#edit"),
+		chromedp.SetValue(`[aria-label="Minutes"]`, "9"),
+		chromedp.Click(`[type="submit"]`),
+		chromedp.WaitVisible("#paces-view"),
+		chromedp.Navigate(url+iconLink), // open the icon again
+		chromedp.WaitVisible("#paces-view"),
+	))
+	title, err = chromedp.Run(ctx, chromedp.Text("#pace-list h3"))
+	require.NoError(t, err)
+	assert.Equal(t, "9:00 target", title)
+}
+
+func TestBrowserBadLink(t *testing.T) {
+	ctx, url := openBrowser(t)
+	require.NoError(t, chromedp.Do(ctx,
+		chromedp.Navigate(url+"/?city=Nowhere,TX&paces=8:00"), chromedp.WaitVisible("#message")))
+	message, err := chromedp.Run(ctx, chromedp.Text("#message"))
+	require.NoError(t, err)
+	assert.Equal(t, "Can't show these paces: unknown city.", message)
+	require.NoError(t, chromedp.Do(ctx, chromedp.WaitVisible("#paces-form"))) // to pick another one
 }
