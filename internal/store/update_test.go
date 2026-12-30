@@ -3,6 +3,7 @@ package store
 import (
 	"context"
 	"errors"
+	"fmt"
 	"testing"
 	"time"
 
@@ -30,13 +31,12 @@ func (f fakeForecaster) GetForecast(
 	return testHours(78), nil
 }
 
-// addProfiles adds one profile in each city, because only cities with a
-// profile get a forecast.
-func addProfiles(t *testing.T, db *pgxpool.Pool, cityIDs ...int) {
+// addAlerts adds one alert for each city, because only cities with an alert are
+// updated every hour.
+func addAlerts(t *testing.T, db *pgxpool.Pool, cityIDs ...int) {
 	t.Helper()
-	for _, id := range cityIDs {
-		_, err := CreateProfile(t.Context(), db, id, "06:00", []int{480})
-		require.NoError(t, err)
+	for i, id := range cityIDs {
+		require.NoError(t, SaveAlert(t.Context(), db, testAlert(fmt.Sprint("phone ", i), id), fakeTime))
 	}
 }
 
@@ -53,20 +53,20 @@ func updatedCities(t *testing.T, db *pgxpool.Pool) []string {
 
 func TestUpdateForecasts(t *testing.T) {
 	tests := []struct {
-		name     string
-		profiles []int // the city of each profile
-		want     []string
+		name   string
+		alerts []int // the city of each alert
+		want   []string
 	}{
-		{"no profiles", nil, []string{}},
-		{"skips a city without a profile", []int{2}, []string{"Austin"}},
-		{"two profiles in one city", []int{1, 1}, []string{"Houston"}},
-		{"every city has a profile", []int{1, 2}, []string{"Houston", "Austin"}},
+		{"no alerts", nil, []string{}},
+		{"skips a city without an alert", []int{2}, []string{"Austin"}},
+		{"two alerts in one city", []int{1, 1}, []string{"Houston"}},
+		{"every city has an alert", []int{1, 2}, []string{"Houston", "Austin"}},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			db := testDB(t)
-			addProfiles(t, db, tt.profiles...)
+			addAlerts(t, db, tt.alerts...)
 			require.NoError(t, UpdateForecasts(t.Context(), db, fakeForecaster{}))
 			assert.Equal(t, tt.want, updatedCities(t, db))
 		})
@@ -100,7 +100,7 @@ func TestUpdateForecastsOneCityFails(t *testing.T) {
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			db := testDB(t)
-			addProfiles(t, db, 1, 2)
+			addAlerts(t, db, 1, 2)
 			_, err := db.Exec(t.Context(), tt.breakDB)
 			require.NoError(t, err)
 
@@ -121,73 +121,44 @@ func TestUpdateForecastsListCitiesFails(t *testing.T) {
 	assert.ErrorContains(t, err, "list cities")
 }
 
-// hoursFromNow makes n forecast hours, starting with the current one.
-func hoursFromNow(n int) []pace.ForecastHour {
-	now := time.Now().Truncate(time.Hour)
-	var hours []pace.ForecastHour
-	for i := range n {
-		cond := pace.Conditions{TempF: 60, DewPointF: 50}
-		hours = append(
-			hours,
-			pace.ForecastHour{Start: now.Add(time.Duration(i) * time.Hour), Conditions: cond},
-		)
-	}
-	return hours
-}
-
 func TestEnsureForecast(t *testing.T) {
+	ago := func(d time.Duration) *time.Time {
+		at := time.Now().Add(-d)
+		return &at
+	}
 	tests := []struct {
-		name      string
-		saved     []pace.ForecastHour // already there for Houston
-		wantFetch bool
+		name       string
+		forecastAt *time.Time
+		wantFetch  bool
 	}{
-		{"no forecast", nil, true},
-		{"only part of the next 24 hours", hoursFromNow(23), true},
-		{"all of the next 24 hours", hoursFromNow(24), false},
+		{"never fetched", nil, true},
+		{"old", ago(2 * time.Hour), true},
+		{"new enough", ago(time.Hour), false},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			db := testDB(t)
-			require.NoError(
-				t,
-				saveForecasts(t.Context(), db, 2, hoursFromNow(24)),
-			) // Austin's doesn't count
-			require.NoError(t, saveForecasts(t.Context(), db, 1, tt.saved))
-
-			require.NoError(t, EnsureForecast(t.Context(), db, fakeForecaster{}, 1))
-
-			// fakeForecaster's only hour is at fakeTime, so it's there if there was a fetch.
-			fetched, err := LoadForecasts(t.Context(), db, 1, fakeTime, fakeTime.Add(time.Hour))
+			houston, err := GetCity(t.Context(), db, 1)
 			require.NoError(t, err)
-			assert.Equal(t, tt.wantFetch, len(fetched) == 1)
+			houston.ForecastAt = tt.forecastAt
+
+			require.NoError(t, EnsureForecast(t.Context(), db, fakeForecaster{}, houston))
+			assert.Equal(t, tt.wantFetch, len(updatedCities(t, db)) == 1)
+
+			if tt.wantFetch { // and then it's new
+				houston, err = GetCity(t.Context(), db, 1)
+				require.NoError(t, err)
+				require.NotNil(t, houston.ForecastAt)
+				assert.WithinDuration(t, time.Now(), *houston.ForecastAt, time.Minute)
+			}
 		})
 	}
 }
 
-func TestEnsureForecastErrors(t *testing.T) {
-	tests := []struct {
-		name    string
-		cityID  int
-		breakDB string
-		wantErr string
-	}{
-		{"forecast request fails", 1, ``, "get forecast for Houston, TX: status 500"},
-		{"unknown city", 999, ``, "get city 999"},
-		{"database error", 1, `DROP TABLE hourly_forecasts`, "check forecast for city 1"},
-	}
-	for _, tt := range tests {
-		t.Run(tt.name, func(t *testing.T) {
-			db := testDB(t)
-			_, err := db.Exec(t.Context(), tt.breakDB)
-			require.NoError(t, err)
-
-			err = EnsureForecast(
-				t.Context(),
-				db,
-				fakeForecaster{houstonErr: errors.New("status 500")},
-				tt.cityID,
-			)
-			assert.ErrorContains(t, err, tt.wantErr)
-		})
-	}
+func TestEnsureForecastError(t *testing.T) {
+	db := testDB(t)
+	houston, err := GetCity(t.Context(), db, 1)
+	require.NoError(t, err)
+	err = EnsureForecast(t.Context(), db, fakeForecaster{houstonErr: errors.New("status 500")}, houston)
+	assert.ErrorContains(t, err, "get forecast for Houston, TX: status 500")
 }

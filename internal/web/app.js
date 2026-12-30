@@ -3,15 +3,30 @@
 const MAX_PACES = 5;
 const $ = (id) => document.getElementById(id);
 
-let profile = null; // the profile on screen, or null for a new visitor
-let cityID = null; // the city picked in the form
+let shown = null; // the city and paces on screen, or null if there are none
+let pickedCity = null; // the city picked in the form, such as "Austin, TX"
 
-// The browser remembers the profile ID, so people come back to their paces.
-const savedID = {
-	get: () => localStorage.getItem("profileID"),
-	set: (id) => localStorage.setItem("profileID", id),
-	clear: () => localStorage.removeItem("profileID"),
+// The city and paces are in the page's address, so people can share it. The
+// browser also remembers the last ones someone chose, for opening the page
+// without them. Looking at a friend's link doesn't change what's remembered.
+const savedLink = {
+	get: () => localStorage.getItem("link") ?? "",
+	set: (link) => localStorage.setItem("link", link),
 };
+
+// What this browser's alerts are for: { city, notify_at, timezone }, or null.
+const savedAlert = {
+	get: () => JSON.parse(localStorage.getItem("alert")),
+	set: (alert) => localStorage.setItem("alert", JSON.stringify(alert)),
+	clear: () => localStorage.removeItem("alert"),
+};
+
+// linkFor returns the part of the address with the settings, such as
+// "?city=San+Antonio,TX&paces=8:00,10:00". GET /paces takes the same.
+function linkFor({ city, paces }) {
+	const name = encodeURIComponent(city.replace(", ", ",")).replaceAll("%2C", ",").replaceAll("%20", "+");
+	return `?city=${name}&paces=${paces.map(formatPace).join(",")}`;
+}
 
 // request calls the API. It returns the response, or throws an Error with a
 // message for the user and the status code.
@@ -91,7 +106,7 @@ function paceCard(adjustment) {
 	if (adjustment.blocks.length === 0) {
 		const empty = document.createElement("p");
 		empty.className = "hint";
-		empty.textContent = "The forecast isn't here yet. We try again every hour.";
+		empty.textContent = "The forecast isn't here yet. Open the page again in a minute.";
 		card.append(empty);
 		return card;
 	}
@@ -120,47 +135,93 @@ function coolHoursText(blocks, allCool) {
 	return "";
 }
 
-function showPaces() {
-	$("city-name").textContent = profile.city;
+function showPaces(paces) {
+	shown = { ...paces, paces: paces.adjustments.map((a) => a.target_secs) };
+	history.replaceState(null, "", linkFor(shown)); // the address always matches the screen
+	$("city-name").textContent = shown.city;
 	// TODO: This probably needs to show local time in the given location. Just be more clear
-	$("forecast-at").textContent = profile.forecast_at ? ` · Updated ${formatTime(profile.forecast_at)}` : "";
-	const blocks = profile.adjustments.flatMap((a) => a.blocks);
+	$("forecast-at").textContent = shown.forecast_at ? ` · Updated ${formatTime(shown.forecast_at)}` : "";
+	const blocks = shown.adjustments.flatMap((a) => a.blocks);
 	const allCool = blocks.length > 0 && !blocks.some((b) => b.warm);
 	$("cool-hours").textContent = coolHoursText(blocks, allCool);
-	$("pace-list").replaceChildren(...(allCool ? [] : profile.adjustments.map(paceCard)));
-	$("profile-form").hidden = true;
+	$("pace-list").replaceChildren(...(allCool ? [] : shown.adjustments.map(paceCard)));
+	$("paces-form").hidden = true;
 	$("paces-view").hidden = false;
 	showAlertTime();
 	updateAlerts();
 }
 
-// load shows the saved profile, or the empty form if there is none.
-async function load() {
-	const id = savedID.get();
-	if (!id) {
+async function getPaces(link) {
+	const res = await request("GET", "/paces" + link);
+	return res.json();
+}
+
+// openedFromIcon is true if the page was opened from the Home Screen.
+const openedFromIcon = navigator.standalone || matchMedia("(display-mode: standalone)").matches;
+
+// firstLink returns the settings to start with, or "" for a new visitor.
+function firstLink() {
+	const inAddress = new URLSearchParams(location.search).has("city") ? location.search : "";
+	// A Home Screen icon always opens the address it was made with, even after
+	// someone changed their paces, so there the remembered ones are newer.
+	return openedFromIcon ? savedLink.get() || inAddress : inAddress || savedLink.get();
+}
+
+// start shows the paces for the first link, or the empty form if there is none.
+async function start() {
+	const link = firstLink();
+	if (!link) {
 		showForm();
 		return;
 	}
+	$("loading").hidden = false;
+	if (link !== location.search && !openedFromIcon) {
+		location.replace(link); // not only history.replaceState: see save
+		return;
+	}
 	try {
-		const res = await request("GET", `/profiles/${encodeURIComponent(id)}`);
-		profile = await res.json();
-		showMessage("");
-		showPaces();
+		showPaces(await getPaces(link));
 	} catch (err) {
-		if (err.status === 404) {
-			forgetProfile("Your saved paces no longer exist. You can add them again.");
+		if (err.status === 400) { // such as a typo in the address
+			showForm();
+			showMessage(`Can't show these paces: ${err.message}.`);
 			return;
 		}
+		showMessage(err.message);
+	} finally {
+		$("loading").hidden = true;
+	}
+}
+
+// refresh loads the paces on screen again.
+async function refresh() {
+	const link = location.search;
+	try {
+		const paces = await getPaces(link);
+		// Skip it if someone started editing in the meantime.
+		if ($("paces-view").hidden || link !== location.search) return;
+		showMessage("");
+		showPaces(paces);
+	} catch (err) {
 		showMessage(err.message);
 	}
 }
 
-function forgetProfile(message) {
-	unsubscribe(); // the server drops its copy together with the profile
-	savedID.clear();
-	profile = null;
-	showForm();
-	showMessage(message);
+// share opens the phone's share menu, or copies the link if there is none.
+async function share() {
+	const url = location.origin + "/" + linkFor(shown);
+	try {
+		if (navigator.share) {
+			await navigator.share({ title: `Running paces for ${shown.city}`, url });
+			return;
+		}
+		await navigator.clipboard.writeText(url);
+		$("share").textContent = "Link copied";
+		setTimeout(() => { $("share").textContent = "Share"; }, 2000);
+	} catch (err) {
+		if (err.name === "AbortError") return; // closed the menu
+		showMessage("Couldn't share the link. Copy it from the address bar instead.");
+	}
 }
 
 // ---- Alerts ----
@@ -176,11 +237,6 @@ async function subscription() {
 	return registration ? registration.pushManager.getSubscription() : null;
 }
 
-async function unsubscribe() {
-	const current = await subscription();
-	if (current) await current.unsubscribe();
-}
-
 // The alert time is in the person's own time zone, not the city's.
 const browserZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
 
@@ -191,23 +247,25 @@ function zoneName(zone) {
 }
 
 function showAlertTime() {
-	// Without a time zone, the time is the server's default and nobody chose it.
-	$("alert-time").value = profile.timezone ? profile.notify_at : "06:00";
-	$("alert-zone").textContent = zoneName(profile.timezone || browserZone);
-	updateSaveTime();
+	const alert = savedAlert.get();
+	$("alert-time").value = alert ? alert.notify_at : "06:00";
+	$("alert-zone").textContent = zoneName(alert ? alert.timezone : browserZone);
+	updateSaveAlert();
 }
 
-function updateSaveTime() {
+// updateSaveAlert enables the Save button if the alert isn't what's on screen.
+function updateSaveAlert() {
+	const alert = savedAlert.get();
 	const time = $("alert-time").value;
 	// Compare the names, because Chicago and Menominee are both Central Time.
-	const moved = profile.timezone !== "" && zoneName(profile.timezone) !== zoneName(browserZone);
-	const saved = time === profile.notify_at && profile.timezone !== "" && !moved;
-	$("save-time").disabled = saved;
-	$("save-time").textContent = saved ? "Saved" : "Save time";
+	const moved = alert !== null && zoneName(alert.timezone) !== zoneName(browserZone);
+	const saved = alert !== null && time === alert.notify_at && alert.city === shown.city && !moved;
+	$("save-alert").disabled = saved;
+	$("save-alert").textContent = saved ? "Saved" : "Save";
 
 	// The saved time zone stays until the person saves again, so tell them.
-	const action = $("save-time").hidden ? "Turn on alerts to get them" : "Save the time again to get alerts";
-	$("zone-note").textContent = `You're in ${zoneName(browserZone)} now. ${action} at ${formatClock(time)} there.`;
+	$("zone-note").textContent =
+		`You're in ${zoneName(browserZone)} now. Save the time again to get alerts at ${formatClock(time)} there.`;
 	$("zone-note").hidden = !moved || !time;
 }
 
@@ -216,20 +274,38 @@ function formatClock(time) {
 	return new Date(`2000-01-01T${time}`).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
 }
 
-async function saveAlertTime() {
-	const body = { notify_at: $("alert-time").value, timezone: browserZone };
-	if (!body.notify_at) throw new Error("Pick a time for the alert.");
-	await request("PUT", `/profiles/${encodeURIComponent(profile.id)}/notify`, body);
-	Object.assign(profile, body);
+// readAlert returns the alert that's on screen, as the API expects it.
+function readAlert() {
+	if (!$("alert-time").value) throw new Error("Pick a time for the alert.");
+	return { city: shown.city, notify_at: $("alert-time").value, timezone: browserZone };
+}
+
+// rememberAlert is for after the server saved an alert. It also remembers the
+// paces on screen, because tapping an alert opens the remembered ones.
+function rememberAlert(alert) {
+	savedAlert.set(alert);
+	savedLink.set(linkFor(shown));
 	showAlertTime();
+}
+
+// changeAlert saves another city or time for alerts that are already on.
+async function changeAlert(alert) {
+	const current = await subscription();
+	try {
+		await request("PUT", "/alerts", { ...alert, endpoint: current ? current.endpoint : "" });
+	} catch (err) {
+		if (err.status !== 404) throw err;
+		savedAlert.clear(); // the server doesn't know this browser anymore
+		throw new Error("Alerts are off for this device. Turn them on again.");
+	}
+	rememberAlert(alert);
 }
 
 async function updateAlerts() {
 	const show = (hint, button, on = false) => {
-		if (!profile) return; // deleted in the meantime
 		$("alert-time-field").hidden = !button;
-		$("save-time").hidden = !on; // turning alerts on saves the time too
-		updateSaveTime();
+		$("save-alert").hidden = !on; // turning alerts on saves the time too
+		updateSaveAlert();
 		$("alerts-hint").textContent = hint;
 		$("alerts-button").textContent = button;
 		$("alerts-button").hidden = !button;
@@ -238,12 +314,16 @@ async function updateAlerts() {
 	if (!alertsSupported) {
 		// Only iPhones and iPads have navigator.standalone. It's false in a normal tab.
 		if (window.isSecureContext && navigator.standalone === false) {
-			show("To get alerts on this device, tap Share, then Add to Home Screen, and open the page from there.", "");
+			show("To get alerts on this device, tap your browser's Share button, then Add to Home Screen, and open the page from there.", "");
 		}
 		return;
 	}
-	if (await subscription()) {
-		show("Alerts are on for this device. The daily alert isn't ready yet, but you can already pick its time.", "Turn off alerts", true);
+	if (await alertsOn()) {
+		const { city } = savedAlert.get();
+		const hint = city === shown.city
+			? `You get an alert at this time if heat slows you down in ${city} in the next 24 hours.`
+			: `Your alerts are for ${city}. Save to get them for ${shown.city} instead.`;
+		show(hint, "Turn off alerts", true);
 	} else if (Notification.permission === "denied") {
 		show("Notifications are blocked for this page. Allow them in your browser's settings, then reload.", "");
 	} else {
@@ -252,12 +332,18 @@ async function updateAlerts() {
 		} catch {
 			return; // this server doesn't send alerts
 		}
-		show("You get one test alert right away. Automatic alerts on warm days aren't ready yet.", "Turn on alerts");
+		show(`Get an alert on days when heat slows you down in ${shown.city}. You get one test alert right away.`, "Turn on alerts");
 	}
 }
 
+// alertsOn needs both: the browser can drop its subscription on its own, and
+// without a saved alert the server doesn't know about it.
+async function alertsOn() {
+	return savedAlert.get() !== null && await subscription() !== null;
+}
+
 async function turnOnAlerts() {
-	if (!$("alert-time").value) throw new Error("Pick a time for the alert.");
+	const alert = readAlert();
 
 	// Ask first: browsers only allow the question right after a tap.
 	if (await Notification.requestPermission() !== "granted") return;
@@ -271,44 +357,47 @@ async function turnOnAlerts() {
 		applicationServerKey: key,
 	});
 	try {
-		await request("POST", `/profiles/${encodeURIComponent(profile.id)}/push`, created);
+		await request("POST", "/alerts", { ...alert, subscription: created });
 	} catch (err) {
 		await created.unsubscribe(); // so the page doesn't say alerts are on
 		throw err;
 	}
-	await saveAlertTime();
+	rememberAlert(alert);
 }
 
-async function turnOffAlerts(current) {
-	await request("DELETE", `/profiles/${encodeURIComponent(profile.id)}/push`, { endpoint: current.endpoint });
+async function turnOffAlerts() {
+	const current = await subscription();
+	await request("DELETE", "/alerts", { endpoint: current.endpoint });
+	savedAlert.clear();
 	await current.unsubscribe();
 }
 
-async function toggleAlerts() {
-	$("alerts-button").disabled = true;
+// runAlertAction runs one of the functions above for a button, and then shows
+// the new state.
+async function runAlertAction(button, action) {
+	button.disabled = true;
 	showMessage("");
 	try {
-		const current = await subscription();
-		await (current ? turnOffAlerts(current) : turnOnAlerts());
+		await action();
 	} catch (err) {
 		showMessage(err.message);
 	} finally {
-		$("alerts-button").disabled = false;
+		button.disabled = false;
 		await updateAlerts();
 	}
 }
 
-// ---- The form, for a new profile and for editing ----
+// ---- The form, for new visitors and for editing ----
 
 function showForm() {
-	cityID = profile ? profile.city_id : null;
-	$("city").value = profile ? profile.city : "";
+	pickedCity = shown ? shown.city : null;
+	$("city").value = pickedCity ?? "";
 	hideCities();
 	$("pace-inputs").replaceChildren();
-	for (const secs of profile ? profile.paces_secs : [null]) addPaceInput(secs);
-	$("cancel").hidden = !profile;
+	for (const secs of shown ? shown.paces : [null]) addPaceInput(secs);
+	$("cancel").hidden = !shown;
 	$("paces-view").hidden = true;
-	$("profile-form").hidden = false;
+	$("paces-form").hidden = false;
 }
 
 function paceBox(label, placeholder, value) {
@@ -379,7 +468,7 @@ async function searchCities() {
 		const res = await request("GET", `/cities?q=${encodeURIComponent(query)}`);
 		const cities = await res.json();
 		// Answers can arrive late: skip this one if the text has changed since.
-		if (query !== $("city").value.trim() || cityID !== null) return;
+		if (query !== $("city").value.trim() || pickedCity !== null) return;
 		showCities(cities);
 	} catch (err) {
 		showMessage(err.message);
@@ -392,8 +481,8 @@ function showCities(cities) {
 		button.type = "button";
 		button.textContent = `${city.name}, ${city.state}`;
 		button.addEventListener("click", () => {
-			cityID = city.id;
-			$("city").value = button.textContent;
+			pickedCity = button.textContent;
+			$("city").value = pickedCity;
 			hideCities();
 			$("city").focus();
 		});
@@ -411,9 +500,9 @@ function showCities(cities) {
 	$("city-results").hidden = false;
 }
 
-// readForm returns what the API expects, or throws an Error for the user.
+// readForm returns the city and paces, or throws an Error for the user.
 function readForm() {
-	if (cityID === null) throw new Error("Pick a city from the list.");
+	if (pickedCity === null) throw new Error("Pick a city from the list.");
 	const paces = [];
 	for (const row of $("pace-inputs").children) {
 		const [minutes, seconds] = row.querySelectorAll("input");
@@ -422,23 +511,32 @@ function readForm() {
 		if (secs < 180 || secs > 1800) throw new Error("Each pace must be between 3:00 and 30:00 per mile.");
 		paces.push(secs);
 	}
-	return { city_id: cityID, paces_secs: paces };
+	return { city: pickedCity, paces };
 }
 
 async function save(event) {
 	event.preventDefault(); // or the browser reloads the page
-	const button = $("profile-form").querySelector("[type=submit]");
-	button.disabled = true; // so a double click doesn't make two profiles
+	const button = $("paces-form").querySelector("[type=submit]");
+	button.disabled = true;
 	showMessage("");
 	try {
-		const body = readForm();
-		if (profile) {
-			await request("PUT", `/profiles/${encodeURIComponent(profile.id)}`, body);
-		} else {
-			const res = await request("POST", "/profiles", body);
-			savedID.set((await res.json()).id);
+		const link = linkFor(readForm());
+		const paces = await getPaces(link);
+		savedLink.set(link);
+
+		const alert = savedAlert.get();
+		const moveAlert = alert && alert.city !== paces.city && await alertsOn();
+		if (!moveAlert && !openedFromIcon) {
+			// Really open the link, because on an iPhone, Add to Home Screen uses
+			// the address that the page was loaded with.
+			location.assign(link);
+			return;
 		}
-		await load();
+		showPaces(paces);
+		// Someone who moves to another city wants the alerts to move along.
+		if (moveAlert) {
+			await runAlertAction($("save-alert"), () => changeAlert({ ...alert, city: shown.city }));
+		}
 	} catch (err) {
 		showMessage(err.message);
 	} finally {
@@ -446,53 +544,37 @@ async function save(event) {
 	}
 }
 
-async function deleteProfile() {
-	if (!confirm("Delete your city and paces?")) return;
-	try {
-		await request("DELETE", `/profiles/${encodeURIComponent(profile.id)}`);
-	} catch (err) {
-		if (err.status !== 404) { // 404 means it's already gone
-			showMessage(err.message);
-			return;
-		}
-	}
-	forgetProfile("");
-}
-
 // ---- Start ----
 
 let searchTimer;
 $("city").addEventListener("input", () => {
-	cityID = null; // the text no longer matches the picked city
+	pickedCity = null; // the text no longer matches the picked city
 	clearTimeout(searchTimer);
 	searchTimer = setTimeout(searchCities, 200); // wait for a pause in typing
 });
 $("add-pace").addEventListener("click", () => addPaceInput(null).focus());
-$("profile-form").addEventListener("submit", save);
+$("paces-form").addEventListener("submit", save);
 $("edit").addEventListener("click", () => {
 	showMessage("");
 	showForm();
 });
 $("cancel").addEventListener("click", () => {
 	showMessage("");
-	showPaces();
+	showPaces(shown);
 });
-$("delete").addEventListener("click", deleteProfile);
-$("alerts-button").addEventListener("click", toggleAlerts);
-$("alert-time").addEventListener("input", updateSaveTime);
-$("save-time").addEventListener("click", async () => {
-	showMessage("");
-	try {
-		await saveAlertTime();
-	} catch (err) {
-		showMessage(err.message);
-	}
+$("share").addEventListener("click", share);
+$("alerts-button").addEventListener("click", (event) => {
+	runAlertAction(event.target, async () => await alertsOn() ? turnOffAlerts() : turnOnAlerts());
+});
+$("alert-time").addEventListener("input", updateSaveAlert);
+$("save-alert").addEventListener("click", (event) => {
+	runAlertAction(event.target, () => changeAlert(readAlert()));
 });
 
 // A tab left open overnight would show yesterday's paces, so load them again
 // when someone comes back to it, unless they're editing.
 document.addEventListener("visibilitychange", () => {
-	if (!document.hidden && !$("paces-view").hidden) load();
+	if (!document.hidden && !$("paces-view").hidden) refresh();
 });
 
-load();
+start();

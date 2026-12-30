@@ -13,21 +13,22 @@ It's less useful for short intervals, where it's usually better to keep the pace
 
 ## Status
 
-In progress. The program runs as a server that saves the hourly forecast for each city in use to Postgres. It has an API to create, read, update and delete profiles (a city and target paces), and reading a profile returns its adjusted paces for the next 24 hours. A small web page uses that API. People can turn on alerts, but only a test alert is sent so far.
+In progress. The web page shows the adjusted paces for a US city over the next 24 hours, and people can turn on a daily heat alert. It only runs locally so far.
 
 ## How it works
 
-Working now:
+The city and target paces are in the page's address, so there are no accounts and anyone can share their link:
 
-1. Every hour, fetch the hourly forecast for each city that has a profile from the [National Weather Service API](https://www.weather.gov/documentation/services-web-api) (US only, no key needed).
-2. Save it to Postgres. An hour that's already there is overwritten with the newer forecast. When a profile picks a city with no forecast yet, it's fetched right away.
-3. Save each runner's city and target paces as a profile, through the [API](#api).
-4. When a profile is read, add temperature and dew point (both °F) for each of the next 24 hours. The higher the sum, the bigger the slowdown, from 0% at 100 or below to 8-10% at 171-180. Above 180 it reports "too hot" instead of a pace.
-5. Apply the slowdown to each target pace, and merge neighboring hours that have the same result. The slowdown is a range, so one target pace becomes a fast and a slow end.
+```
+/?city=Houston,TX&paces=8:00,10:00
+```
 
-Not built yet:
+1. When someone opens a link, fetch the city's hourly forecast from the [National Weather Service API](https://www.weather.gov/documentation/services-web-api) (US only, no key needed) and save it to Postgres. If the saved one is less than 70 minutes old, use that instead.
+2. Add temperature and dew point (both °F) for each of the next 24 hours. The higher the sum, the bigger the slowdown, from 0% at 100 or below to 8-10% at 171-180. Above 180 it reports "too hot" instead of a pace.
+3. Apply the slowdown to each target pace, and merge neighboring hours that have the same result. The slowdown is a range, so one target pace becomes a fast and a slow end.
+4. For people with alerts, update their cities every hour, and send an alert at the time they picked if it's warm (temperature + dew point above 120) in the next 24 hours. Cool days stay quiet.
 
-6. Send a notification only when it's warm (temperature + dew point above 120), so cool days stay quiet.
+The browser remembers the last city and paces someone chose. The server only saves something for people who turn on alerts.
 
 Example paces for a hot day, with a target pace of 9:00-10:00 per mile:
 
@@ -67,7 +68,7 @@ You need Go and Docker.
    go run .
    ```
 
-The server creates its tables, adds the cities from `internal/store/cities.csv`, and fetches the forecasts right away, then every hour. Open http://localhost:8080 to use the page. Only cities with a profile are fetched, so a new database has no forecasts until you create a profile.
+The server creates its tables, and adds the cities from `internal/store/cities.csv`. Open http://localhost:8080 to use the page. Forecasts are fetched when someone opens a city, and every hour for cities with alerts.
 
 The list has 3,411 US places with at least 15,000 people, from [GeoNames](https://www.geonames.org) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), cut down to the columns we need. To add a place, add a line to the file and restart.
 
@@ -112,7 +113,9 @@ For development, set `WEB_DIR=internal/web` in `.env` and start the server from 
 
 ## Alerts
 
-Alerts use web push: the server sends a message to the browser maker's push service (Google, Apple, Mozilla or Microsoft), which delivers it to the phone, even when the page is closed. For now, turning alerts on sends one test alert, and nothing is sent automatically.
+Alerts use web push: the server sends a message to the browser maker's push service (Google, Apple, Mozilla or Microsoft), which delivers it to the phone, even when the page is closed.
+
+Turning alerts on sends a test alert and saves the browser, its city and the time in the `alerts` table. Every minute, the server looks for alerts that are due. If one can't be sent, it tries again after 5 minutes.
 
 It needs a pair of keys. Without them, the server runs without alerts. Make them once per server and add them to `.env`:
 
@@ -124,46 +127,34 @@ Keep the private key secret. With new keys, everyone has to turn alerts on again
 
 Browsers only allow push on HTTPS or `localhost`. On an iPhone, the page also has to be added to the Home Screen and opened from there.
 
+An icon on the Home Screen always opens the link it was made with. After a change, the page opened from the icon shows the newer settings that the browser remembers. For that, `manifest.json` must not have a `start_url`: the icon would open that page instead of the link. An iPhone uses the address that the page was loaded with, so after someone fills in the form, the page really opens the link instead of only changing the address.
+
 ## API
 
 | Route | Does | Success |
 |---|---|---|
 | `GET /cities?q=aus` | returns up to 10 cities whose name contains the text | 200 and `[{"id": ..., "name": ..., "state": ...}]` |
-| `POST /profiles` | creates a profile | 201 and the new ID |
-| `GET /profiles/{id}` | returns the profile and its adjusted paces | 200 and the profile |
-| `PUT /profiles/{id}` | replaces the city and all the paces | 200, no body |
-| `PUT /profiles/{id}/notify` | sets the notification time; the body is `{"notify_at": "20:00", "timezone": "America/Chicago"}` | 200, no body |
-| `DELETE /profiles/{id}` | deletes the profile | 200, no body |
+| `GET /paces?city=Houston,TX&paces=8:00,10:00` | returns the adjusted paces for the next 24 hours | 200 and the paces |
 | `GET /push/key` | returns the public key for push subscriptions | 200 and `{"key": ...}` |
-| `POST /profiles/{id}/push` | turns on alerts for a browser and sends a test alert; the body is its `PushSubscription` | 200, no body |
-| `DELETE /profiles/{id}/push` | turns them off; the body is `{"endpoint": ...}` | 200, no body |
+| `POST /alerts` | sends a test alert to a browser and turns on alerts for it | 200, no body |
+| `PUT /alerts` | changes the city and time | 200, no body |
+| `DELETE /alerts` | turns alerts off; the body is `{"endpoint": ...}` | 200, no body |
 
-`POST /profiles` and `PUT /profiles/{id}` take the same body. Both fields are required:
+Invalid input or an unknown city returns 400. Errors are plain text.
 
-```json
-{"city_id": 1, "paces_secs": [480, 540]}
-```
+### Paces
 
-- `city_id` comes from `GET /cities`.
-- `paces_secs` is 1 to 5 target paces in seconds per mile, each from 180 (3:00) to 1800 (30:00).
-
-Invalid input or an unknown city returns 400, and an unknown profile returns 404. Errors are plain text.
+- `city` is the name and state, as in `GET /cities`. Upper and lower case don't matter.
+- `paces` is 1 to 5 target paces per mile, each from 3:00 to 30:00.
 
 ```sh
-curl -d '{"city_id": 1, "paces_secs": [480, 540]}' localhost:8080/profiles
-curl localhost:8080/profiles/<id>
-curl -X PUT -d '{"city_id": 2, "paces_secs": [500]}' localhost:8080/profiles/<id>
-curl -X DELETE localhost:8080/profiles/<id>
+curl 'localhost:8080/paces?city=Houston,TX&paces=8:00'
 ```
-
-`GET` returns the profile with its adjustments:
 
 ```json
 {
-  "id": "<id>",
-  "city_id": 1,
-  "paces_secs": [480],
   "city": "Houston, TX",
+  "forecast_at": "2026-07-01T04:12:00-05:00",
   "adjustments": [
     {
       "target_secs": 480,
@@ -183,11 +174,26 @@ curl -X DELETE localhost:8080/profiles/<id>
 ```
 
 - Times are in the city's time zone. `end` is the start of the last hour, so this block runs until 8 AM.
+- `forecast_at` is when the forecast was fetched. It can be older if NWS is down, and it's null if there never was one. Then `blocks` is empty.
 - `warm` is false when temperature + dew point is 120 or less, so the slowdown is only a few seconds per mile. The page leaves those hours out and says so.
 - When `too_hot` is true, `fast_secs` and `slow_secs` are 0.
-- `blocks` is empty if the city has no forecast yet, such as when NWS was down when the profile was created. The hourly update tries again.
 
-There are no accounts: anyone who has a profile's ID can read and change it.
+### Alerts
+
+`POST /alerts` takes this body. `subscription` is the browser's `PushSubscription`:
+
+```json
+{
+  "subscription": {"endpoint": "...", "keys": {"p256dh": "...", "auth": "..."}},
+  "city": "Houston, TX",
+  "notify_at": "06:00",
+  "timezone": "America/Chicago"
+}
+```
+
+`PUT /alerts` takes the same with `"endpoint": "..."` instead of `subscription`, and returns 404 if alerts are off for that browser. `timezone` is the person's, which can differ from the city's.
+
+The endpoint is secret: whoever has it can change that browser's alert. It's only sent in the body, so it doesn't end up in logs of addresses.
 
 ## Tests
 
@@ -211,7 +217,7 @@ CI runs the tests against its own Postgres and fails if total coverage is below 
 
 Work happens on short-lived branches, merged into `main` through a pull request once CI passes. Small fixes, such as a typo, can go straight to `main`.
 
-Branch names are `type/short-description`, in lowercase with hyphens, such as `feat/profile-routes`:
+Branch names are `type/short-description`, in lowercase with hyphens, such as `feat/settings-in-link`:
 
 | Type | For |
 |---|---|
@@ -233,50 +239,41 @@ Branch names are `type/short-description`, in lowercase with hyphens, such as `f
 ### 1. Database
 
 - [x] Postgres running locally with Docker Compose
-- [x] Tables: `cities`, `hourly_forecasts`, `profiles`
+- [x] Tables: `cities`, `hourly_forecasts`, `alerts`
 - [x] Save forecasts: upsert by city and hour
 - [x] Forecast tests against a real Postgres, locally and in CI
 - [x] Read forecasts for a city between two times
-- [x] Save, read, update, and delete profiles, with tests
+- [x] Save, change, and delete alerts, with tests
 
 ### 2. Weather job
 
-- [x] Fetch the forecast every hour for every city
-- [x] Skip cities that have no profile
-- [x] Fetch the forecast right away when a profile picks a city that has none
+- [x] Fetch the forecast every hour for every city with alerts
+- [x] Fetch the forecast for other cities when someone opens them
 - [ ] Delete forecasts older than 30 days
 - [x] Graceful shutdown: wait for requests in progress before exiting
 - [x] Remove `config.json` and its code, now that cities come from the database
 
 ### 3. API
 
-- [x] `POST /profiles`, `GET`, `PUT` and `DELETE /profiles/{id}`
 - [x] US city list from GeoNames
 - [x] `GET /cities?q=`: search cities by name
-- [x] Adjusted paces for the next 24 hours in `GET /profiles/{id}`, in the city's time zone
+- [x] `GET /paces`: adjusted paces for the next 24 hours, in the city's time zone, with the settings in the address
 
 ### 4. Notifications
 
 - [x] Turn on web push alerts from the page, with a test alert
 - [x] Let people choose the notification time, in their own time zone
 
-Next, the daily alert, in three commits:
-
-- [ ] **Plan it.** Add `next_notify_at TIMESTAMPTZ` to `profiles`, and a `nextNotify(now, hour, minute, loc)` function with a table test: later today, already passed today, and the days the clocks change. Set it when someone saves their time.
-- [ ] **Find who is due.** Query the profiles with `next_notify_at <= now()` and their subscriptions, and move a profile on to its next time.
-- [ ] **Send it.** Every minute, for each profile that's due: send if any of the next 24 hours is above the limit, skip it if the forecast is too old, and plan the next day either way. Forget browsers that the push service says are gone. Then update the text on the page that says the daily alert isn't ready.
-
-Small things left over:
-
-- [ ] Test `UpdateNotificationTime` in `internal/store`: other profiles don't change, unknown profile, database error
-- [ ] Drop `last_notified`, which `next_notify_at` replaces
+- [x] Send the daily alert: every minute, find who is due, send it if it's warm, and plan the next day
+- [ ] Handle more than 100 due alerts per minute
 
 ### 5. Web page
 
-- [x] Sign-up form with a city search, and a credit to GeoNames
-- [x] See the paces for the next 24 hours, edit, or delete
-- [x] Remember the profile in the browser (`localStorage`), so returning visitors see their paces
-- [ ] Move that to a cookie, because Safari can clear `localStorage` after 7 days without a visit
+- [x] Form with a city search, and a credit to GeoNames
+- [x] See the paces for the next 24 hours, and edit them
+- [x] Settings in the address, with a Share button
+- [x] Remember them in the browser (`localStorage`), so returning visitors see their paces
+- [x] Check on an iPhone that a Home Screen icon keeps the settings from the link
 
 ### 6. Deployment
 

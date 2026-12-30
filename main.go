@@ -16,6 +16,7 @@ import (
 
 	"github.com/jackc/pgx/v5/pgxpool"
 
+	"github.com/Joe-ChenZ/run-condition-pace-adjustment/internal/alerts"
 	"github.com/Joe-ChenZ/run-condition-pace-adjustment/internal/api"
 	"github.com/Joe-ChenZ/run-condition-pace-adjustment/internal/nws"
 	"github.com/Joe-ChenZ/run-condition-pace-adjustment/internal/push"
@@ -107,7 +108,12 @@ func main() {
 	client := nws.NewClient(nwsBaseURL, httpClient)
 	go runForecastJob(app_ctx, pool, client)
 
-	srv := &http.Server{Addr: ":8080", Handler: api.Handler(pool, client, newNotifier(httpClient))}
+	notifier := newNotifier(httpClient)
+	if notifier != nil {
+		go alerts.Run(app_ctx, pool, notifier)
+	}
+
+	srv := &http.Server{Addr: ":8080", Handler: api.Handler(pool, client, notifier)}
 	// ListenAndServe blocks, so it runs in its own goroutine while main waits below.
 	go func() {
 		slog.Info("server starting", "addr", srv.Addr)

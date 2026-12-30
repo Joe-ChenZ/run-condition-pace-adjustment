@@ -4,7 +4,9 @@ package store
 import (
 	"context"
 	_ "embed"
+	"errors"
 	"fmt"
+	"strings"
 	"time"
 
 	"github.com/jackc/pgx/v5"
@@ -51,11 +53,11 @@ func (c City) String() string {
 	return c.Name + ", " + c.State
 }
 
-// citiesInUse returns the cities that at least one profile uses.
+// citiesInUse returns the cities that at least one alert is for.
 func citiesInUse(ctx context.Context, pool *pgxpool.Pool) ([]City, error) {
 	rows, err := pool.Query(ctx, `
 		SELECT id, name, state, lat, lon, timezone, forecast_at FROM cities
-		WHERE id IN (SELECT city_id FROM profiles)
+		WHERE id IN (SELECT city_id FROM alerts)
 		ORDER BY id`)
 	if err != nil {
 		return nil, fmt.Errorf("query cities: %w", err)
@@ -70,6 +72,29 @@ func GetCity(ctx context.Context, pool *pgxpool.Pool, id int) (City, error) {
 		Scan(&c.ID, &c.Name, &c.State, &c.Lat, &c.Lon, &c.Timezone, &c.ForecastAt)
 	if err != nil {
 		return City{}, fmt.Errorf("get city %d: %w", id, err)
+	}
+	return c, nil
+}
+
+// ErrUnknownCity means that a city isn't in the list.
+var ErrUnknownCity = errors.New("unknown city")
+
+// FindCity returns the city with a name such as "Austin, TX", ignoring case.
+func FindCity(ctx context.Context, pool *pgxpool.Pool, text string) (City, error) {
+	name, state, _ := strings.Cut(text, ",")
+	rows, err := pool.Query(ctx, `
+		SELECT id, name, state, lat, lon, timezone, forecast_at FROM cities
+		WHERE lower(name) = lower($1) AND lower(state) = lower($2)`,
+		strings.TrimSpace(name), strings.TrimSpace(state))
+	if err != nil {
+		return City{}, fmt.Errorf("find city: %w", err)
+	}
+	c, err := pgx.CollectExactlyOneRow(rows, pgx.RowToStructByPos[City])
+	if errors.Is(err, pgx.ErrNoRows) {
+		return City{}, ErrUnknownCity
+	}
+	if err != nil {
+		return City{}, fmt.Errorf("find city: %w", err)
 	}
 	return c, nil
 }
@@ -129,34 +154,4 @@ func LoadForecasts(
 		return nil, fmt.Errorf("read forecasts for city %d: %w", cityID, err)
 	}
 	return hours, nil
-}
-
-// DueProfile is someone whose alert should go out now.
-type DueProfile struct {
-	ProfileID string
-	CityID    int
-	NotifyAt  string // these two are for planning the next alert
-	Timezone  string
-}
-
-func ClaimDue(ctx context.Context, pool *pgxpool.Pool) ([]DueProfile, error) {
-	query := `
-	UPDATE profiles SET next_notify_at = now() + interval '5 minutes'
-	WHERE id IN (
-        SELECT id FROM profiles WHERE next_notify_at <= now()
-        ORDER BY next_notify_at LIMIT 100
-        FOR UPDATE SKIP LOCKED
-	)
-	RETURNING id, city_id, to_char(notify_at, 'HH24:MI'), coalesce(timezone, '')`
-
-	rows, err := pool.Query(ctx, query)
-	if err != nil {
-		return nil, fmt.Errorf("claim due profiles: %w", err)
-	}
-	due, err := pgx.CollectRows(rows, pgx.RowToStructByPos[DueProfile])
-	if err != nil {
-		return nil, fmt.Errorf("claim due profiles: %w", err)
-	}
-
-	return due, nil
 }

@@ -165,6 +165,37 @@ func TestGetCity(t *testing.T) {
 	assert.ErrorContains(t, err, "get city 999")
 }
 
+func TestFindCity(t *testing.T) {
+	tests := []struct {
+		text string
+		want string // empty means unknown
+	}{
+		{"Austin, TX", "Austin, TX"},
+		{"austin,tx", "Austin, TX"}, // as in a link
+		{"Austin", ""},
+		{"Austin, MN", ""},
+		{"Aus, TX", ""},
+		{"", ""},
+	}
+	db := testDB(t)
+	for _, tt := range tests {
+		t.Run(tt.text, func(t *testing.T) {
+			got, err := FindCity(t.Context(), db, tt.text)
+			if tt.want == "" {
+				assert.ErrorIs(t, err, ErrUnknownCity)
+				return
+			}
+			require.NoError(t, err)
+			assert.Equal(t, tt.want, got.String())
+		})
+	}
+
+	_, err := db.Exec(t.Context(), `DROP TABLE cities CASCADE`)
+	require.NoError(t, err)
+	_, err = FindCity(t.Context(), db, "Austin, TX")
+	assert.ErrorContains(t, err, "find city")
+}
+
 func TestAddCities(t *testing.T) {
 	db := testDB(t) // already has Houston and Austin
 	count := func() (n int) {
@@ -192,7 +223,7 @@ func TestAddCities(t *testing.T) {
 		c,
 	)
 
-	// Go must know every time zone, or the profile can't show its paces.
+	// Go must know every time zone, or the page can't show the paces.
 	rows, err := db.Query(t.Context(), `SELECT DISTINCT timezone FROM cities`)
 	require.NoError(t, err)
 	zones, err := pgx.CollectRows(rows, pgx.RowTo[string])
