@@ -99,31 +99,42 @@ func TestBrowser(t *testing.T) {
 }
 
 // A Home Screen icon always opens the link it was made with, so there the
-// paces that someone saved later must win.
+// paces that someone saved later must win. Phones say in different ways that
+// the page was opened from an icon.
 func TestBrowserIcon(t *testing.T) {
-	ctx, url := openBrowser(t)
-	// Pretend to be an iPhone's icon, before the page's own code runs.
-	_, err := chromedp.Call(ctx, page.AddScriptToEvaluateOnNewDocument,
-		page.AddScriptToEvaluateOnNewDocumentParams{Source: "navigator.standalone = true"})
-	require.NoError(t, err)
+	tests := []struct {
+		name    string
+		pretend string // JavaScript that runs before the page's own code
+	}{
+		{"iPhone", `navigator.standalone = true`},
+		{"Android", `window.matchMedia = (query) => ({ matches: query === "(display-mode: standalone)" })`},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			ctx, url := openBrowser(t)
+			_, err := chromedp.Call(ctx, page.AddScriptToEvaluateOnNewDocument,
+				page.AddScriptToEvaluateOnNewDocumentParams{Source: tt.pretend})
+			require.NoError(t, err)
 
-	const iconLink = "/?city=Houston,TX&paces=8:00"
-	require.NoError(t, chromedp.Do(ctx, chromedp.Navigate(url+iconLink), chromedp.WaitVisible("#paces-view")))
-	title, err := chromedp.Run(ctx, chromedp.Text("#pace-list h3"))
-	require.NoError(t, err)
-	assert.Equal(t, "8:00 target", title) // nothing saved yet, so it's the link
+			const iconLink = "/?city=Houston,TX&paces=8:00"
+			require.NoError(t, chromedp.Do(ctx, chromedp.Navigate(url+iconLink), chromedp.WaitVisible("#paces-view")))
+			title, err := chromedp.Run(ctx, chromedp.Text("#pace-list h3"))
+			require.NoError(t, err)
+			assert.Equal(t, "8:00 target", title) // nothing saved yet, so it's the link
 
-	require.NoError(t, chromedp.Do(ctx,
-		chromedp.Click("#edit"),
-		chromedp.SetValue(`[aria-label="Minutes"]`, "9"),
-		chromedp.Click(`[type="submit"]`),
-		chromedp.WaitVisible("#paces-view"),
-		chromedp.Navigate(url+iconLink), // open the icon again
-		chromedp.WaitVisible("#paces-view"),
-	))
-	title, err = chromedp.Run(ctx, chromedp.Text("#pace-list h3"))
-	require.NoError(t, err)
-	assert.Equal(t, "9:00 target", title)
+			require.NoError(t, chromedp.Do(ctx,
+				chromedp.Click("#edit"),
+				chromedp.SetValue(`[aria-label="Minutes"]`, "9"),
+				chromedp.Click(`[type="submit"]`),
+				chromedp.WaitVisible("#paces-view"),
+				chromedp.Navigate(url+iconLink), // open the icon again
+				chromedp.WaitVisible("#paces-view"),
+			))
+			title, err = chromedp.Run(ctx, chromedp.Text("#pace-list h3"))
+			require.NoError(t, err)
+			assert.Equal(t, "9:00 target", title)
+		})
+	}
 }
 
 func TestBrowserBadLink(t *testing.T) {

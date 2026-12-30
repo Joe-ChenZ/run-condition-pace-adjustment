@@ -1,6 +1,7 @@
 package main
 
 import (
+	"cmp"
 	"context"
 	"errors"
 	"log"
@@ -13,6 +14,7 @@ import (
 	"strings"
 	"syscall"
 	"time"
+	_ "time/tzdata" // the time zone list, because small server images don't have it
 
 	"github.com/jackc/pgx/v5/pgxpool"
 
@@ -113,7 +115,8 @@ func main() {
 		go alerts.Run(app_ctx, pool, notifier)
 	}
 
-	srv := &http.Server{Addr: ":8080", Handler: api.Handler(pool, client, notifier)}
+	port := cmp.Or(os.Getenv("PORT"), "8080") // hosts choose the port
+	srv := &http.Server{Addr: ":" + port, Handler: api.Handler(pool, client, notifier)}
 	// ListenAndServe blocks, so it runs in its own goroutine while main waits below.
 	go func() {
 		slog.Info("server starting", "addr", srv.Addr)

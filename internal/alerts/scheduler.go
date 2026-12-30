@@ -60,6 +60,7 @@ func sendIfWarm(ctx context.Context, pool *pgxpool.Pool, sender Sender, a store.
 		return err
 	}
 	if !pace.AnyWarm(hours) {
+		slog.Info("alert skipped: not warm", "city_id", a.CityID, "hours", len(hours))
 		return nil // cool enough, or no forecast yet
 	}
 	city, err := store.GetCity(ctx, pool, a.CityID)
@@ -71,9 +72,14 @@ func sendIfWarm(ctx context.Context, pool *pgxpool.Pool, sender Sender, a store.
 		Body:  "Your paces are slower in the next 24 hours. Tap to see them.",
 	})
 	if errors.Is(err, push.ErrGone) { // alerts were turned off in the browser
+		slog.Info("alert deleted: turned off in the browser", "city", city.String())
 		return store.DeleteAlert(ctx, pool, a.Subscription.Endpoint)
 	}
-	return err
+	if err != nil {
+		return err
+	}
+	slog.Info("alert sent", "city", city.String())
+	return nil
 }
 
 // planNext saves when this alert is due again.
