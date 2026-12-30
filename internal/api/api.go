@@ -7,6 +7,7 @@ import (
 	"errors"
 	"fmt"
 	"log/slog"
+	"math"
 	"net/http"
 	"regexp"
 	"strconv"
@@ -61,12 +62,16 @@ type adjustedPace struct {
 
 // paceBlock is a run of hours with the same adjusted pace.
 type paceBlock struct {
-	Start    time.Time `json:"start"`
-	End      time.Time `json:"end"` // the start of the last hour
-	FastSecs int       `json:"fast_secs"`
-	SlowSecs int       `json:"slow_secs"`
-	TooHot   bool      `json:"too_hot"`
-	Warm     bool      `json:"warm"` // false when the slowdown is only a few seconds
+	Start        time.Time `json:"start"`
+	End          time.Time `json:"end"` // the start of the last hour
+	FastSecs     int       `json:"fast_secs"`
+	SlowSecs     int       `json:"slow_secs"`
+	TooHot       bool      `json:"too_hot"`
+	Warm         bool      `json:"warm"` // false when the slowdown is only a few seconds
+	TempLow      int       `json:"temp_low"`
+	TempHigh     int       `json:"temp_high"`
+	DewPointLow  int       `json:"dew_point_low"`
+	DewPointHigh int       `json:"dew_point_high"`
 }
 
 type cityResponse struct {
@@ -222,12 +227,16 @@ func adjust(targetSecs int, hours []pace.ForecastHour, loc *time.Location) (adju
 	} // [] and not null in the JSON
 	for _, b := range blocks {
 		out.Blocks = append(out.Blocks, paceBlock{
-			Start:    b.Start.In(loc),
-			End:      b.End.In(loc),
-			FastSecs: int(b.Pace.Fast.Round(time.Second).Seconds()),
-			SlowSecs: int(b.Pace.Slow.Round(time.Second).Seconds()),
-			TooHot:   b.TooHot,
-			Warm:     b.Warm,
+			Start:        b.Start.In(loc),
+			End:          b.End.In(loc),
+			FastSecs:     int(b.Pace.Fast.Round(time.Second).Seconds()),
+			SlowSecs:     int(b.Pace.Slow.Round(time.Second).Seconds()),
+			TooHot:       b.TooHot,
+			Warm:         b.Warm,
+			TempLow:      int(math.Round(b.Low.TempF)),
+			TempHigh:     int(math.Round(b.High.TempF)),
+			DewPointLow:  int(math.Round(b.Low.DewPointF)),
+			DewPointHigh: int(math.Round(b.High.DewPointF)),
 		})
 	}
 	return out, nil

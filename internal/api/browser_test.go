@@ -48,7 +48,7 @@ func TestBrowser(t *testing.T) {
 		chromedp.Click("#city-results button"),
 		chromedp.SendKeys(`[aria-label="Minutes"]`, "8"),
 		chromedp.Click(`[type="submit"]`),
-		chromedp.WaitVisible("#pace-list table"),
+		chromedp.WaitVisible("#pace-list .block"),
 	)
 	require.NoError(t, err)
 	paces, err = chromedp.Run(ctx, chromedp.Text("#pace-list"))
@@ -64,12 +64,13 @@ func TestBrowser(t *testing.T) {
 	}
 	loadedFromForm := loadedWith()
 
-	err = chromedp.Do(ctx, chromedp.Reload(), chromedp.WaitVisible("#pace-list table"))
+	err = chromedp.Do(ctx, chromedp.Reload(), chromedp.WaitVisible("#pace-list .block"))
 	require.NoError(t, err)
 	afterReload, err = chromedp.Run(ctx, chromedp.Text("#pace-list"))
 	require.NoError(t, err)
 
 	assert.Contains(t, paces, "8:14–8:22")
+	assert.Contains(t, paces, "78° · dew 67°")
 	assert.Equal(t, paces, afterReload)
 
 	assert.Equal(t, "?city=Austin,TX&paces=8:00", loadedFromForm)
@@ -78,7 +79,7 @@ func TestBrowser(t *testing.T) {
 	// the page still remembers your own.
 	open := func(path string) (city, search string) {
 		require.NoError(t, chromedp.Do(ctx,
-			chromedp.Navigate(url+path), chromedp.WaitVisible("#pace-list table")))
+			chromedp.Navigate(url+path), chromedp.WaitVisible("#pace-list .block")))
 		city, err := chromedp.Run(ctx, chromedp.Text("#city-name"))
 		require.NoError(t, err)
 		search, err = chromedp.Run(ctx, chromedp.Evaluate[string]("location.search"))
@@ -118,9 +119,9 @@ func TestBrowserIcon(t *testing.T) {
 
 			const iconLink = "/?city=Houston,TX&paces=8:00"
 			require.NoError(t, chromedp.Do(ctx, chromedp.Navigate(url+iconLink), chromedp.WaitVisible("#paces-view")))
-			title, err := chromedp.Run(ctx, chromedp.Text("#pace-list h3"))
+			target, err := chromedp.Run(ctx, chromedp.Text("#pace-list .target"))
 			require.NoError(t, err)
-			assert.Equal(t, "8:00 target", title) // nothing saved yet, so it's the link
+			assert.Equal(t, "8:00", target) // nothing saved yet, so it's the link
 
 			require.NoError(t, chromedp.Do(ctx,
 				chromedp.Click("#edit"),
@@ -130,9 +131,9 @@ func TestBrowserIcon(t *testing.T) {
 				chromedp.Navigate(url+iconLink), // open the icon again
 				chromedp.WaitVisible("#paces-view"),
 			))
-			title, err = chromedp.Run(ctx, chromedp.Text("#pace-list h3"))
+			target, err = chromedp.Run(ctx, chromedp.Text("#pace-list .target"))
 			require.NoError(t, err)
-			assert.Equal(t, "9:00 target", title)
+			assert.Equal(t, "9:00", target)
 		})
 	}
 }

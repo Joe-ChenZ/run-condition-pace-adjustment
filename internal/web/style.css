@@ -55,8 +55,29 @@ footer p { margin-bottom: .25rem; }
 .card table { width: 100%; border-collapse: collapse; }
 .card th, .card td { padding: .5rem 0; border-top: 1px solid var(--line); }
 .card th { text-align: left; font-weight: normal; }
+#pace-actions { margin-bottom: 1.5rem; }
 .card td { text-align: right; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.card h3 + .hint { margin-bottom: .5rem; }
 
+/* Three columns: the hours, the target pace and the adjusted pace. subgrid makes
+   every block use the same columns, so the paces line up from top to bottom. */
+#pace-list { display: grid; grid-template-columns: 1fr auto auto; padding-block: .5rem; }
+.block, .paces { display: grid; grid-template-columns: subgrid; }
+.block { grid-column: 1 / -1; align-items: center; padding-block: .5rem; }
+.block + .block { border-top: 1px solid var(--line); }
+.paces { grid-column: 2 / -1; align-items: baseline; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pace { font-weight: 600; }
+.target { padding-left: .5rem; text-align: right; color: var(--muted); font-size: .875rem; }
+.target::after { content: "→"; position: relative; top: -.15em; margin: 0 .375rem; } /* level with the middle of the digits */
+
+/* how the paces are calculated */
+details { margin-top: 1.5rem; }
+details table { margin-bottom: 1rem; }
+details p:last-child { margin-bottom: 0; }
+summary { cursor: pointer; font-weight: 600; }
+details[open] summary { margin-bottom: .5rem; }
+
+/* alerts */
 #alert-time-field { margin-bottom: 1rem; }
 #alert-time { width: 9rem; }
 #save-alert { white-space: nowrap; }

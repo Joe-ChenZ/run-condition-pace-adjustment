@@ -57,6 +57,11 @@ function formatTime(text) {
         return cityTime(text).toLocaleString("en-US", { weekday: "short", hour: "numeric", minute: "2-digit", timeZone: "UTC" });
 }
 
+// cityName turns "Houston, TX" into "Houston".
+function cityName(city) {
+	return city.split(",")[0];
+}
+
 // ---- Paces: the API uses seconds, people use 8:30 ----
 
 function formatPace(secs) {
@@ -78,15 +83,18 @@ function cityTime(text) {
 	return new Date(text.slice(0, 19) + "Z");
 }
 
-function formatHours(block) {
+// formatHours writes a block's hours as "4 PM – 7 PM", with the weekday for
+// hours that aren't today.
+function formatHours(block, today) {
 	const start = cityTime(block.start);
 	const end = cityTime(block.end);
 	end.setUTCHours(end.getUTCHours() + 1); // block.end is the start of the last hour
 
 	const day = (d) => d.toLocaleDateString("en-US", { weekday: "short", timeZone: "UTC" });
 	const hour = (d) => d.toLocaleTimeString("en-US", { hour: "numeric", timeZone: "UTC" });
-	const endDay = day(end) === day(start) && end - start < 24 * 3600 * 1000 ? "" : day(end) + " ";
-	return `${day(start)} ${hour(start)} – ${endDay}${hour(end)}`;
+	const startDay = day(start) === day(today) ? "" : day(start) + " ";
+	const endDay = day(end) === day(start) ? "" : day(end) + " ";
+	return `${startDay}${hour(start)} – ${endDay}${hour(end)}`;
 }
 
 function formatBlockPace(block) {
@@ -96,55 +104,65 @@ function formatBlockPace(block) {
 	return fast === slow ? fast : `${fast}–${slow}`;
 }
 
-function paceCard(adjustment) {
-	const card = document.createElement("div");
-	card.className = "card";
-	const title = document.createElement("h3");
-	title.textContent = `${formatPace(adjustment.target_secs)} target`;
-	card.append(title);
-
-	if (adjustment.blocks.length === 0) {
-		const empty = document.createElement("p");
-		empty.className = "hint";
-		empty.textContent = "The forecast isn't here yet. Open the page again in a minute.";
-		card.append(empty);
-		return card;
-	}
-
-	const table = document.createElement("table");
-	for (const block of adjustment.blocks.filter((b) => b.warm)) {
-		const row = table.insertRow();
-		const when = document.createElement("th");
-		when.scope = "row";
-		when.textContent = formatHours(block);
-		row.append(when);
-		row.insertCell().textContent = formatBlockPace(block);
-	}
-	card.append(table);
-	return card;
+// formatWeather shows a range, because the weather changes within a block.
+function formatWeather(block) {
+	const range = (low, high) => (low === high ? `${low}°` : `${low}–${high}°`);
+	const temp = range(block.temp_low, block.temp_high);
+	const dewPoint = range(block.dew_point_low, block.dew_point_high);
+	return `${temp} · dew ${dewPoint}`;
 }
 
-// coolHoursText explains the hours that paceCard leaves out.
-function coolHoursText(blocks, allCool) {
-	if (allCool) {
-		return `Heat makes little or no difference in the next 24 hours. Run your target paces as they are.`;
+// textBox returns a <div> with a CSS class and a text.
+function textBox(className, text) {
+	const box = document.createElement("div");
+	box.className = className;
+	box.textContent = text;
+	return box;
+}
+
+// hoursBlock shows block number index: the hours and weather on the left, and
+// what each target pace becomes on the right. Only the weather splits the hours
+// into blocks, so they're the same for every pace.
+function hoursBlock(adjustments, index) {
+	const blocks = adjustments[0].blocks;
+	const when = textBox("when", formatHours(blocks[index], cityTime(blocks[0].start)));
+	when.append(textBox("hint", formatWeather(blocks[index])));
+
+	const paces = textBox("paces", "");
+	for (const adjustment of adjustments) {
+		paces.append(
+			textBox("target", formatPace(adjustment.target_secs)), // the CSS adds an arrow
+			textBox("pace", formatBlockPace(adjustment.blocks[index])),
+		);
 	}
-	if (blocks.some((b) => !b.warm)) {
-		return "Hours not listed are cool enough to run your target pace.";
+
+	const box = textBox("block", "");
+	box.append(when, paces);
+	return box;
+}
+
+// hoursNote explains the hours that showPaces leaves out.
+function hoursNote(blocks) {
+	if (blocks.length === 0) return "The forecast isn't here yet. Open the page again in a minute.";
+	if (blocks.every((b) => !b.warm)) {
+		return "Heat makes little or no difference in the next 24 hours. Run your target paces as they are.";
 	}
-	return "";
+	return blocks.some((b) => !b.warm) ? "Other hours: run your target pace." : "";
 }
 
 function showPaces(paces) {
 	shown = { ...paces, paces: paces.adjustments.map((a) => a.target_secs) };
 	history.replaceState(null, "", linkFor(shown)); // the address always matches the screen
 	$("city-name").textContent = shown.city;
-	// TODO: This probably needs to show local time in the given location. Just be more clear
-	$("forecast-at").textContent = shown.forecast_at ? ` · Updated ${formatTime(shown.forecast_at)}` : "";
-	const blocks = shown.adjustments.flatMap((a) => a.blocks);
-	const allCool = blocks.length > 0 && !blocks.some((b) => b.warm);
-	$("cool-hours").textContent = coolHoursText(blocks, allCool);
-	$("pace-list").replaceChildren(...(allCool ? [] : shown.adjustments.map(paceCard)));
+	const blocks = shown.adjustments[0].blocks;
+	$("pace-list").replaceChildren(
+		...blocks.flatMap((block, index) => (block.warm ? [hoursBlock(shown.adjustments, index)] : [])));
+	$("pace-list").hidden = !blocks.some((b) => b.warm);
+	$("hours-note").textContent = hoursNote(blocks);
+	// The time is in the city's time zone, like the hours in the list.
+	$("forecast-at").textContent = shown.forecast_at
+		? `Updated ${formatTime(shown.forecast_at)}, ${cityName(shown.city)} time`
+		: "";
 	$("paces-form").hidden = true;
 	$("paces-view").hidden = false;
 	showAlertTime();
@@ -332,7 +350,7 @@ async function updateAlerts() {
 		} catch {
 			return; // this server doesn't send alerts
 		}
-		show(`Get an alert on days when heat slows you down in ${shown.city}. You get one test alert right away.`, "Turn on alerts");
+		show(`Get an alert on days when heat slows you down in ${cityName(shown.city)}. We'll send a test right away.`, "Turn on alerts");
 	}
 }
 

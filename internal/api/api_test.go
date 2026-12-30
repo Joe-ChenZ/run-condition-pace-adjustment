@@ -194,7 +194,7 @@ func TestGetPaces(t *testing.T) {
 	client := fakeForecast{
 		hour(-1, 50, 40), // over, left out
 		hour(0, 78, 67),
-		hour(1, 78, 67),
+		hour(1, 75.6, 68.7),
 		hour(2, 105, 80),
 		hour(24, 50, 40), // too far ahead
 	}
@@ -215,8 +215,22 @@ func TestGetPaces(t *testing.T) {
 	assert.WithinDuration(t, now.Add(time.Hour), blocks[0].End, 0)
 	assert.Equal(t, 494, blocks[0].FastSecs) // 3% slower
 	assert.Equal(t, 502, blocks[0].SlowSecs) // 4.5% slower
+
 	assert.True(t, blocks[0].Warm)
+	assert.Equal(t, 76, blocks[0].TempLow) // 75.6, rounded
+	assert.Equal(t, 78, blocks[0].TempHigh)
+	assert.Equal(t, 67, blocks[0].DewPointLow)
+	assert.Equal(t, 69, blocks[0].DewPointHigh) // 68.7, rounded
+
 	assert.True(t, blocks[1].TooHot)
+
+	// The page shows both paces in one row, so their hours must be the same.
+	other := resp.Adjustments[1].Blocks
+	require.Len(t, other, len(blocks))
+	for i := range blocks {
+		assert.Equal(t, blocks[i].Start, other[i].Start)
+		assert.Equal(t, blocks[i].End, other[i].End)
+	}
 }
 
 // TestGetPacesWeatherDown checks that an old forecast is still shown if there's

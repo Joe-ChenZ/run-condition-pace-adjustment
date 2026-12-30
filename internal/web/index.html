@@ -21,9 +21,13 @@
 		<!-- app.js shows either the paces or the form. -->
 		<section id="paces-view" hidden>
 			<h2 id="city-name"></h2>
-			<p class="hint">Next 24 hours, in minutes per mile<span id="forecast-at"></span></p>
-			<p id="cool-hours"></p>
-			<div id="pace-list"></div>
+			<p class="hint">Next 24 hours, per mile</p>
+			<div id="pace-list" class="card"></div>
+			<p id="hours-note"></p>
+			<div class="actions" id="pace-actions">
+				<button type="button" id="edit" class="quiet">Edit</button>
+				<button type="button" id="share" class="quiet">Share</button>
+			</div>
 			<div id="alerts" class="card" hidden>
 				<h3>Heat alerts</h3>
 				<p id="alerts-hint" class="hint"></p>
@@ -37,10 +41,7 @@
 				</div>
 				<button type="button" id="alerts-button" class="quiet"></button>
 			</div>
-			<div class="actions">
-				<button type="button" id="edit">Edit</button>
-				<button type="button" id="share" class="quiet">Share</button>
-			</div>
+			<p id="forecast-at" class="hint"></p>
 		</section>
 
 		<form id="paces-form" hidden>
@@ -62,6 +63,25 @@
 				<button type="button" id="cancel" class="quiet" hidden>Cancel</button>
 			</div>
 		</form>
+
+		<!-- The numbers are tempDewBands in internal/pace/calculation_methods.go. -->
+		<details class="card">
+			<summary>How is this calculated?</summary>
+			<p>Add the temperature and the dew point, both in °F. The higher the sum, the more you slow down:</p>
+			<table>
+				<tr><th scope="row">120 or less</th><td>0–1%</td></tr>
+				<tr><th scope="row">121–130</th><td>1–2%</td></tr>
+				<tr><th scope="row">131–140</th><td>2–3%</td></tr>
+				<tr><th scope="row">141–150</th><td>3–4.5%</td></tr>
+				<tr><th scope="row">151–160</th><td>4.5–6%</td></tr>
+				<tr><th scope="row">161–170</th><td>6–8%</td></tr>
+				<tr><th scope="row">171–180</th><td>8–10%</td></tr>
+				<tr><th scope="row">Over 180</th><td>Too hot</td></tr>
+			</table>
+			<p>For a short run, aim for the faster end of the range. For a long one, start at the slower end, and slow down more if it feels hard.</p>
+			<p>For repeats, such as 800s, use about half the slowdown.</p>
+			<p class="hint">It doesn't count sun or wind, so slow down more in direct sun.</p>
+		</details>
 
 		<noscript>This page needs JavaScript.</noscript>
 	</main>
