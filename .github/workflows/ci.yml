@@ -23,7 +23,7 @@ jobs:
       - name: golangci-lint
         uses: golangci/golangci-lint-action@v8
         with:
-          version: latest
+          version: v2.16.0 # the same as in the README
 
   test:
     runs-on: ubuntu-latest
