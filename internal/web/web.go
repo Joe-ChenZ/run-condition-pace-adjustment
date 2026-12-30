@@ -2,7 +2,10 @@
 package web
 
 import (
+	"bytes"
+	"crypto/sha256"
 	"embed"
+	"fmt"
 	"io/fs"
 	"os"
 )
@@ -21,4 +24,24 @@ func Files() fs.FS {
 		return os.DirFS(dir)
 	}
 	return embedded
+}
+
+// Index returns index.html with a version in the addresses of its files, such as
+// /app.js?v=3f9a2c1b. The version comes from the file's content, so when a file
+// changes, browsers can't use an old copy of it with the new page.
+func Index() ([]byte, error) {
+	files := Files()
+	page, err := fs.ReadFile(files, "index.html")
+	if err != nil {
+		return nil, err
+	}
+	for _, name := range []string{"app.js", "style.css"} {
+		content, err := fs.ReadFile(files, name)
+		if err != nil {
+			return nil, err
+		}
+		address := fmt.Sprintf(`"/%s?v=%.4x"`, name, sha256.Sum256(content))
+		page = bytes.ReplaceAll(page, []byte(`"/`+name+`"`), []byte(address))
+	}
+	return page, nil
 }
