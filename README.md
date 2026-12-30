@@ -233,7 +233,7 @@ Branch names are `type/short-description`, in lowercase with hyphens, such as `f
 - [x] Pace adjustment from temperature + dew point
 - [x] NWS hourly forecast client, with `httptest` tests
 - [x] Rest-of-day pace ranges for multiple locations, grouped by hour
-- [x] ntfy client, and a rule for when it's warm enough to notify
+- [x] A rule for when it's warm enough to notify
 - [x] CI: formatting, lint, tests, minimum coverage
 
 ### 1. Database
