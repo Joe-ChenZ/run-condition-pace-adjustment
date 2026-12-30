@@ -32,8 +32,9 @@ type app struct {
 func Handler(pool *pgxpool.Pool, client store.Forecaster, alerts Notifier) http.Handler {
 	a := &app{pool: pool, client: client, alerts: alerts}
 	mux := http.NewServeMux()
+	mux.HandleFunc("GET /{$}", getPage) // {$} means only "/", not everything below it
 	files := http.FileServerFS(web.Files())
-	mux.HandleFunc("GET /", func(w http.ResponseWriter, r *http.Request) { // the web page
+	mux.HandleFunc("GET /", func(w http.ResponseWriter, r *http.Request) { // the files of the web page
 		w.Header().Set("Cache-Control", "no-cache") // always check for a newer version
 		files.ServeHTTP(w, r)
 	})
@@ -46,6 +47,20 @@ func Handler(pool *pgxpool.Pool, client store.Forecaster, alerts Notifier) http.
 		mux.HandleFunc("DELETE /alerts", a.turnOffAlerts)
 	}
 	return mux
+}
+
+func getPage(w http.ResponseWriter, _ *http.Request) {
+	page, err := web.Index()
+	if err != nil {
+		slog.Error("read page", "error", err)
+		http.Error(w, "something went wrong", http.StatusInternalServerError)
+		return
+	}
+	w.Header().Set("Content-Type", "text/html; charset=utf-8")
+	w.Header().Set("Cache-Control", "no-cache") // always check for a newer version
+	if _, err := w.Write(page); err != nil {
+		slog.Error("write response", "error", err)
+	}
 }
 
 type pacesResponse struct {
