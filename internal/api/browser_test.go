@@ -70,6 +70,7 @@ func TestBrowser(t *testing.T) {
 	require.NoError(t, err)
 
 	assert.Contains(t, paces, "8:14–8:22")
+	assert.Contains(t, paces, "78° · dew point 67°")
 	assert.Equal(t, paces, afterReload)
 
 	assert.Equal(t, "?city=Austin,TX&paces=8:00", loadedFromForm)

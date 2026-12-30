@@ -96,6 +96,14 @@ function formatBlockPace(block) {
 	return fast === slow ? fast : `${fast}–${slow}`;
 }
 
+// formatWeather shows a range, because the weather changes within a block.
+function formatWeather(block) {
+	const range = (low, high) => (low === high ? `${low}°` : `${low}–${high}°`);
+	const temp = range(block.temp_low, block.temp_high);
+	const dewPoint = range(block.dew_point_low, block.dew_point_high);
+	return `${temp} · dew point ${dewPoint}`;
+}
+
 function paceCard(adjustment) {
 	const card = document.createElement("div");
 	card.className = "card";
@@ -117,6 +125,10 @@ function paceCard(adjustment) {
 		const when = document.createElement("th");
 		when.scope = "row";
 		when.textContent = formatHours(block);
+		const weather = document.createElement("div");
+		weather.className = "hint";
+		weather.textContent = formatWeather(block);
+		when.append(weather);
 		row.append(when);
 		row.insertCell().textContent = formatBlockPace(block);
 	}
