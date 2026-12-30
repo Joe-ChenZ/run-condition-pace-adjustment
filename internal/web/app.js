@@ -151,8 +151,11 @@ function showPaces(paces) {
 	shown = { ...paces, paces: paces.adjustments.map((a) => a.target_secs) };
 	history.replaceState(null, "", linkFor(shown)); // the address always matches the screen
 	$("city-name").textContent = shown.city;
-	// TODO: This probably needs to show local time in the given location. Just be more clear
-	$("forecast-at").textContent = shown.forecast_at ? ` · Updated ${formatTime(shown.forecast_at)}` : "";
+    // The time is in the city's time zone, like the hours in the cards.
+	const city = shown.city.split(",")[0]; // "Houston, TX" becomes "Houston"
+	$("forecast-at").textContent = shown.forecast_at
+			? ` · Updated ${formatTime(shown.forecast_at)}, ${city} time`
+			: "";
 	const blocks = shown.adjustments.flatMap((a) => a.blocks);
 	const allCool = blocks.length > 0 && !blocks.some((b) => b.warm);
 	$("cool-hours").textContent = coolHoursText(blocks, allCool);
