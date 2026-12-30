@@ -68,7 +68,7 @@ You need Go and Docker.
    go run .
    ```
 
-The server creates its tables, and adds the cities from `internal/store/cities.csv`. Open http://localhost:8080 to use the page. Forecasts are fetched when someone opens a city, and every hour for cities with alerts.
+The server creates its tables, and adds the cities from `internal/store/cities.csv`. Open http://localhost:8080 to use the page, or set `PORT` to use another port. Forecasts are fetched when someone opens a city, and every hour for cities with alerts.
 
 The list has 3,411 US places with at least 15,000 people, from [GeoNames](https://www.geonames.org) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), cut down to the columns we need. To add a place, add a line to the file and restart.
 
