@@ -57,6 +57,14 @@ footer p { margin-bottom: .25rem; }
 .card th { text-align: left; font-weight: normal; }
 .card td { text-align: right; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
 
+/* how the paces are calculated */
+details { margin-top: 1.5rem; }
+details table { margin-bottom: 1rem; }
+details p:last-child { margin-bottom: 0; }
+summary { cursor: pointer; font-weight: 600; }
+details[open] summary { margin-bottom: .5rem; }
+
+/* alerts */
 #alert-time-field { margin-bottom: 1rem; }
 #alert-time { width: 9rem; }
 #save-alert { white-space: nowrap; }

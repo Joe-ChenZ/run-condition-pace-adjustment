@@ -63,6 +63,25 @@
 			</div>
 		</form>
 
+		<!-- The numbers are tempDewBands in internal/pace/calculation_methods.go. -->
+		<details class="card">
+			<summary>How is this calculated?</summary>
+			<p>Add the temperature and the dew point, both in °F. The higher the sum, the more you slow down:</p>
+			<table>
+				<tr><th scope="row">120 or less</th><td>0–1%</td></tr>
+				<tr><th scope="row">121–130</th><td>1–2%</td></tr>
+				<tr><th scope="row">131–140</th><td>2–3%</td></tr>
+				<tr><th scope="row">141–150</th><td>3–4.5%</td></tr>
+				<tr><th scope="row">151–160</th><td>4.5–6%</td></tr>
+				<tr><th scope="row">161–170</th><td>6–8%</td></tr>
+				<tr><th scope="row">171–180</th><td>8–10%</td></tr>
+				<tr><th scope="row">Over 180</th><td>Too hot</td></tr>
+			</table>
+			<p>For a short run, aim for the faster end of the range. For a long one, start at the slower end, and slow down more if it feels hard.</p>
+			<p>For repeats, such as 800s, use about half the slowdown.</p>
+			<p class="hint">It doesn't count sun or wind, so slow down more in direct sun.</p>
+		</details>
+
 		<noscript>This page needs JavaScript.</noscript>
 	</main>
 
