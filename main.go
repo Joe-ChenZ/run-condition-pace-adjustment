@@ -16,8 +16,6 @@ import (
 	"time"
 	_ "time/tzdata" // the time zone list, because small server images don't have it
 
-	"github.com/jackc/pgx/v5/pgxpool"
-
 	"github.com/Joe-ChenZ/run-condition-pace-adjustment/internal/alerts"
 	"github.com/Joe-ChenZ/run-condition-pace-adjustment/internal/api"
 	"github.com/Joe-ChenZ/run-condition-pace-adjustment/internal/nws"
@@ -26,34 +24,6 @@ import (
 )
 
 const nwsBaseURL = "https://api.weather.gov"
-
-func runForecastJob(ctx context.Context, pool *pgxpool.Pool, client *nws.Client) {
-
-	// open the database, create tables, build the NWS client
-
-	ticker := time.NewTicker(time.Hour)
-	defer ticker.Stop()
-	for {
-		start := time.Now()
-		if err := store.UpdateForecasts(ctx, pool, client); err != nil {
-			slog.Error("update forecasts", "error", err)
-		}
-		slog.Info(
-			"update finished",
-			"took",
-			time.Since(start),
-			"next",
-			start.Add(time.Hour).Format("3:04 PM"),
-		)
-
-		select {
-		case <-ticker.C: // an hour passed, go around again
-		case <-ctx.Done(): // asked to stop
-			log.Print("shutting down")
-			return
-		}
-	}
-}
 
 // newNotifier returns nil if there are no keys: the server then runs without alerts.
 func newNotifier(httpClient *http.Client) api.Notifier {
@@ -108,11 +78,10 @@ func main() {
 
 	httpClient := &http.Client{Timeout: 10 * time.Second}
 	client := nws.NewClient(nwsBaseURL, httpClient)
-	go runForecastJob(app_ctx, pool, client)
 
 	notifier := newNotifier(httpClient)
 	if notifier != nil {
-		go alerts.Run(app_ctx, pool, notifier)
+		go alerts.Run(app_ctx, pool, client, notifier)
 	}
 
 	port := cmp.Or(os.Getenv("PORT"), "8080") // hosts choose the port
