@@ -114,6 +114,8 @@ The page is plain HTML, CSS and JavaScript in `internal/web`, with no build step
 
 For development, set `WEB_DIR=internal/web` in `.env` and start the server from the project's root folder. It then reads the files from that folder, so you only need to refresh the browser to see a change. Don't set it on a real server.
 
+The API always uses miles and °F. The page converts to km and °C in `app.js`. It remembers the chosen units in the browser, and adds them to its address (`&units=km,F`), because on an iPhone, a new Home Screen icon only knows the address.
+
 The table under "How is this calculated?" repeats the numbers of `tempDewBands` in `internal/pace/calculation_methods.go`. If you change one, change the other.
 
 ## Alerts
@@ -312,6 +314,7 @@ Branch names are `type/short-description`, in lowercase with hyphens, such as `f
 - [x] Check on an iPhone that a Home Screen icon keeps the settings from the link
 - [x] Show the temperature and dew point, and explain the calculation
 - [x] Link to a feedback form
+- [x] Switch between miles and km, and °F and °C
 
 ### 6. Deployment
 
