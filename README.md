@@ -308,14 +308,14 @@ Branch names are `type/short-description`, in lowercase with hyphens, such as `f
 - [x] Remember them in the browser (`localStorage`), so returning visitors see their paces
 - [x] Check on an iPhone that a Home Screen icon keeps the settings from the link
 - [x] Show the temperature and dew point, and explain the calculation
-- [ ] Link to a feedback form
+- [x] Link to a feedback form
 
 ### 6. Deployment
 
 - [ ] Replace the old ntfy topic before making the repo public or sharing it
 - [ ] Docker image for the app
 - [x] Host it with HTTPS
-- [ ] Move the database to the same region as the app
+- [x] Move the database to the same region as the app
 - [ ] Share it with testers and ask whether they used the numbers
 
 ### Later
