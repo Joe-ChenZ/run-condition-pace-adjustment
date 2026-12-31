@@ -18,12 +18,12 @@ import (
 
 	"github.com/Joe-ChenZ/run-condition-pace-adjustment/internal/alerts"
 	"github.com/Joe-ChenZ/run-condition-pace-adjustment/internal/api"
-	"github.com/Joe-ChenZ/run-condition-pace-adjustment/internal/nws"
+	"github.com/Joe-ChenZ/run-condition-pace-adjustment/internal/openmeteo"
 	"github.com/Joe-ChenZ/run-condition-pace-adjustment/internal/push"
 	"github.com/Joe-ChenZ/run-condition-pace-adjustment/internal/store"
 )
 
-const nwsBaseURL = "https://api.weather.gov"
+const openMeteoURL = "https://api.open-meteo.com"
 
 // newNotifier returns nil if there are no keys: the server then runs without alerts.
 func newNotifier(httpClient *http.Client) api.Notifier {
@@ -77,7 +77,7 @@ func main() {
 	}
 
 	httpClient := &http.Client{Timeout: 10 * time.Second}
-	client := nws.NewClient(nwsBaseURL, httpClient)
+	client := openmeteo.NewClient(openMeteoURL, httpClient)
 
 	notifier := newNotifier(httpClient)
 	if notifier != nil {

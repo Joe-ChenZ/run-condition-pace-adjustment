@@ -25,7 +25,7 @@ The city and target paces are in the page's address, so there are no accounts an
 /?city=Houston,TX&paces=8:00,10:00
 ```
 
-1. When someone opens a link, fetch the city's hourly forecast from the [National Weather Service API](https://www.weather.gov/documentation/services-web-api) (US only, no key needed) and save it to Postgres. If the saved one is less than an hour old, use that instead.
+1. When someone opens a link, fetch the city's hourly forecast from the [Open-Meteo API](https://open-meteo.com/en/docs) (worldwide, no key needed, free for non-commercial use up to 10,000 calls a day) and save it to Postgres. If the saved one is less than an hour old, use that instead.
 2. Add temperature and dew point (both °F) for each of the next 24 hours. The higher the sum, the bigger the slowdown, from 0% at 100 or below to 8-10% at 171-180. Above 180 it reports "too hot" instead of a pace.
 3. Apply the slowdown to each target pace, and merge neighboring hours that have the same result. The slowdown is a range, so one target pace becomes a fast and a slow end.
 4. For people with alerts, get a new forecast at the time they picked, and send the alert if it's warm (temperature + dew point above 120) in the next 24 hours. Cool days stay quiet.
@@ -185,7 +185,7 @@ curl 'localhost:8080/paces?city=Houston,TX&paces=8:00'
 ```
 
 - Times are in the city's time zone. `end` is the start of the last hour, so this block runs until 8 AM.
-- `forecast_at` is when the forecast was fetched. It can be older if NWS is down, and it's null if there never was one. Then `blocks` is empty.
+- `forecast_at` is when the forecast was fetched. It can be older if Open-Meteo is down, and it's null if there never was one. Then `blocks` is empty.
 - `warm` is false when temperature + dew point is 120 or less, so the slowdown is only a few seconds per mile. The page leaves those hours out and says so.
 - When `too_hot` is true, `fast_secs` and `slow_secs` are 0.
 - The temperatures and dew points are in °F, rounded: the lowest and highest in the block.
@@ -287,6 +287,7 @@ Branch names are `type/short-description`, in lowercase with hyphens, such as `f
 ### 2. Weather job
 
 - [x] Fetch the forecast right before sending an alert
+- [x] Forecasts from Open-Meteo instead of NWS, which only covers the US
 - [x] Fetch the forecast for other cities when someone opens them
 - [ ] Delete forecasts older than 30 days
 - [x] Graceful shutdown: wait for requests in progress before exiting

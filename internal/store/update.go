@@ -11,8 +11,8 @@ import (
 	"github.com/Joe-ChenZ/run-condition-pace-adjustment/internal/pace"
 )
 
-// Forecaster is what this package needs from a weather client. nws.Client has
-// this method, so this package doesn't have to import nws.
+// Forecaster is what this package needs from a weather client.
+// openmeteo.Client has this method, so this package doesn't have to import it.
 type Forecaster interface {
 	GetForecast(ctx context.Context, lat, lon float64) ([]pace.ForecastHour, error)
 }
