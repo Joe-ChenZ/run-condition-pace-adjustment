@@ -1,0 +1,19 @@
+<!-- The source of icon-192.png and icon-512.png. It isn't served. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+	<defs>
+		<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+			<stop offset="0" stop-color="#ffb347"/>
+			<stop offset=".55" stop-color="#f9772b"/>
+			<stop offset="1" stop-color="#d9480f"/>
+		</linearGradient>
+	</defs>
+	<rect width="512" height="512" fill="url(#sky)"/>
+	<circle cx="256" cy="250" r="176" fill="#ffe3a3"/>
+	<path d="M0 426H512V512H0Z" fill="#5c1d06"/>
+	<g transform="translate(2 4)" fill="none" stroke="#5c1d06" stroke-width="34" stroke-linecap="round" stroke-linejoin="round">
+		<circle cx="314" cy="132" r="32" fill="#5c1d06" stroke="none"/>
+		<path d="M284 200L250 292" stroke-width="50"/>
+		<path d="M288 200L330 244L378 222M276 196L214 208L190 262" stroke-width="26"/>
+		<path d="M254 296L318 334L302 406H324M246 296L212 366L134 372"/>
+	</g>
+</svg>
