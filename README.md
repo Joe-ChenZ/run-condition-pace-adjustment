@@ -245,7 +245,7 @@ go tool cover -func=coverage.out | tail -1
 go tool cover -html=coverage.out
 ```
 
-CI runs the tests against its own Postgres and fails if total coverage is below 70%. It also runs golangci-lint. To run that before each commit, turn on the commit hook: see [Tools](#tools).
+CI runs the tests against its own Postgres and fails if total coverage is below 70%. It also runs golangci-lint, and `govulncheck`, which looks for known security problems in the code and its dependencies. To run golangci-lint before each commit, turn on the commit hook: see [Tools](#tools).
 
 ## Branches
 
