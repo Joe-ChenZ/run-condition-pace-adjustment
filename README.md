@@ -247,6 +247,8 @@ go tool cover -html=coverage.out
 
 CI runs the tests against its own Postgres and fails if total coverage is below 70%. It also runs golangci-lint, and `govulncheck`, which looks for known security problems in the code and its dependencies. To run golangci-lint before each commit, turn on the commit hook: see [Tools](#tools).
 
+Once a month, Dependabot opens pull requests with updates for the dependencies.
+
 ## Branches
 
 Work happens on short-lived branches, merged into `main` through a pull request once CI passes. Small fixes, such as a typo, can go straight to `main`.
