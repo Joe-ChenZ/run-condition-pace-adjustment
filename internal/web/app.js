@@ -332,7 +332,8 @@ async function updateAlerts() {
 	if (!alertsSupported) {
 		// Only iPhones and iPads have navigator.standalone. It's false in a normal tab.
 		if (window.isSecureContext && navigator.standalone === false) {
-			show("To get alerts on this device, tap your browser's Share button, then Add to Home Screen, and open the page from there.", "");
+			show("Get an alert on days when heat slows you down. On this device, it needs an icon first:", "");
+			$("icon-steps").hidden = false;
 		}
 		return;
 	}
