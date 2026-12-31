@@ -220,6 +220,7 @@ The server needs these variables:
 
 - Railway sets `PORT`. Leave out `WEB_DIR` and `TEST_DATABASE_URL`, which are for development.
 - Keep "Serverless" off: a sleeping server doesn't send alerts.
+- Set the healthcheck path to `/`. Railway then waits until a new version answers before it replaces the old one.
 - Keep the app and the database in the same region, because each request makes several queries.
 - In Cloudflare, set Browser Cache TTL to "Respect Existing Headers". Otherwise browsers keep the old page for hours after a deploy.
 
