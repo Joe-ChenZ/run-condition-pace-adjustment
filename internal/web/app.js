@@ -62,6 +62,53 @@ function cityName(city) {
 	return city.split(",")[0];
 }
 
+// ---- Units: the API and the links always use miles and °F ----
+
+const KM_PER_MILE = 1.609344;
+const inUS = navigator.language.endsWith("-US");
+
+// The units someone chose, such as "km,F", or null. They're also in the address,
+// because a new Home Screen icon on an iPhone doesn't know what's in localStorage.
+let chosenUnits = localStorage.getItem("units") ?? new URLSearchParams(location.search).get("units");
+if (!/^(mi|km),(F|C)$/.test(chosenUnits)) chosenUnits = null;
+
+// Two separate units, because some people run in km but know the weather in °F.
+const units = { pace: inUS ? "mi" : "km", temp: inUS ? "F" : "C" };
+if (chosenUnits) [units.pace, units.temp] = chosenUnits.split(",");
+
+// withUnits returns a link with the chosen units, instead of any it had.
+function withUnits(link) {
+	return link.replace(/&units=[^&]*/, "") + (chosenUnits ? `&units=${chosenUnits}` : "");
+}
+
+// These two convert the seconds of a pace, and showTemp a temperature.
+const fromMile = (secs) => (units.pace === "km" ? Math.round(secs / KM_PER_MILE) : secs);
+const toMile = (secs) => (units.pace === "km" ? Math.round(secs * KM_PER_MILE) : secs);
+const showTemp = (f) => (units.temp === "C" ? Math.round((f - 32) / 1.8) : f);
+
+const perUnit = () => (units.pace === "km" ? "per km" : "per mile");
+
+// showUnits updates the switches and the form's "per mile".
+function showUnits() {
+	for (const button of document.querySelectorAll("[data-unit]")) {
+		button.setAttribute("aria-pressed", button.dataset.unit === units[button.dataset.kind]);
+	}
+	$("per-unit").textContent = perUnit();
+}
+
+// changeUnit converts the paces view, but not what's typed in the form: 5:00
+// stays 5:00, because then the switch says what the person meant.
+function changeUnit({ kind, unit }) {
+	units[kind] = unit;
+	chosenUnits = `${units.pace},${units.temp}`;
+	localStorage.setItem("units", chosenUnits);
+	showUnits();
+	if ($("paces-view").hidden) return;
+	showPaces(shown);
+	// Really load the new address, for Add to Home Screen on an iPhone: see save.
+	if (navigator.standalone === false) location.reload();
+}
+
 // ---- Paces: the API uses seconds, people use 8:30 ----
 
 function formatPace(secs) {
@@ -99,16 +146,16 @@ function formatHours(block, today) {
 
 function formatBlockPace(block) {
 	if (block.too_hot) return "Too hot";
-	const fast = formatPace(block.fast_secs);
-	const slow = formatPace(block.slow_secs);
+	const fast = formatPace(fromMile(block.fast_secs));
+	const slow = formatPace(fromMile(block.slow_secs));
 	return fast === slow ? fast : `${fast}–${slow}`;
 }
 
 // formatWeather shows a range, because the weather changes within a block.
 function formatWeather(block) {
 	const range = (low, high) => (low === high ? `${low}°` : `${low}–${high}°`);
-	const temp = range(block.temp_low, block.temp_high);
-	const dewPoint = range(block.dew_point_low, block.dew_point_high);
+	const temp = range(showTemp(block.temp_low), showTemp(block.temp_high));
+	const dewPoint = range(showTemp(block.dew_point_low), showTemp(block.dew_point_high));
 	return `${temp} · dew ${dewPoint}`;
 }
 
@@ -131,7 +178,7 @@ function hoursBlock(adjustments, index) {
 	const paces = textBox("paces", "");
 	for (const adjustment of adjustments) {
 		paces.append(
-			textBox("target", formatPace(adjustment.target_secs)), // the CSS adds an arrow
+			textBox("target", formatPace(fromMile(adjustment.target_secs))), // the CSS adds an arrow
 			textBox("pace", formatBlockPace(adjustment.blocks[index])),
 		);
 	}
@@ -152,7 +199,7 @@ function hoursNote(blocks) {
 
 function showPaces(paces) {
 	shown = { ...paces, paces: paces.adjustments.map((a) => a.target_secs) };
-	history.replaceState(null, "", linkFor(shown)); // the address always matches the screen
+	history.replaceState(null, "", withUnits(linkFor(shown))); // the address always matches the screen
 	$("city-name").textContent = shown.city;
 	const blocks = shown.adjustments[0].blocks;
 	$("pace-list").replaceChildren(
@@ -187,11 +234,12 @@ function firstLink() {
 
 // start shows the paces for the first link, or the empty form if there is none.
 async function start() {
-	const link = firstLink();
+	let link = firstLink();
 	if (!link) {
 		showForm();
 		return;
 	}
+	link = withUnits(link);
 	$("loading").hidden = false;
 	if (link !== location.search && !openedFromIcon) {
 		location.replace(link); // not only history.replaceState: see save
@@ -438,7 +486,7 @@ function addPaceInput(secs) {
 	row.setAttribute("role", "group");
 	row.setAttribute("aria-label", "Target pace");
 
-	const [min, sec] = secs === null ? ["", ""] : formatPace(secs).split(":");
+	const [min, sec] = secs === null ? ["", ""] : formatPace(fromMile(secs)).split(":");
 	const minutes = paceBox("Minutes", "8", min);
 	const seconds = paceBox("Seconds", "30", sec);
 	minutes.addEventListener("beforeinput", (event) => {
@@ -525,9 +573,13 @@ function readForm() {
 	const paces = [];
 	for (const row of $("pace-inputs").children) {
 		const [minutes, seconds] = row.querySelectorAll("input");
-		const secs = parsePace(minutes.value.trim(), seconds.value.trim());
-		if (secs === null) throw new Error("Fill in minutes and seconds for each pace, such as 8 and 30.");
-		if (secs < 180 || secs > 1800) throw new Error("Each pace must be between 3:00 and 30:00 per mile.");
+		const typed = parsePace(minutes.value.trim(), seconds.value.trim());
+		if (typed === null) throw new Error("Fill in minutes and seconds for each pace, such as 8 and 30.");
+		const secs = toMile(typed);
+		if (secs < 180 || secs > 1800) {
+			const [min, max] = [180, 1800].map((limit) => formatPace(fromMile(limit)));
+			throw new Error(`Each pace must be between ${min} and ${max} ${perUnit()}.`);
+		}
 		paces.push(secs);
 	}
 	return { city: pickedCity, paces };
@@ -548,7 +600,7 @@ async function save(event) {
 		if (!moveAlert && !openedFromIcon) {
 			// Really open the link, because on an iPhone, Add to Home Screen uses
 			// the address that the page was loaded with.
-			location.assign(link);
+			location.assign(withUnits(link));
 			return;
 		}
 		showPaces(paces);
@@ -582,6 +634,9 @@ $("cancel").addEventListener("click", () => {
 	showPaces(shown);
 });
 $("share").addEventListener("click", share);
+for (const button of document.querySelectorAll("[data-unit]")) {
+	button.addEventListener("click", () => changeUnit(button.dataset));
+}
 $("alerts-button").addEventListener("click", (event) => {
 	runAlertAction(event.target, async () => await alertsOn() ? turnOffAlerts() : turnOnAlerts());
 });
@@ -596,4 +651,5 @@ document.addEventListener("visibilitychange", () => {
 	if (!document.hidden && !$("paces-view").hidden) refresh();
 });
 
+showUnits();
 start();

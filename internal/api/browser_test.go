@@ -18,7 +18,8 @@ import (
 // that has the page open. It returns Chrome's context and the server's address.
 func openBrowser(t *testing.T) (context.Context, string) {
 	t.Helper()
-	t.Setenv("WEB_DIR", "") // use the built-in page, whatever .env says
+	t.Setenv("WEB_DIR", "")       // use the built-in page, whatever .env says
+	t.Setenv("LANGUAGE", "en_US") // Chrome's language decides the units to start with
 	now := time.Now().Truncate(time.Hour)
 	hot := fakeForecast{{Start: now, Conditions: pace.Conditions{TempF: 78, DewPointF: 67}}}
 
@@ -146,4 +147,85 @@ func TestBrowserBadLink(t *testing.T) {
 	require.NoError(t, err)
 	assert.Equal(t, "Can't show these paces: unknown city.", message)
 	require.NoError(t, chromedp.Do(ctx, chromedp.WaitVisible("#paces-form"))) // to pick another one
+}
+
+// The API and the link stay per mile, so only the page converts.
+func TestBrowserUnits(t *testing.T) {
+	ctx, url := openBrowser(t)
+	text := func(selector string) string {
+		text, err := chromedp.Run(ctx, chromedp.Text(selector))
+		require.NoError(t, err)
+		return text
+	}
+
+	require.NoError(t, chromedp.Do(ctx,
+		chromedp.SendKeys("#city", "aus"),
+		chromedp.Click("#city-results button"),
+		chromedp.SendKeys(`[aria-label="Minutes"]`, "5"),
+		chromedp.Click(`#paces-form [data-unit="km"]`), // 5:00 stays 5:00
+		chromedp.Click(`[type="submit"]`),
+		chromedp.WaitVisible("#pace-list .block"),
+	))
+	link, err := chromedp.Run(ctx, chromedp.Evaluate[string]("location.search"))
+	require.NoError(t, err)
+	assert.Equal(t, "?city=Austin,TX&paces=8:03&units=km,F", link)
+	assert.Equal(t, "5:00", text("#pace-list .target"))
+	assert.Equal(t, "5:09–5:14", text("#pace-list .pace"))
+	assert.Contains(t, text("#pace-list"), "78° · dew 67°") // the temperature has its own switch
+
+	require.NoError(t, chromedp.Do(ctx, chromedp.Click(`[data-unit="C"]`)))
+	assert.Equal(t, "5:00", text("#pace-list .target"))
+	assert.Contains(t, text("#pace-list"), "26° · dew 19°")
+
+	require.NoError(t, chromedp.Do(ctx, chromedp.Click(`#paces-view [data-unit="mi"]`)))
+	assert.Equal(t, "8:03", text("#pace-list .target"))
+
+	// The browser remembers both units.
+	require.NoError(t, chromedp.Do(ctx, chromedp.Navigate(url), chromedp.WaitVisible("#pace-list .block")))
+	assert.Equal(t, "8:03", text("#pace-list .target"))
+	assert.Contains(t, text("#pace-list"), "26° · dew 19°")
+}
+
+// Outside the US, a new visitor starts with km and °C.
+func TestBrowserUnitsAbroad(t *testing.T) {
+	ctx, url := openBrowser(t)
+	_, err := chromedp.Call(ctx, page.AddScriptToEvaluateOnNewDocument,
+		page.AddScriptToEvaluateOnNewDocumentParams{
+			Source: `Object.defineProperty(navigator, "language", { get: () => "en-SG" })`,
+		})
+	require.NoError(t, err)
+
+	require.NoError(t, chromedp.Do(ctx,
+		chromedp.Navigate(url+"/?city=Houston,TX&paces=8:03"), chromedp.WaitVisible("#pace-list .block")))
+	paces, err := chromedp.Run(ctx, chromedp.Text("#pace-list"))
+	require.NoError(t, err)
+	assert.Contains(t, paces, "26° · dew 19°")
+	assert.Contains(t, paces, "5:09–5:14")
+}
+
+// A new Home Screen icon on an iPhone has an empty localStorage, so it only
+// knows the units from the address that the page was loaded with.
+func TestBrowserUnitsIcon(t *testing.T) {
+	ctx, url := openBrowser(t)
+	_, err := chromedp.Call(ctx, page.AddScriptToEvaluateOnNewDocument,
+		page.AddScriptToEvaluateOnNewDocumentParams{Source: `navigator.standalone = false`}) // Safari
+	require.NoError(t, err)
+
+	const loadedWith = `new URL(performance.getEntriesByType("navigation")[0].name).search`
+	const want = "?city=Houston,TX&paces=8:03&units=km,F"
+	require.NoError(t, chromedp.Do(ctx,
+		chromedp.Navigate(url+"/?city=Houston,TX&paces=8:03"),
+		chromedp.Click(`#paces-view [data-unit="km"]`),
+	))
+	require.Eventually(t, func() bool { // the page loads again
+		address, err := chromedp.Run(ctx, chromedp.Evaluate[string](loadedWith))
+		return err == nil && address == want
+	}, 5*time.Second, 50*time.Millisecond)
+
+	_, err = chromedp.Run(ctx, chromedp.Evaluate[any]("localStorage.clear()"))
+	require.NoError(t, err)
+	require.NoError(t, chromedp.Do(ctx, chromedp.Navigate(url+"/"+want), chromedp.WaitVisible("#pace-list .block")))
+	target, err := chromedp.Run(ctx, chromedp.Text("#pace-list .target"))
+	require.NoError(t, err)
+	assert.Equal(t, "5:00", target)
 }

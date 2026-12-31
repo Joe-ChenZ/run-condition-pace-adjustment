@@ -25,7 +25,17 @@
 		<!-- app.js shows either the paces or the form. -->
 		<section id="paces-view" hidden>
 			<h2 id="city-name"></h2>
-			<p class="hint">Next 24 hours, per mile</p>
+			<div class="with-units">
+				<p class="hint">Next 24 hours</p>
+				<div class="units" role="group" aria-label="Pace unit">
+					<button type="button" data-kind="pace" data-unit="mi">mi</button>
+					<button type="button" data-kind="pace" data-unit="km">km</button>
+				</div>
+				<div class="units" role="group" aria-label="Temperature unit">
+					<button type="button" data-kind="temp" data-unit="F">°F</button>
+					<button type="button" data-kind="temp" data-unit="C">°C</button>
+				</div>
+			</div>
 			<div id="pace-list" class="card"></div>
 			<p id="hours-note"></p>
 			<div class="actions" id="pace-actions">
@@ -65,7 +75,11 @@
 			<p id="city-hint" class="hint">US only. If yours isn't listed, pick the nearest one.</p>
 
 			<fieldset>
-				<legend>Target paces, per mile</legend>
+				<legend>Target paces, <span id="per-unit"></span></legend>
+				<div class="units" role="group" aria-label="Pace unit">
+					<button type="button" data-kind="pace" data-unit="mi">mi</button>
+					<button type="button" data-kind="pace" data-unit="km">km</button>
+				</div>
 				<div id="pace-inputs"></div>
 				<button type="button" id="add-pace" class="quiet">Add a pace</button>
 			</fieldset>
@@ -90,6 +104,7 @@
 				<tr><th scope="row">171–180</th><td>8–10%</td></tr>
 				<tr><th scope="row">Over 180</th><td>Too hot</td></tr>
 			</table>
+			<p class="hint">In °C, multiply the sum by 1.8 and add 64 first.</p>
 			<p>For a short run, aim for the faster end of the range. For a long one, start at the slower end, and slow down more if it feels hard.</p>
 			<p>For repeats, such as 800s, use about half the slowdown.</p>
 			<p class="hint">It doesn't count sun or wind, so slow down more in direct sun.</p>
