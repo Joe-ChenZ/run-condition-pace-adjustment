@@ -28,7 +28,7 @@ jobs:
       # Only reports problems in code that this project really calls. It can start
       # failing without a change here, when someone finds a new problem.
       - name: Check for known vulnerabilities
-        run: go run golang.org/x/vuln/cmd/govulncheck@latest ./...
+        run: go run golang.org/x/vuln/cmd/govulncheck@1.11.0 ./...
 
   test:
     runs-on: ubuntu-latest
