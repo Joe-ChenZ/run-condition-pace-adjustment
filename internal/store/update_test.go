@@ -3,7 +3,6 @@ package store
 import (
 	"context"
 	"errors"
-	"fmt"
 	"testing"
 	"time"
 
@@ -31,15 +30,6 @@ func (f fakeForecaster) GetForecast(
 	return testHours(78), nil
 }
 
-// addAlerts adds one alert for each city, because only cities with an alert are
-// updated every hour.
-func addAlerts(t *testing.T, db *pgxpool.Pool, cityIDs ...int) {
-	t.Helper()
-	for i, id := range cityIDs {
-		require.NoError(t, SaveAlert(t.Context(), db, testAlert(fmt.Sprint("phone ", i), id), fakeTime))
-	}
-}
-
 // updatedCities returns the names of the cities with a saved forecast.
 func updatedCities(t *testing.T, db *pgxpool.Pool) []string {
 	t.Helper()
@@ -49,76 +39,6 @@ func updatedCities(t *testing.T, db *pgxpool.Pool) []string {
 	names, err := pgx.CollectRows(rows, pgx.RowTo[string])
 	require.NoError(t, err)
 	return names
-}
-
-func TestUpdateForecasts(t *testing.T) {
-	tests := []struct {
-		name   string
-		alerts []int // the city of each alert
-		want   []string
-	}{
-		{"no alerts", nil, []string{}},
-		{"skips a city without an alert", []int{2}, []string{"Austin"}},
-		{"two alerts in one city", []int{1, 1}, []string{"Houston"}},
-		{"every city has an alert", []int{1, 2}, []string{"Houston", "Austin"}},
-	}
-
-	for _, tt := range tests {
-		t.Run(tt.name, func(t *testing.T) {
-			db := testDB(t)
-			addAlerts(t, db, tt.alerts...)
-			require.NoError(t, UpdateForecasts(t.Context(), db, fakeForecaster{}))
-			assert.Equal(t, tt.want, updatedCities(t, db))
-		})
-	}
-}
-
-// TestUpdateForecastsOneCityFails breaks Houston and checks that Austin is
-// still saved. Houston is the one that fails because it comes first: if the
-// loop stopped at the first error, Austin would be missing.
-func TestUpdateForecastsOneCityFails(t *testing.T) {
-	tests := []struct {
-		name       string
-		houstonErr error
-		breakDB    string
-		wantErr    string
-	}{
-		{
-			"forecast request fails",
-			errors.New("status 500"),
-			``,
-			"get forecast for Houston, TX: status 500",
-		},
-		{
-			"forecast can't be saved",
-			nil,
-			`ALTER TABLE hourly_forecasts ADD CHECK (city_id <> 1)`,
-			"Houston, TX: save forecasts",
-		},
-	}
-
-	for _, tt := range tests {
-		t.Run(tt.name, func(t *testing.T) {
-			db := testDB(t)
-			addAlerts(t, db, 1, 2)
-			_, err := db.Exec(t.Context(), tt.breakDB)
-			require.NoError(t, err)
-
-			err = UpdateForecasts(t.Context(), db, fakeForecaster{houstonErr: tt.houstonErr})
-			require.ErrorContains(t, err, tt.wantErr)
-
-			assert.Equal(t, []string{"Austin"}, updatedCities(t, db))
-		})
-	}
-}
-
-func TestUpdateForecastsListCitiesFails(t *testing.T) {
-	db := testDB(t)
-	_, err := db.Exec(t.Context(), `DROP TABLE cities CASCADE`)
-	require.NoError(t, err)
-
-	err = UpdateForecasts(t.Context(), db, fakeForecaster{})
-	assert.ErrorContains(t, err, "list cities")
 }
 
 func TestEnsureForecast(t *testing.T) {
@@ -133,7 +53,7 @@ func TestEnsureForecast(t *testing.T) {
 	}{
 		{"never fetched", nil, true},
 		{"old", ago(2 * time.Hour), true},
-		{"new enough", ago(time.Hour), false},
+		{"new enough", ago(50 * time.Minute), false},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
@@ -156,9 +76,25 @@ func TestEnsureForecast(t *testing.T) {
 }
 
 func TestEnsureForecastError(t *testing.T) {
-	db := testDB(t)
-	houston, err := GetCity(t.Context(), db, 1)
-	require.NoError(t, err)
-	err = EnsureForecast(t.Context(), db, fakeForecaster{houstonErr: errors.New("status 500")}, houston)
-	assert.ErrorContains(t, err, "get forecast for Houston, TX: status 500")
+	tests := []struct {
+		name       string
+		houstonErr error
+		breakDB    string
+		wantErr    string
+	}{
+		{"request fails", errors.New("status 500"), ``, "get forecast for Houston, TX: status 500"},
+		{"can't be saved", nil, `DROP TABLE hourly_forecasts`, "Houston, TX: save forecasts"},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			db := testDB(t)
+			houston, err := GetCity(t.Context(), db, 1)
+			require.NoError(t, err)
+			_, err = db.Exec(t.Context(), tt.breakDB)
+			require.NoError(t, err)
+
+			err = EnsureForecast(t.Context(), db, fakeForecaster{houstonErr: tt.houstonErr}, houston)
+			assert.ErrorContains(t, err, tt.wantErr)
+		})
+	}
 }

@@ -4,6 +4,7 @@ package alerts
 import (
 	"context"
 	"errors"
+	"fmt"
 	"log/slog"
 	"time"
 
@@ -19,11 +20,11 @@ type Sender interface {
 }
 
 // Run sends the alerts that are due, every minute, until ctx is canceled.
-func Run(ctx context.Context, pool *pgxpool.Pool, sender Sender) {
+func Run(ctx context.Context, pool *pgxpool.Pool, client store.Forecaster, sender Sender) {
 	ticker := time.NewTicker(time.Minute)
 	defer ticker.Stop()
 	for {
-		if err := sendDue(ctx, pool, sender); err != nil {
+		if err := sendDue(ctx, pool, client, sender); err != nil {
 			slog.Error("send due alerts", "error", err)
 		}
 
@@ -35,11 +36,12 @@ func Run(ctx context.Context, pool *pgxpool.Pool, sender Sender) {
 	}
 }
 
-func sendDue(ctx context.Context, pool *pgxpool.Pool, sender Sender) error {
+func sendDue(ctx context.Context, pool *pgxpool.Pool, client store.Forecaster, sender Sender) error {
 	due, err := store.ClaimDue(ctx, pool)
 	if err != nil {
 		return err
 	}
+	refreshForecasts(ctx, pool, client, due)
 	for _, a := range due {
 		if err := sendIfWarm(ctx, pool, sender, a); err != nil {
 			slog.Error("send alert", "error", err)
@@ -52,6 +54,29 @@ func sendDue(ctx context.Context, pool *pgxpool.Pool, sender Sender) error {
 	return nil
 }
 
+// refreshForecasts gets a new forecast for the city of each alert, once per city.
+// Failures are only logged, because the saved forecast covers the next days too.
+func refreshForecasts(ctx context.Context, pool *pgxpool.Pool, client store.Forecaster, due []store.Alert) {
+	// Leaves time to send the alerts: after 5 minutes, they're due again.
+	ctx, cancel := context.WithTimeout(ctx, 2*time.Minute)
+	defer cancel()
+
+	done := map[int]bool{} // city IDs
+	for _, a := range due {
+		if done[a.CityID] {
+			continue
+		}
+		done[a.CityID] = true
+		city, err := store.GetCity(ctx, pool, a.CityID)
+		if err == nil {
+			err = store.EnsureForecast(ctx, pool, client, city)
+		}
+		if err != nil {
+			slog.Error("refresh forecast", "error", err)
+		}
+	}
+}
+
 // sendIfWarm sends an alert if any of the next 24 hours is warm in its city.
 func sendIfWarm(ctx context.Context, pool *pgxpool.Pool, sender Sender, a store.Alert) error {
 	from := time.Now().Truncate(time.Hour)
@@ -59,9 +84,12 @@ func sendIfWarm(ctx context.Context, pool *pgxpool.Pool, sender Sender, a store.
 	if err != nil {
 		return err
 	}
+	if len(hours) == 0 {
+		return fmt.Errorf("no forecast for city %d", a.CityID)
+	}
 	if !pace.AnyWarm(hours) {
 		slog.Info("alert skipped: not warm", "city_id", a.CityID, "hours", len(hours))
-		return nil // cool enough, or no forecast yet
+		return nil
 	}
 	city, err := store.GetCity(ctx, pool, a.CityID)
 	if err != nil {

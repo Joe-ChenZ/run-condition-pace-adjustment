@@ -2,7 +2,6 @@ package store
 
 import (
 	"context"
-	"errors"
 	"fmt"
 	"log/slog"
 	"time"
@@ -12,39 +11,18 @@ import (
 	"github.com/Joe-ChenZ/run-condition-pace-adjustment/internal/pace"
 )
 
-// Forecaster is what this package needs from a weather client. nws.Client has
-// this method, so this package doesn't have to import nws.
+// Forecaster is what this package needs from a weather client.
+// openmeteo.Client has this method, so this package doesn't have to import it.
 type Forecaster interface {
 	GetForecast(ctx context.Context, lat, lon float64) ([]pace.ForecastHour, error)
 }
 
-// UpdateForecasts fetches and saves the forecast for every city that has an
-// alert. If one city fails, the others are still updated.
-func UpdateForecasts(ctx context.Context, pool *pgxpool.Pool, client Forecaster) error {
-	ctx, cancel := context.WithTimeout(ctx, 30*time.Second)
-	defer cancel()
-
-	cities, err := citiesInUse(ctx, pool)
-	if err != nil {
-		return fmt.Errorf("list cities: %w", err)
-	}
-
-	var errs []error
-	for _, c := range cities {
-		if err := updateCity(ctx, pool, client, c); err != nil {
-			errs = append(errs, err)
-		}
-	}
-	return errors.Join(errs...)
-}
-
-// maxForecastAge is a bit more than the hour between two UpdateForecasts, so
-// a city that's updated anyway isn't fetched twice.
-const maxForecastAge = 70 * time.Minute
+// maxForecastAge is how old a saved forecast can be before it's fetched again.
+const maxForecastAge = time.Hour
 
 // EnsureForecast fetches a city's forecast, unless the saved one is new enough.
-// UpdateForecasts only updates cities with alerts, so the others are fetched
-// when someone looks at them.
+// It's for right before someone needs it: when they open the page, or when their
+// alert is due.
 func EnsureForecast(ctx context.Context, pool *pgxpool.Pool, client Forecaster, c City) error {
 	if c.ForecastAt != nil && time.Since(*c.ForecastAt) < maxForecastAge {
 		return nil
