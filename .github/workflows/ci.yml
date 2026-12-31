@@ -25,6 +25,11 @@ jobs:
         with:
           version: v2.16.0 # the same as in the README
 
+      # Only reports problems in code that this project really calls. It can start
+      # failing without a change here, when someone finds a new problem.
+      - name: Check for known vulnerabilities
+        run: go run golang.org/x/vuln/cmd/govulncheck@latest ./...
+
   test:
     runs-on: ubuntu-latest
     services:

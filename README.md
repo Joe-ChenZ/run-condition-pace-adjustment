@@ -220,6 +220,7 @@ The server needs these variables:
 
 - Railway sets `PORT`. Leave out `WEB_DIR` and `TEST_DATABASE_URL`, which are for development.
 - Keep "Serverless" off: a sleeping server doesn't send alerts.
+- Set the healthcheck path to `/`. Railway then waits until a new version answers before it replaces the old one.
 - Keep the app and the database in the same region, because each request makes several queries.
 - In Cloudflare, set Browser Cache TTL to "Respect Existing Headers". Otherwise browsers keep the old page for hours after a deploy.
 
@@ -245,7 +246,9 @@ go tool cover -func=coverage.out | tail -1
 go tool cover -html=coverage.out
 ```
 
-CI runs the tests against its own Postgres and fails if total coverage is below 70%. It also runs golangci-lint. To run that before each commit, turn on the commit hook: see [Tools](#tools).
+CI runs the tests against its own Postgres and fails if total coverage is below 70%. It also runs golangci-lint, and `govulncheck`, which looks for known security problems in the code and its dependencies. To run golangci-lint before each commit, turn on the commit hook: see [Tools](#tools).
+
+Once a month, Dependabot opens pull requests with updates for the dependencies.
 
 ## Branches
 
