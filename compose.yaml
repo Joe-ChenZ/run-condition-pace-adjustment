@@ -14,4 +14,4 @@ services:
       retries: 15
 
 volumes:
-  pgdata:
+  pgdata18:
