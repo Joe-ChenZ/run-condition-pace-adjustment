@@ -19,10 +19,45 @@ import (
 // the keys to encrypt messages for it.
 type Subscription = webpush.Subscription
 
-// Message is what the service worker (sw.js) shows.
+// Message is what the phone shows.
 type Message struct {
 	Title string `json:"title"`
 	Body  string `json:"body"`
+}
+
+// payload has the message twice. Most browsers run the service worker (sw.js),
+// which reads Title and Body. iPhones don't always wake it up, such as after a
+// night. Since iOS 18.4, they can show an alert without it, if it has the fields
+// below. This is called Declarative Web Push:
+// https://webkit.org/blog/16535/meet-declarative-web-push/
+type payload struct {
+	Message
+	WebPush      int          `json:"web_push"` // always 8030, which marks this format
+	Notification notification `json:"notification"`
+}
+
+type notification struct {
+	Message
+	Navigate string `json:"navigate"` // the page to open after a tap
+	Tag      string `json:"tag"`      // a new alert replaces the old one, as in sw.js
+}
+
+func (c *Client) payload(m Message) payload {
+	return payload{
+		Message:      m,
+		WebPush:      8030,
+		Notification: notification{Message: m, Navigate: c.subject, Tag: "heat"},
+	}
+}
+
+// Service returns which push service a subscription belongs to, such as
+// web.push.apple.com. Unlike the whole endpoint, it's safe to log.
+func Service(s Subscription) string {
+	u, err := url.Parse(s.Endpoint)
+	if err != nil {
+		return "unknown"
+	}
+	return u.Hostname()
 }
 
 var errBadSubscription = errors.New("invalid push subscription")
@@ -61,8 +96,8 @@ type Client struct {
 	http       *http.Client
 }
 
-// NewClient returns a Client. The subject is a URL or email address where the
-// push services can reach whoever runs the server.
+// NewClient returns a Client. The subject is the URL of the website: push
+// services want to know who sends the messages, and a tap on an alert opens it.
 func NewClient(publicKey, privateKey, subject string, httpClient *http.Client) *Client {
 	return &Client{publicKey: publicKey, privateKey: privateKey, subject: subject, http: httpClient}
 }
@@ -73,7 +108,7 @@ func (c *Client) PublicKey() string {
 }
 
 func (c *Client) Send(ctx context.Context, s Subscription, m Message) error {
-	body, err := json.Marshal(m)
+	body, err := json.Marshal(c.payload(m))
 	if err != nil {
 		return fmt.Errorf("encode message: %w", err)
 	}

@@ -136,7 +136,9 @@ It needs a pair of keys. Without them, the server runs without alerts. Make them
 go run ./cmd/pushkeys >> .env
 ```
 
-Keep the private key secret. With new keys, everyone has to turn alerts on again. On a real server, also set `VAPID_SUBJECT` to its URL, so the push services know who to contact.
+Keep the private key secret. With new keys, everyone has to turn alerts on again. On a real server, also set `VAPID_SUBJECT` to its URL: the push services want to know who sends the alerts, and on an iPhone, a tap on an alert opens it.
+
+Since iOS 18.4, iPhones show an alert without running `sw.js`, so it also arrives when the page hasn't been open for a while. For that, the alert has to be in the format of [Declarative Web Push](https://webkit.org/blog/16535/meet-declarative-web-push/).
 
 Browsers only allow push on HTTPS or `localhost`. On an iPhone, the page also has to be added to the Home Screen and opened from there.
 
