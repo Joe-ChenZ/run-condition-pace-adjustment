@@ -4,6 +4,7 @@ import (
 	"crypto/ecdh"
 	"crypto/rand"
 	"encoding/base64"
+	"io"
 	"net/http"
 	"net/http/httptest"
 	"testing"
@@ -101,6 +102,7 @@ func TestSend(t *testing.T) {
 			}
 			assert.Contains(t, got.Get("Authorization"), client.PublicKey())
 			assert.Equal(t, "43200", got.Get("TTL"))
+			assert.Equal(t, "high", got.Get("Urgency")) // or a sleeping phone may get it later
 		})
 	}
 }
@@ -115,4 +117,32 @@ func TestSendDoesNotLeakTheEndpoint(t *testing.T) {
 	).Send(t.Context(), newSubscription(t, server.URL+"/secret"), Message{})
 	require.Error(t, err)
 	assert.NotContains(t, err.Error(), "secret")
+}
+
+// Plays the phone: it decrypts what the push service gets. Without web_push and
+// notification, iPhones have to wake up sw.js to show the alert.
+func TestSendArrives(t *testing.T) {
+	const auth = "16 random bytes!"
+	key, err := ecdh.P256().GenerateKey(rand.Reader)
+	require.NoError(t, err)
+	var body []byte
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		body, _ = io.ReadAll(r.Body)
+		w.WriteHeader(http.StatusCreated)
+	}))
+	defer server.Close()
+	encode := base64.RawURLEncoding.EncodeToString
+	s := Subscription{Endpoint: server.URL, Keys: webpush.Keys{
+		P256dh: encode(key.PublicKey().Bytes()), Auth: encode([]byte(auth)),
+	}}
+	require.NoError(t, newClient(t, server.Client()).Send(t.Context(), s, Message{Title: "Hi", Body: "Test"}))
+	assert.JSONEq(t, `{
+		"title": "Hi", "body": "Test", "web_push": 8030,
+		"notification": {"title": "Hi", "body": "Test", "navigate": "https://example.com", "tag": "heat"}
+	}`, decrypt(t, key, auth, body))
+}
+
+func TestService(t *testing.T) {
+	assert.Equal(t, "web.push.apple.com", Service(Subscription{Endpoint: "https://web.push.apple.com/secret"}))
+	assert.Equal(t, "unknown", Service(Subscription{Endpoint: "https://bad host/secret"}))
 }

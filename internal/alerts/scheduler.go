@@ -106,7 +106,7 @@ func sendIfWarm(ctx context.Context, pool *pgxpool.Pool, sender Sender, a store.
 	if err != nil {
 		return err
 	}
-	slog.Info("alert sent", "city", city.String())
+	slog.Info("alert sent", "city", city.String(), "service", push.Service(a.Subscription))
 	return nil
 }
 

@@ -7,7 +7,10 @@ import (
 	"testing"
 	"time"
 
+	"github.com/chromedp/cdproto/browser"
+	"github.com/chromedp/cdproto/cdp"
 	"github.com/chromedp/cdproto/page"
+	"github.com/chromedp/cdproto/serviceworker"
 	"github.com/chromedp/chromedp"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -239,4 +242,51 @@ func TestBrowserHalfHours(t *testing.T) {
 		cityTime("2026-07-01T05:30:00+05:30"))`))
 	require.NoError(t, err)
 	assert.Equal(t, "5:30 AM – 8:30 AM", strings.ReplaceAll(hours, "\u202f", " ")) // Chrome's narrow space
+}
+
+// Chrome gives sw.js an alert, as it does when one arrives from the server, and
+// the test looks at what sw.js shows.
+func TestBrowserAlert(t *testing.T) {
+	t.Setenv("DBUS_SESSION_BUS_ADDRESS", "disabled:") // don't show it on your own desktop
+	ctx, url := openBrowser(t)
+	_, err := chromedp.CallBrowser(ctx, browser.SetPermission, browser.SetPermissionParams{
+		Permission: &browser.PermissionDescriptor{Name: "notifications"},
+		Setting:    "granted",
+		Origin:     url,
+	})
+	require.NoError(t, err)
+
+	// Chrome's own extensions have service workers too, so wait for ours.
+	installed := make(chan serviceworker.RegistrationID, 10)
+	require.NoError(t, chromedp.Listen(ctx, func(event any) {
+		if e, ok := event.(*serviceworker.EventWorkerRegistrationUpdated); ok {
+			for _, r := range e.Registrations {
+				if r.ScopeURL == url+"/" {
+					installed <- r.RegistrationID
+				}
+			}
+		}
+	}))
+	_, err = chromedp.Call(ctx, serviceworker.Enable, cdp.Empty{})
+	require.NoError(t, err)
+	_, err = chromedp.Run(ctx, chromedp.Evaluate[bool](
+		`navigator.serviceWorker.register("/sw.js").then(() => navigator.serviceWorker.ready).then(() => true)`,
+		chromedp.EvalAwaitPromise))
+	require.NoError(t, err)
+
+	_, err = chromedp.Call(ctx, serviceworker.DeliverPushMessage, serviceworker.DeliverPushMessageParams{
+		Origin:         url,
+		RegistrationID: <-installed,
+		Data:           `{"title": "Heat in Houston, TX", "body": "Tap to see them."}`,
+	})
+	require.NoError(t, err)
+
+	var shown string
+	require.Eventually(t, func() bool {
+		shown, err = chromedp.Run(ctx, chromedp.Evaluate[string](`navigator.serviceWorker.ready
+			.then((worker) => worker.getNotifications())
+			.then((all) => all.map((n) => n.title + ": " + n.body).join())`, chromedp.EvalAwaitPromise))
+		return err == nil && shown != ""
+	}, 5*time.Second, 50*time.Millisecond)
+	assert.Equal(t, "Heat in Houston, TX: Tap to see them.", shown)
 }
