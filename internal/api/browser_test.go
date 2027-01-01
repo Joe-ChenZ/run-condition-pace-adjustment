@@ -3,6 +3,7 @@ package api
 import (
 	"context"
 	"net/http/httptest"
+	"strings"
 	"testing"
 	"time"
 
@@ -228,4 +229,14 @@ func TestBrowserUnitsIcon(t *testing.T) {
 	target, err := chromedp.Run(ctx, chromedp.Text("#pace-list .target"))
 	require.NoError(t, err)
 	assert.Equal(t, "5:00", target)
+}
+
+// In India, the hours of the forecast start at half past.
+func TestBrowserHalfHours(t *testing.T) {
+	ctx, _ := openBrowser(t)
+	hours, err := chromedp.Run(ctx, chromedp.Evaluate[string](`formatHours(
+		{ start: "2026-07-01T05:30:00+05:30", end: "2026-07-01T07:30:00+05:30" },
+		cityTime("2026-07-01T05:30:00+05:30"))`))
+	require.NoError(t, err)
+	assert.Equal(t, "5:30 AM – 8:30 AM", strings.ReplaceAll(hours, "\u202f", " ")) // Chrome's narrow space
 }
