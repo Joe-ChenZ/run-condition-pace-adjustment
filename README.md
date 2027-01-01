@@ -25,7 +25,7 @@ The city and target paces are in the page's address, so there are no accounts an
 /?city=Houston,TX&paces=8:00,10:00
 ```
 
-1. When someone opens a link, fetch the city's hourly forecast from the [Open-Meteo API](https://open-meteo.com/en/docs) (worldwide, no key needed, free for non-commercial use up to 10,000 calls a day) and save it to Postgres. If the saved one is less than an hour old, use that instead.
+1. When someone opens a link, fetch the city's hourly forecast from the [Open-Meteo API](https://open-meteo.com/en/docs) (worldwide, no key needed, free for non-commercial use up to 10,000 calls a day) and save it to Postgres. If the saved one is less than an hour old, or the server already made 8,000 calls that day, use that instead.
 2. Add temperature and dew point (both °F) for each of the next 24 hours. The higher the sum, the bigger the slowdown, from 0% at 100 or below to 8-10% at 171-180. Above 180 it reports "too hot" instead of a pace.
 3. Apply the slowdown to each target pace, and merge neighboring hours that have the same result. The slowdown is a range, so one target pace becomes a fast and a slow end.
 4. For people with alerts, get a new forecast at the time they picked, and send the alert if it's warm (temperature + dew point above 120) in the next 24 hours. Cool days stay quiet.
@@ -303,6 +303,7 @@ Branch names are `type/short-description`, in lowercase with hyphens, such as `f
 
 - [x] US city list from GeoNames
 - [x] Cities from the rest of the world
+- [x] Stop at 8,000 forecast calls a day, below the free limit
 - [x] `GET /cities?q=`: search cities by name
 - [x] `GET /paces`: adjusted paces for the next 24 hours, in the city's time zone, with the settings in the address
 
