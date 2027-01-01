@@ -34,7 +34,7 @@ jobs:
     runs-on: ubuntu-latest
     services:
       postgres:
-        image: postgres:17 # same version as compose.yaml
+        image: postgres:18 # same version as compose.yaml
         env:
           POSTGRES_PASSWORD: dev # throwaway database, gone when the job ends
           POSTGRES_DB: test

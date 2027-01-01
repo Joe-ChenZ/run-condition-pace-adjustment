@@ -12,24 +12,6 @@ type ForecastHour struct {
 	Conditions // direct embeddings, f.Conditions and f.TempF both work
 }
 
-func sameDate(a, b time.Time) bool {
-	ay, am, ad := a.Date()
-	by, bm, bd := b.Date()
-	return ay == by && am == bm && ad == bd
-}
-
-func restOfDay(hours []ForecastHour) []ForecastHour {
-	// drop forecasts that are not in the same day
-	var out []ForecastHour
-	for _, hour := range hours {
-		if !sameDate(hours[0].Start, hour.Start) {
-			return out
-		}
-		out = append(out, hour)
-	}
-	return out
-}
-
 // Block is a run of hours with the same pace. End is the start of the last hour.
 type Block struct {
 	Start, End time.Time

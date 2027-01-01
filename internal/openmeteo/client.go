@@ -8,18 +8,41 @@ import (
 	"encoding/json"
 	"fmt"
 	"net/http"
+	"sync"
 	"time"
 
 	"github.com/Joe-ChenZ/run-condition-pace-adjustment/internal/pace"
 )
 
+// maxCallsPerDay leaves some room below the free 10,000, because a restart
+// forgets the count.
+const maxCallsPerDay = 8000
+
 type Client struct {
 	baseURL string
 	http    *http.Client
+
+	mu    sync.Mutex // protects day and calls, because requests run at the same time
+	day   string     // the day that calls is for, in UTC
+	calls int
 }
 
 func NewClient(baseURL string, httpClient *http.Client) *Client {
 	return &Client{baseURL: baseURL, http: httpClient}
+}
+
+// countCall counts one call, or returns an error if there were too many today.
+func (c *Client) countCall() error {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	if today := time.Now().UTC().Format(time.DateOnly); c.day != today {
+		c.day, c.calls = today, 0
+	}
+	if c.calls >= maxCallsPerDay {
+		return fmt.Errorf("already made %d calls to Open-Meteo today", c.calls)
+	}
+	c.calls++
+	return nil
 }
 
 // response has one list per value. The first items of all lists belong to the
@@ -36,6 +59,9 @@ type response struct {
 // rest of the next 7 days. 2m is 2 meters above the ground, the usual height
 // for weather reports.
 func (c *Client) GetForecast(ctx context.Context, lat, lon float64) ([]pace.ForecastHour, error) {
+	if err := c.countCall(); err != nil {
+		return nil, err
+	}
 	url := fmt.Sprintf("%s/v1/forecast?latitude=%.4f&longitude=%.4f"+
 		"&hourly=temperature_2m,dew_point_2m&temperature_unit=fahrenheit&timeformat=unixtime&forecast_hours=168",
 		c.baseURL, lat, lon)

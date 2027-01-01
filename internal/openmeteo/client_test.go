@@ -6,6 +6,7 @@ import (
 	"net/http/httptest"
 	"net/url"
 	"testing"
+	"testing/synctest"
 	"time"
 
 	"github.com/stretchr/testify/assert"
@@ -84,4 +85,19 @@ func TestGetForecastServerDown(t *testing.T) {
 	srv.Close()
 	_, err := NewClient(srv.URL, srv.Client()).GetForecast(t.Context(), 1.29, 103.85)
 	assert.ErrorContains(t, err, "get request")
+}
+
+func TestCallsPerDay(t *testing.T) {
+	// Inside synctest.Test, the clock is fake, so Sleep doesn't really wait.
+	synctest.Test(t, func(t *testing.T) {
+		client := NewClient("http://not-used.example", http.DefaultClient)
+		for range maxCallsPerDay {
+			require.NoError(t, client.countCall())
+		}
+		_, err := client.GetForecast(t.Context(), 1.29, 103.85)
+		require.ErrorContains(t, err, "already made 8000 calls")
+
+		time.Sleep(24 * time.Hour)
+		assert.NoError(t, client.countCall()) // a new day
+	})
 }

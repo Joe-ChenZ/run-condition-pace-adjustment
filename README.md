@@ -15,7 +15,7 @@ It's less useful for short intervals, where it's usually better to keep the pace
 
 ## Status
 
-Live at https://heatpace.dev. The page shows the adjusted paces for a US city over the next 24 hours, and people can turn on a daily heat alert. See the [roadmap](#roadmap) for what's next.
+Live at https://heatpace.dev. The page shows the adjusted paces for a city over the next 24 hours, and people can turn on a daily heat alert. See the [roadmap](#roadmap) for what's next.
 
 ## How it works
 
@@ -25,7 +25,7 @@ The city and target paces are in the page's address, so there are no accounts an
 /?city=Houston,TX&paces=8:00,10:00
 ```
 
-1. When someone opens a link, fetch the city's hourly forecast from the [Open-Meteo API](https://open-meteo.com/en/docs) (worldwide, no key needed, free for non-commercial use up to 10,000 calls a day) and save it to Postgres. If the saved one is less than an hour old, use that instead.
+1. When someone opens a link, fetch the city's hourly forecast from the [Open-Meteo API](https://open-meteo.com/en/docs) (worldwide, no key needed, free for non-commercial use up to 10,000 calls a day) and save it to Postgres. If the saved one is less than an hour old, or the server already made 8,000 calls that day, use that instead.
 2. Add temperature and dew point (both °F) for each of the next 24 hours. The higher the sum, the bigger the slowdown, from 0% at 100 or below to 8-10% at 171-180. Above 180 it reports "too hot" instead of a pace.
 3. Apply the slowdown to each target pace, and merge neighboring hours that have the same result. The slowdown is a range, so one target pace becomes a fast and a slow end.
 4. For people with alerts, get a new forecast at the time they picked, and send the alert if it's warm (temperature + dew point above 120) in the next 24 hours. Cool days stay quiet.
@@ -73,7 +73,13 @@ You need Go and Docker.
 
 The server creates its tables, and adds the cities from `internal/store/cities.csv`. Open http://localhost:8080 to use the page, or set `PORT` to use another port. Forecasts are fetched when someone opens a city, and right before an alert is sent.
 
-The list has 3,411 US places with at least 15,000 people, from [GeoNames](https://www.geonames.org) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), cut down to the columns we need. To add a place, add a line to the file and restart.
+The list has 31,605 places with at least 15,000 people, 3,411 of them in the US, from [GeoNames](https://www.geonames.org) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Outside the US, the `state` column has the country, such as `Bangkok,Thailand`. To make the file again from the newest data:
+
+```sh
+go run ./cmd/cities > /tmp/cities.csv && mv /tmp/cities.csv internal/store/
+```
+
+Restart the server afterwards. It adds new places and updates the population, but it never removes a place, because someone could have an alert for it.
 
 To look at the saved forecasts:
 
@@ -296,6 +302,8 @@ Branch names are `type/short-description`, in lowercase with hyphens, such as `f
 ### 3. API
 
 - [x] US city list from GeoNames
+- [x] Cities from the rest of the world
+- [x] Stop at 8,000 forecast calls a day, below the free limit
 - [x] `GET /cities?q=`: search cities by name
 - [x] `GET /paces`: adjusted paces for the next 24 hours, in the city's time zone, with the settings in the address
 

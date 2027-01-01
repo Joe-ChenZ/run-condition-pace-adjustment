@@ -138,7 +138,10 @@ function formatHours(block, today) {
 	end.setUTCHours(end.getUTCHours() + 1); // block.end is the start of the last hour
 
 	const day = (d) => d.toLocaleDateString("en-US", { weekday: "short", timeZone: "UTC" });
-	const hour = (d) => d.toLocaleTimeString("en-US", { hour: "numeric", timeZone: "UTC" });
+	// India's clocks are half an hour off, so there the forecast hours start at 5:30.
+	const hour = (d) => d.toLocaleTimeString("en-US", {
+		hour: "numeric", minute: d.getUTCMinutes() ? "2-digit" : undefined, timeZone: "UTC",
+	});
 	const startDay = day(start) === day(today) ? "" : day(start) + " ";
 	const endDay = day(end) === day(start) ? "" : day(end) + " ";
 	return `${startDay}${hour(start)} – ${endDay}${hour(end)}`;
