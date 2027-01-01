@@ -205,15 +205,24 @@ func TestAddCities(t *testing.T) {
 
 	require.NoError(t, AddCities(t.Context(), db))
 	added := count()
-	assert.Greater(t, added, 3000)
+	assert.Greater(t, added, 30000)
 
 	// Every start runs it again, so it must not add anything twice.
 	require.NoError(t, AddCities(t.Context(), db))
 	assert.Equal(t, added, count())
 
+	// Databases from before the population was added get it too.
+	_, err := db.Exec(t.Context(), `UPDATE cities SET population = 0`)
+	require.NoError(t, err)
+	require.NoError(t, AddCities(t.Context(), db))
+	var unknown int
+	require.NoError(t, db.QueryRow(t.Context(),
+		`SELECT count(*) FROM cities WHERE name = 'Bangkok' AND population = 0`).Scan(&unknown))
+	assert.Zero(t, unknown)
+
 	// Check one city, in case the columns are mixed up.
 	var c City
-	err := db.QueryRow(t.Context(), `
+	err = db.QueryRow(t.Context(), `
 		SELECT name, state, lat, lon, timezone FROM cities WHERE name = 'Austin' AND state = 'MN'`).
 		Scan(&c.Name, &c.State, &c.Lat, &c.Lon, &c.Timezone)
 	require.NoError(t, err)
@@ -252,7 +261,7 @@ func TestSearchCities(t *testing.T) {
 		text string
 		want []string
 	}{
-		{"AUSTIN", []string{"Austin, MN", "Austin, TX", "Austintown, OH"}},
+		{"AUSTIN", []string{"Austin, TX", "Austintown, OH", "Austin, MN"}}, // the biggest first
 		{"austin tx", []string{"Austin, TX"}},
 		{"Austin, TX", []string{"Austin, TX"}},
 		{
@@ -261,6 +270,13 @@ func TestSearchCities(t *testing.T) {
 		}, // starts with it, then contains it
 		{"st paul", []string{"Saint Paul, MN", "South Saint Paul, MN", "West Saint Paul, MN"}},
 		{"saint louis, mo", []string{"St. Louis, MO"}},
+		{"bangkok", []string{"Bangkok, Thailand", "Bangkok Noi, Thailand", "Bangkok Yai, Thailand"}},
+		{"sao paulo, brazil", []string{"São Paulo, Brazil"}},
+		{"Düsseldorf", []string{"Düsseldorf, Germany"}},
+		{"giessen", []string{"Gießen, Germany"}},
+		{"ma'anshan", []string{"Ma’anshan, China"}},
+		{"Đà Nẵng", []string{"Da Nang, Vietnam"}},
+		{"canon city", []string{"Cañon City, CO"}},
 		{"%", []string{}}, // not a wildcard
 	}
 	for _, tt := range tests {

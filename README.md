@@ -15,7 +15,7 @@ It's less useful for short intervals, where it's usually better to keep the pace
 
 ## Status
 
-Live at https://heatpace.dev. The page shows the adjusted paces for a US city over the next 24 hours, and people can turn on a daily heat alert. See the [roadmap](#roadmap) for what's next.
+Live at https://heatpace.dev. The page shows the adjusted paces for a city over the next 24 hours, and people can turn on a daily heat alert. See the [roadmap](#roadmap) for what's next.
 
 ## How it works
 
@@ -73,7 +73,13 @@ You need Go and Docker.
 
 The server creates its tables, and adds the cities from `internal/store/cities.csv`. Open http://localhost:8080 to use the page, or set `PORT` to use another port. Forecasts are fetched when someone opens a city, and right before an alert is sent.
 
-The list has 3,411 US places with at least 15,000 people, from [GeoNames](https://www.geonames.org) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), cut down to the columns we need. To add a place, add a line to the file and restart.
+The list has 31,605 places with at least 15,000 people, 3,411 of them in the US, from [GeoNames](https://www.geonames.org) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Outside the US, the `state` column has the country, such as `Bangkok,Thailand`. To make the file again from the newest data:
+
+```sh
+go run ./cmd/cities > /tmp/cities.csv && mv /tmp/cities.csv internal/store/
+```
+
+Restart the server afterwards. It adds new places and updates the population, but it never removes a place, because someone could have an alert for it.
 
 To look at the saved forecasts:
 
@@ -296,6 +302,7 @@ Branch names are `type/short-description`, in lowercase with hyphens, such as `f
 ### 3. API
 
 - [x] US city list from GeoNames
+- [x] Cities from the rest of the world
 - [x] `GET /cities?q=`: search cities by name
 - [x] `GET /paces`: adjusted paces for the next 24 hours, in the city's time zone, with the settings in the address
 
